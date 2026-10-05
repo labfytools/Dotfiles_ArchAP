@@ -142,7 +142,9 @@ Item {
         stdout: StdioCollector { id: hardwareOutput; waitForEnd: true }
         onExited: (exitCode, exitStatus) => {
             if (exitCode !== 0 || exitStatus !== 0) return;
-            const paths = hardwareOutput.text.trimEnd().split("\n");
+            // CONTRACT: le helper écrit exactement trois lignes ; retirer seulement
+            // son dernier séparateur préserve une troisième valeur vide.
+            const paths = hardwareOutput.text.replace(/\n$/, "").split("\n");
             if (paths.length !== 3) return;
             // CONTRACT: seuls les chemins sysfs résolus par le helper sont chargés.
             if (paths[0].startsWith("/sys/class/drm/")) metrics.gpuPath = paths[0];
