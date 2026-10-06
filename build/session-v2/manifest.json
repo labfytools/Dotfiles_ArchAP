@@ -1,0 +1,9 @@
+{
+  "signed": false,
+  "installed": false,
+  "files": {
+    "labfy-v2-anchor": "e89c8f41cbb87b8c407bd8fb5c47a2b2c7ed32671070cc7671f7165aadaa3873",
+    "labfy-session-v2-unsigned.xpi": "b5ecbfd0f33d386126ebaec8098d4c03ce013bc01e7fd7f4629d0c8bc0534cb8",
+    "labfy-session-v2-backend.tar.gz": "4c4b22e59410440a73a31e85c47194dbbd3595add58cf3efd497c564e347b710"
+  }
+}
