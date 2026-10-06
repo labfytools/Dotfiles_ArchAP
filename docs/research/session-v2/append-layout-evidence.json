@@ -1,0 +1,1441 @@
+{
+  "scope": "TEST_ONLY_HEADLESS",
+  "version": "swayfx version 0.6 (based on sway 1.12.0)",
+  "cases": [
+    {
+      "name": "A_three_kitty",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        6,
+        7,
+        8
+      ],
+      "live_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          "TEST_ONLY_B",
+          "TEST_ONLY_C"
+        ]
+      },
+      "swallow_status": "UNAVAILABLE"
+    },
+    {
+      "name": "B_nested",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        10,
+        11,
+        12
+      ],
+      "live_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          "TEST_ONLY_B",
+          "TEST_ONLY_C"
+        ]
+      },
+      "swallow_status": "UNAVAILABLE"
+    },
+    {
+      "name": "C_same_app_id",
+      "layout": {
+        "layout": "splith",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_SAME$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_SAME$"
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        14,
+        15
+      ],
+      "live_shape": {
+        "splith": [
+          "TEST_ONLY_SAME",
+          "TEST_ONLY_SAME"
+        ]
+      },
+      "swallow_status": "UNAVAILABLE"
+    },
+    {
+      "name": "D_late",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        17
+      ],
+      "live_shape": "TEST_ONLY_A",
+      "swallow_status": "UNAVAILABLE",
+      "late_window": 18,
+      "late_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          "TEST_ONLY_B"
+        ]
+      }
+    },
+    {
+      "name": "E_floating",
+      "layout": {
+        "layout": "splith",
+        "floating_nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_FLOAT$"
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        20
+      ],
+      "live_shape": "TEST_ONLY_FLOAT",
+      "swallow_status": "UNAVAILABLE",
+      "floating_tree": {
+        "id": 1,
+        "type": "root",
+        "orientation": "horizontal",
+        "percent": null,
+        "urgent": false,
+        "marks": [],
+        "focused": false,
+        "layout": "splith",
+        "border": "none",
+        "current_border_width": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "deco_rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "window_rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "geometry": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "name": "root",
+        "window": null,
+        "nodes": [
+          {
+            "id": 2147483647,
+            "type": "output",
+            "orientation": "horizontal",
+            "percent": null,
+            "urgent": false,
+            "marks": [],
+            "focused": false,
+            "layout": "output",
+            "border": "none",
+            "current_border_width": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "deco_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "window_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "name": "__i3",
+            "window": null,
+            "nodes": [
+              {
+                "id": 2147483646,
+                "type": "workspace",
+                "orientation": "horizontal",
+                "percent": null,
+                "urgent": false,
+                "marks": [],
+                "focused": false,
+                "layout": "splith",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "__i3_scratch",
+                "window": null,
+                "nodes": [],
+                "floating_nodes": [],
+                "focus": [],
+                "fullscreen_mode": 1,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null
+              }
+            ],
+            "floating_nodes": [],
+            "focus": [
+              2147483646
+            ],
+            "fullscreen_mode": 0,
+            "sticky": false,
+            "floating": null,
+            "scratchpad_state": null
+          },
+          {
+            "id": 3,
+            "type": "output",
+            "orientation": "none",
+            "percent": 1.0,
+            "urgent": false,
+            "marks": [],
+            "focused": false,
+            "layout": "output",
+            "border": "none",
+            "current_border_width": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "deco_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "window_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "name": "HEADLESS-1",
+            "window": null,
+            "nodes": [
+              {
+                "id": 19,
+                "type": "workspace",
+                "orientation": "horizontal",
+                "percent": null,
+                "urgent": false,
+                "marks": [],
+                "focused": false,
+                "layout": "splith",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "TEST_ONLY_E_floating",
+                "window": null,
+                "nodes": [],
+                "floating_nodes": [
+                  {
+                    "id": 20,
+                    "type": "floating_con",
+                    "orientation": "none",
+                    "percent": 0.5,
+                    "urgent": false,
+                    "marks": [],
+                    "focused": true,
+                    "layout": "none",
+                    "border": "pixel",
+                    "current_border_width": 1,
+                    "rect": {
+                      "x": 320,
+                      "y": 0,
+                      "width": 640,
+                      "height": 720
+                    },
+                    "deco_rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 0,
+                      "height": 0
+                    },
+                    "window_rect": {
+                      "x": 1,
+                      "y": 1,
+                      "width": 638,
+                      "height": 718
+                    },
+                    "geometry": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 638,
+                      "height": 718
+                    },
+                    "name": "TEST_ONLY",
+                    "window": null,
+                    "nodes": [],
+                    "floating_nodes": [],
+                    "focus": [],
+                    "fullscreen_mode": 0,
+                    "sticky": false,
+                    "floating": "user_on",
+                    "scratchpad_state": "none",
+                    "pid": 223676,
+                    "app_id": "TEST_ONLY_FLOAT",
+                    "foreign_toplevel_identifier": "982a8480095aa36979083fbff72ec749",
+                    "visible": true,
+                    "max_render_time": 0,
+                    "allow_tearing": false,
+                    "shell": "xdg_shell",
+                    "inhibit_idle": false,
+                    "sandbox_engine": null,
+                    "sandbox_app_id": null,
+                    "sandbox_instance_id": null,
+                    "tag": null,
+                    "idle_inhibitors": {
+                      "user": "none",
+                      "application": "none"
+                    }
+                  }
+                ],
+                "focus": [
+                  20
+                ],
+                "fullscreen_mode": 1,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null,
+                "num": -1,
+                "output": "HEADLESS-1",
+                "representation": "H[]"
+              }
+            ],
+            "floating_nodes": [],
+            "focus": [
+              19
+            ],
+            "fullscreen_mode": 0,
+            "sticky": false,
+            "floating": null,
+            "scratchpad_state": null,
+            "primary": false,
+            "make": "Unknown",
+            "model": "Unknown",
+            "serial": "Unknown",
+            "modes": [],
+            "features": {
+              "adaptive_sync": false,
+              "hdr": false
+            },
+            "non_desktop": false,
+            "active": true,
+            "dpms": true,
+            "power": true,
+            "scale": 1.0,
+            "scale_filter": "nearest",
+            "transform": "normal",
+            "adaptive_sync_status": "disabled",
+            "layer_shell_surfaces": [],
+            "current_workspace": "TEST_ONLY_E_floating",
+            "current_mode": {
+              "width": 1280,
+              "height": 720,
+              "refresh": 0
+            },
+            "max_render_time": 0,
+            "allow_tearing": false,
+            "hdr": false
+          }
+        ],
+        "floating_nodes": [],
+        "focus": [
+          3
+        ],
+        "fullscreen_mode": 0,
+        "sticky": false,
+        "floating": null,
+        "scratchpad_state": null
+      }
+    },
+    {
+      "name": "F_multiple_workspaces",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        22
+      ],
+      "live_shape": "TEST_ONLY_A",
+      "swallow_status": "UNAVAILABLE",
+      "second_append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "two_workspaces_tree": {
+        "id": 1,
+        "type": "root",
+        "orientation": "horizontal",
+        "percent": null,
+        "urgent": false,
+        "marks": [],
+        "focused": false,
+        "layout": "splith",
+        "border": "none",
+        "current_border_width": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "deco_rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "window_rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "geometry": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "name": "root",
+        "window": null,
+        "nodes": [
+          {
+            "id": 2147483647,
+            "type": "output",
+            "orientation": "horizontal",
+            "percent": null,
+            "urgent": false,
+            "marks": [],
+            "focused": false,
+            "layout": "output",
+            "border": "none",
+            "current_border_width": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "deco_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "window_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "name": "__i3",
+            "window": null,
+            "nodes": [
+              {
+                "id": 2147483646,
+                "type": "workspace",
+                "orientation": "horizontal",
+                "percent": null,
+                "urgent": false,
+                "marks": [],
+                "focused": false,
+                "layout": "splith",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "__i3_scratch",
+                "window": null,
+                "nodes": [],
+                "floating_nodes": [],
+                "focus": [],
+                "fullscreen_mode": 1,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null
+              }
+            ],
+            "floating_nodes": [],
+            "focus": [
+              2147483646
+            ],
+            "fullscreen_mode": 0,
+            "sticky": false,
+            "floating": null,
+            "scratchpad_state": null
+          },
+          {
+            "id": 3,
+            "type": "output",
+            "orientation": "none",
+            "percent": 1.0,
+            "urgent": false,
+            "marks": [],
+            "focused": false,
+            "layout": "output",
+            "border": "none",
+            "current_border_width": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "deco_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "window_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "name": "HEADLESS-1",
+            "window": null,
+            "nodes": [
+              {
+                "id": 21,
+                "type": "workspace",
+                "orientation": "horizontal",
+                "percent": null,
+                "urgent": false,
+                "marks": [],
+                "focused": false,
+                "layout": "splith",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "TEST_ONLY_F_multiple_workspaces",
+                "window": null,
+                "nodes": [
+                  {
+                    "id": 22,
+                    "type": "con",
+                    "orientation": "none",
+                    "percent": 1.0,
+                    "urgent": false,
+                    "marks": [],
+                    "focused": false,
+                    "layout": "none",
+                    "border": "pixel",
+                    "current_border_width": 1,
+                    "rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1280,
+                      "height": 720
+                    },
+                    "deco_rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 0,
+                      "height": 0
+                    },
+                    "window_rect": {
+                      "x": 1,
+                      "y": 1,
+                      "width": 1278,
+                      "height": 718
+                    },
+                    "geometry": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1278,
+                      "height": 718
+                    },
+                    "name": "TEST_ONLY",
+                    "window": null,
+                    "nodes": [],
+                    "floating_nodes": [],
+                    "focus": [],
+                    "fullscreen_mode": 0,
+                    "sticky": false,
+                    "floating": "auto_off",
+                    "scratchpad_state": "none",
+                    "pid": 223899,
+                    "app_id": "TEST_ONLY_A",
+                    "foreign_toplevel_identifier": "12c06617fc98ce7cf4c9f63cb442e3eb",
+                    "visible": false,
+                    "max_render_time": 0,
+                    "allow_tearing": false,
+                    "shell": "xdg_shell",
+                    "inhibit_idle": false,
+                    "sandbox_engine": null,
+                    "sandbox_app_id": null,
+                    "sandbox_instance_id": null,
+                    "tag": null,
+                    "idle_inhibitors": {
+                      "user": "none",
+                      "application": "none"
+                    }
+                  }
+                ],
+                "floating_nodes": [],
+                "focus": [
+                  22
+                ],
+                "fullscreen_mode": 1,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null,
+                "num": -1,
+                "output": "HEADLESS-1",
+                "representation": "H[TEST_ONLY_A]"
+              },
+              {
+                "id": 23,
+                "type": "workspace",
+                "orientation": "horizontal",
+                "percent": null,
+                "urgent": false,
+                "marks": [],
+                "focused": false,
+                "layout": "splith",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "TEST_ONLY_SECOND",
+                "window": null,
+                "nodes": [
+                  {
+                    "id": 24,
+                    "type": "con",
+                    "orientation": "none",
+                    "percent": 1.0,
+                    "urgent": false,
+                    "marks": [],
+                    "focused": true,
+                    "layout": "none",
+                    "border": "none",
+                    "current_border_width": 0,
+                    "rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1280,
+                      "height": 720
+                    },
+                    "deco_rect": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 0,
+                      "height": 0
+                    },
+                    "window_rect": {
+                      "x": 1,
+                      "y": 0,
+                      "width": 1278,
+                      "height": 718
+                    },
+                    "geometry": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1278,
+                      "height": 358
+                    },
+                    "name": "TEST_ONLY",
+                    "window": null,
+                    "nodes": [],
+                    "floating_nodes": [],
+                    "focus": [],
+                    "fullscreen_mode": 0,
+                    "sticky": false,
+                    "floating": "auto_off",
+                    "scratchpad_state": "none",
+                    "pid": 223961,
+                    "app_id": "TEST_ONLY_B",
+                    "foreign_toplevel_identifier": "6f0453dd8e3bede16e42a17aaa41c452",
+                    "visible": true,
+                    "max_render_time": 0,
+                    "allow_tearing": false,
+                    "shell": "xdg_shell",
+                    "inhibit_idle": false,
+                    "sandbox_engine": null,
+                    "sandbox_app_id": null,
+                    "sandbox_instance_id": null,
+                    "tag": null,
+                    "idle_inhibitors": {
+                      "user": "none",
+                      "application": "none"
+                    }
+                  }
+                ],
+                "floating_nodes": [],
+                "focus": [
+                  24
+                ],
+                "fullscreen_mode": 1,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null,
+                "num": -1,
+                "output": "HEADLESS-1",
+                "representation": "H[TEST_ONLY_B]"
+              }
+            ],
+            "floating_nodes": [],
+            "focus": [
+              23,
+              21
+            ],
+            "fullscreen_mode": 0,
+            "sticky": false,
+            "floating": null,
+            "scratchpad_state": null,
+            "primary": false,
+            "make": "Unknown",
+            "model": "Unknown",
+            "serial": "Unknown",
+            "modes": [],
+            "features": {
+              "adaptive_sync": false,
+              "hdr": false
+            },
+            "non_desktop": false,
+            "active": true,
+            "dpms": true,
+            "power": true,
+            "scale": 1.0,
+            "scale_filter": "nearest",
+            "transform": "normal",
+            "adaptive_sync_status": "disabled",
+            "layer_shell_surfaces": [],
+            "current_workspace": "TEST_ONLY_SECOND",
+            "current_mode": {
+              "width": 1280,
+              "height": 720,
+              "refresh": 0
+            },
+            "max_render_time": 0,
+            "allow_tearing": false,
+            "hdr": false
+          }
+        ],
+        "floating_nodes": [],
+        "focus": [
+          3
+        ],
+        "fullscreen_mode": 0,
+        "sticky": false,
+        "floating": null,
+        "scratchpad_state": null
+      }
+    },
+    {
+      "name": "G_autotiling_active",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        26,
+        27,
+        29
+      ],
+      "live_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          {
+            "splitv": [
+              "TEST_ONLY_B",
+              "TEST_ONLY_C"
+            ]
+          }
+        ]
+      },
+      "swallow_status": "UNAVAILABLE",
+      "after_resume_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          {
+            "splitv": [
+              "TEST_ONLY_B",
+              "TEST_ONLY_C"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "H_autotiling_suspended",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        32,
+        33,
+        34
+      ],
+      "live_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          "TEST_ONLY_B",
+          "TEST_ONLY_C"
+        ]
+      },
+      "swallow_status": "UNAVAILABLE",
+      "after_resume_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          "TEST_ONLY_B",
+          "TEST_ONLY_C"
+        ]
+      }
+    },
+    {
+      "name": "I_unfilled",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [],
+      "live_shape": {
+        "splith": []
+      },
+      "swallow_status": "UNAVAILABLE"
+    },
+    {
+      "name": "J_unexpected",
+      "layout": {
+        "type": "con",
+        "layout": "splitv",
+        "nodes": [
+          {
+            "type": "con",
+            "swallows": [
+              {
+                "app_id": "^TEST_ONLY_A$"
+              }
+            ]
+          },
+          {
+            "type": "con",
+            "layout": "splith",
+            "nodes": [
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_B$"
+                  }
+                ]
+              },
+              {
+                "type": "con",
+                "swallows": [
+                  {
+                    "app_id": "^TEST_ONLY_C$"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "append_reply": [
+        {
+          "success": false,
+          "parse_error": true,
+          "error": "Unknown/invalid command 'append_layout'"
+        }
+      ],
+      "append_mutated_tree": false,
+      "windows": [
+        38,
+        39
+      ],
+      "live_shape": {
+        "splith": [
+          "TEST_ONLY_A",
+          "TEST_ONLY_EXTRA"
+        ]
+      },
+      "swallow_status": "UNAVAILABLE"
+    }
+  ],
+  "runtime_directory": "/tmp/labfy-session-v2-TEST_ONLY-8_0d5_dq",
+  "criteria": {
+    "app_id": {
+      "reply": [
+        {
+          "success": true
+        }
+      ],
+      "matched": true
+    },
+    "class": {
+      "reply": [
+        {
+          "success": false,
+          "parse_error": false,
+          "error": "No matching node."
+        }
+      ],
+      "matched": false
+    },
+    "instance": {
+      "reply": [
+        {
+          "success": false,
+          "parse_error": false,
+          "error": "No matching node."
+        }
+      ],
+      "matched": false
+    },
+    "title": {
+      "reply": [
+        {
+          "success": true
+        }
+      ],
+      "matched": true
+    }
+  },
+  "criteria_window": {
+    "id": 41,
+    "type": "con",
+    "orientation": "none",
+    "percent": 1.0,
+    "urgent": false,
+    "marks": [
+      "TEST_ONLY_app_id",
+      "TEST_ONLY_title"
+    ],
+    "focused": true,
+    "layout": "none",
+    "border": "none",
+    "current_border_width": 0,
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "deco_rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "window_rect": {
+      "x": 1,
+      "y": 0,
+      "width": 1278,
+      "height": 718
+    },
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 638,
+      "height": 718
+    },
+    "name": "TEST_ONLY",
+    "window": null,
+    "nodes": [],
+    "floating_nodes": [],
+    "focus": [],
+    "fullscreen_mode": 0,
+    "sticky": false,
+    "floating": "auto_off",
+    "scratchpad_state": "none",
+    "pid": 224991,
+    "app_id": "TEST_ONLY_CRITERIA",
+    "foreign_toplevel_identifier": "53d46ceb7119666161fc7a1b54e19d8a",
+    "visible": true,
+    "max_render_time": 0,
+    "allow_tearing": false,
+    "shell": "xdg_shell",
+    "inhibit_idle": false,
+    "sandbox_engine": null,
+    "sandbox_app_id": null,
+    "sandbox_instance_id": null,
+    "tag": null,
+    "idle_inhibitors": {
+      "user": "none",
+      "application": "none"
+    }
+  },
+  "cleanup": "Tous les enfants d\u00e9tenus ont \u00e9t\u00e9 attendus ; SIGCONT avant terminaison."
+}

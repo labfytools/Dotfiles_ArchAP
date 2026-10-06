@@ -1,0 +1,184 @@
+{
+  "packages": [
+    "swayfx 0.6-1",
+    "firefox 157.0-1",
+    "kitty 0.49.2-1",
+    "autotiling 1.9.4-1",
+    "uwsm 0.27.0-1"
+  ],
+  "firefox_packaged_preference": [
+    {
+      "entry": "defaults/preferences/firefox.js",
+      "hits": [
+        {
+          "line": 78,
+          "context": [
+            "pref(\"browser.shell.defaultBrowserCheckCount\", 0);",
+            "//@line 333 \"$SRCDIR/browser/app/profile/firefox.js\"",
+            "pref(\"browser.startup.page\",                1);",
+            "pref(\"browser.startup.homepage\",            \"about:home\");",
+            "pref(\"browser.startup.homepage.abouthome_cache.enabled\", true);",
+            "pref(\"browser.startup.homepage.abouthome_cache.loglevel\", \"Warn\");"
+          ]
+        },
+        {
+          "line": 600,
+          "context": [
+            "pref(\"services.sync.prefs.sync.browser.search.update\", true);",
+            "pref(\"services.sync.prefs.sync.browser.startup.homepage\", true);",
+            "pref(\"services.sync.prefs.sync.browser.startup.page\", true);",
+            "pref(\"services.sync.prefs.sync.browser.startup.upgradeDialog.enabled\", true);",
+            "pref(\"services.sync.prefs.sync.browser.tabs.loadInBackground\", true);",
+            "pref(\"services.sync.prefs.sync.browser.tabs.warnOnClose\", true);"
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "chrome/browser/content/browser/preferences/main.js",
+      "hits": [
+        {
+          "line": 109,
+          "context": [
+            "Preferences.addAll([",
+            "  // Startup",
+            "  { id: \"browser.startup.page\", type: \"int\" },",
+            "  { id: \"browser.sessionstore.newTabOnRestore\", type: \"bool\" },",
+            "  { id: \"browser.startup.windowsLaunchOnLogin.enabled\", type: \"bool\" },",
+            "  { id: \"browser.privatebrowsing.autostart\", type: \"bool\" },"
+          ]
+        },
+        {
+          "line": 287,
+          "context": [
+            "   */",
+            "  id: \"browserRestoreSession\",",
+            "  pref: \"browser.startup.page\",",
+            "  deps: [\"privateBrowsingAutoStart\"],",
+            "  get:",
+            "    /**"
+          ]
+        },
+        {
+          "line": 308,
+          "context": [
+            "    },",
+            "  set: checked => {",
+            "    const startupPref = Preferences.get(\"browser.startup.page\");",
+            "    let newValue;",
+            "",
+            "    if (checked) {"
+          ]
+        },
+        {
+          "line": 642,
+          "context": [
+            "",
+            "var gMainPane = {",
+            "  // browser.startup.page values",
+            "  STARTUP_PREF_BLANK: 0,",
+            "  STARTUP_PREF_HOMEPAGE: 1,",
+            "  STARTUP_PREF_RESTORE_SESSION: 3,"
+          ]
+        },
+        {
+          "line": 788,
+          "context": [
+            "   * Preferences:",
+            "   *",
+            "   * browser.startup.page",
+            "   * - what page(s) to show when the user starts the application, as an integer:",
+            "   *",
+            "   *     0: a blank page (DEPRECATED - this can be set via browser.startup.homepage)"
+          ]
+        }
+      ]
+    }
+  ],
+  "archive_extraction": "unzip compense le r\u00e9pertoire central optimis\u00e9 ; tailles locales v\u00e9rifi\u00e9es",
+  "profiles": [
+    {
+      "profile_ref": "ac81c1eceec8be5e",
+      "lock_exists": true,
+      "lock_state": "unheld"
+    },
+    {
+      "profile_ref": "6ea8ce155cb49da8",
+      "lock_exists": true,
+      "lock_state": "held"
+    },
+    {
+      "profile_ref": "6ea8ce155cb49da8",
+      "lock_exists": true,
+      "lock_state": "held"
+    }
+  ],
+  "firefox_process_count": 1,
+  "v1_knowledge_manifest": [
+    {
+      "path": "docs/session-restore-v1.md",
+      "sha256": "72e682d82104934def40caca3c4106866f5dcc23993690fbbac9218e37865457"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/SessionStartupPrompt.qml",
+      "sha256": "da9e7657f47975514e0af545e327362851af200a28b53f25bbdde61656bf9365"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/controlcenter/SessionExitGate.qml",
+      "sha256": "0a1a57f042cbe0c2f2f7834cdd20416f431b2b42fb192e4455eb8fe5b7f93ef2"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/controlcenter/SessionManager.qml",
+      "sha256": "807db2a7094e318c5c3ec09998d9c52f67066e41154e4c88855fc008bb62aea5"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/session/session_executor.py",
+      "sha256": "73af66a6a57a9cf8bbedb837c541c106ba25b22c102f605f6f5b375d9980f576"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/session/session_restore.py",
+      "sha256": "0c986f7b645e1c58a016427590e5d8fdddecb2701b902e3ff27b3c7d555536a4"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/session/session_snapshot.py",
+      "sha256": "e2ba779fecfe4675fc9fc67f82b27d5a3147e10922e96715642da47efd0706f5"
+    },
+    {
+      "path": "quickshell/.config/quickshell/labfy-sway/session/session_tree_restore.py",
+      "sha256": "20aff78b7ad9a058177022b1242d01ba67a3c06d1a7cad839755429f67e74272"
+    },
+    {
+      "path": "tests/test_session_executor.py",
+      "sha256": "564dea39056d57972e8e2c5f398eca3ceadd8e8e1690f7dfaad9902c80179d4a"
+    },
+    {
+      "path": "tests/test_session_exit_gate_qml.py",
+      "sha256": "82b140ccc8fcaa6e0b58ae842d2cd0df6006f3826dd4efb0b4ee23726ad70573"
+    },
+    {
+      "path": "tests/test_session_manager_qml.py",
+      "sha256": "da79f66171281234e5505a49cd04a3e1e8e17443f7cb4bba1d0cd6e6a503a957"
+    },
+    {
+      "path": "tests/test_session_restore.py",
+      "sha256": "64b74ce37b635453d32a7c2289e18abe80fd9b985ac95a995c96cff7058a030c"
+    },
+    {
+      "path": "tests/test_session_snapshot.py",
+      "sha256": "aa1521906de39032bf48486af5639c1a24f3e89127a1641ee90e75ba10c632c2"
+    },
+    {
+      "path": "tests/test_session_startup.py",
+      "sha256": "eb893c430a2ea803de775b48cf2264cf1c1728389ce06d3b02de55a53d299eb2"
+    },
+    {
+      "path": "tests/test_session_startup_qml.py",
+      "sha256": "8a9bbc3761930f423c37dfa44cefca745c7604e837c412342c9d4a581a0203c8"
+    },
+    {
+      "path": "tests/test_session_tree_restore.py",
+      "sha256": "7cb38f69ef56a47d1db340b6900ee9cefdedceea8a5f2844cefca8f9990b760f"
+    }
+  ],
+  "v1_archive_sha256": "c77b15de8cdc5130df07df0e291b8d2b4301561c78054b5a6142afed4e5036cd"
+}

@@ -1,0 +1,262 @@
+{
+  "checks": [
+    {
+      "name": "A-J ex\u00e9cut\u00e9s",
+      "pass": true
+    },
+    {
+      "name": "Rejet natif sans mutation pour chaque variante",
+      "pass": true
+    },
+    {
+      "name": "Crit\u00e8res Wayland",
+      "pass": true
+    },
+    {
+      "name": "Autotiling change le contr\u00f4le d'arriv\u00e9e",
+      "pass": true
+    },
+    {
+      "name": "Trois variantes de swaps donnent la cible exacte",
+      "pass": true
+    },
+    {
+      "name": "Fen\u00eatres r\u00e9elles conserv\u00e9es y compris \u00e9chec",
+      "pass": true
+    },
+    {
+      "name": "Helpers repris",
+      "pass": true
+    },
+    {
+      "name": "Structure reste correcte apr\u00e8s reprise",
+      "pass": true
+    },
+    {
+      "name": "\u00c9chec inject\u00e9 sans ancrages r\u00e9siduels",
+      "pass": true
+    },
+    {
+      "name": "Un helper produit deux fen\u00eatres indiscernables",
+      "pass": true
+    },
+    {
+      "name": "Floating et plusieurs espaces",
+      "pass": true
+    },
+    {
+      "name": "Extra pr\u00e9serv\u00e9e",
+      "pass": true
+    },
+    {
+      "name": "Archive V1 \u00e9gale au manifeste",
+      "pass": true
+    },
+    {
+      "name": "Archive 0600",
+      "pass": true
+    },
+    {
+      "name": "Diff suivi du d\u00e9p\u00f4t actif intact",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : docs/session-restore-v1.md",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/SessionStartupPrompt.qml",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/controlcenter/SessionExitGate.qml",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/controlcenter/SessionManager.qml",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/session/session_executor.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/session/session_restore.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/session/session_snapshot.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : quickshell/.config/quickshell/labfy-sway/session/session_tree_restore.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_executor.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_exit_gate_qml.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_manager_qml.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_restore.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_snapshot.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_startup.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_startup_qml.py",
+      "pass": true
+    },
+    {
+      "name": "V1 active intacte : tests/test_session_tree_restore.py",
+      "pass": true
+    },
+    {
+      "name": "HEAD v\u00e9rifi\u00e9 : /home/fy59/Documents/Development/labfy-session-restore-v2",
+      "pass": true
+    },
+    {
+      "name": "HEAD v\u00e9rifi\u00e9 : /home/fy59/.dotfiles",
+      "pass": true
+    },
+    {
+      "name": "Aucun fichier de production suivi modifi\u00e9",
+      "pass": true
+    },
+    {
+      "name": "Syntaxe Python de tous les probes",
+      "pass": true
+    },
+    {
+      "name": "Aucun processus restant du laboratoire",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : session-restore-v2-design.md",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : README.md",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : anchor-evidence.json",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : anchor_probe.py",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : append-layout-evidence.json",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : headless.conf",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : local-audit.json",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : local_audit.py",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : multi_window_helper.py",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : probe.py",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : source-audit.json",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : source_audit.py",
+      "pass": true
+    },
+    {
+      "name": "Pas de whitespace terminal : verify_evidence.py",
+      "pass": true
+    }
+  ],
+  "check_count": 49,
+  "all_pass": true,
+  "active_tracked_diff_sha256": "fa6046538b3bf452009993cb79de9c123d54095336240e8942c127885716e2f3",
+  "research_patch_sha256": "1a739e97ca93150b6f0605370a3335970615344aa8d5aba674126f624335b25b",
+  "files": [
+    {
+      "path": "docs/session-restore-v2-design.md",
+      "sha256": "76801ce4e0b7d629b86310428015a706ff755d2b4cd143e8620ec3d4b3a603f6"
+    },
+    {
+      "path": "docs/research/session-v2/README.md",
+      "sha256": "428e4833c22d7e3d3cc753f91173f3a8f7f45da7b0b4ee7c75eac7b09a8b3a27"
+    },
+    {
+      "path": "docs/research/session-v2/anchor-evidence.json",
+      "sha256": "2f356dd401af39347a5c8aeb62215b8c56e96a232597ff22f4d46e775282e00d"
+    },
+    {
+      "path": "docs/research/session-v2/anchor_probe.py",
+      "sha256": "a2a65ac4cbce1c2ac5f7d0a34ac37a9a250662b53ac96e08fdc9c640b98b4970"
+    },
+    {
+      "path": "docs/research/session-v2/append-layout-evidence.json",
+      "sha256": "cfef548afeb7a9202be763134c76122e2149084a27f9933597a1867307a96548"
+    },
+    {
+      "path": "docs/research/session-v2/headless.conf",
+      "sha256": "5f67dc1be6bf6dc1957155d8560cb97f258c7f0a0a90b1c9bcb33a18c87ca18c"
+    },
+    {
+      "path": "docs/research/session-v2/local-audit.json",
+      "sha256": "e3b44de45c60571a0900c12b66f32bbbc0596f2ddc69fcf9a786e5cc8657b2da"
+    },
+    {
+      "path": "docs/research/session-v2/local_audit.py",
+      "sha256": "5d8190ecafe42cf4a69dd932803f4651b98df6dfd21e6b401a094e7412b314da"
+    },
+    {
+      "path": "docs/research/session-v2/multi_window_helper.py",
+      "sha256": "eb4fff124d0feaa5e3e8eb84804669b02e9f83edc79ee97ccc6e58c189b0be1a"
+    },
+    {
+      "path": "docs/research/session-v2/probe.py",
+      "sha256": "2ebf027f0b61eefe6af441ccf1feb6263efd4ad768019d20f4ec9ce58dadf0a8"
+    },
+    {
+      "path": "docs/research/session-v2/source-audit.json",
+      "sha256": "3dcc5964b49ca229d7e3a6cef15c92abe3cad926c5795b5751dc8eea0e4c07c2"
+    },
+    {
+      "path": "docs/research/session-v2/source_audit.py",
+      "sha256": "7b1024453426ab4fe992a23dcd6b2d1b39493f3c490415a8ac5a073a93dd7716"
+    },
+    {
+      "path": "docs/research/session-v2/v1-knowledge.tar.gz",
+      "sha256": "c77b15de8cdc5130df07df0e291b8d2b4301561c78054b5a6142afed4e5036cd"
+    },
+    {
+      "path": "docs/research/session-v2/verify_evidence.py",
+      "sha256": "2b3ee3fe5ad78e2b481f210fac23f3984392bf31a1ecfa08317e2966699bb49d"
+    }
+  ]
+}

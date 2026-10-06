@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/swaywm/sway/1.12/sway/commands.c",
+      "sha256": "3679c7a80541fd59dbed0e89bb4c95d8ae4772a9e1017ddde325a92cf008d24c",
+      "handler_count": 90,
+      "append_layout_handler": false,
+      "swap_handler": true,
+      "split_handler": true,
+      "swallow_occurrence": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/WillPower3309/swayfx/0.6/sway/commands.c",
+      "sha256": "c4d18d9982594da0813cbd74786971bb34fd11cf966f8d226a93f15029022f28",
+      "handler_count": 114,
+      "append_layout_handler": false,
+      "swap_handler": true,
+      "split_handler": true,
+      "swallow_occurrence": false
+    }
+  ],
+  "manuals": [
+    {
+      "manual": "sway(1)",
+      "append_layout_present": false,
+      "swallows_present": false
+    },
+    {
+      "manual": "swaymsg(1)",
+      "append_layout_present": false,
+      "swallows_present": false
+    },
+    {
+      "manual": "sway(5)",
+      "append_layout_present": false,
+      "swallows_present": false
+    },
+    {
+      "manual": "sway-ipc(7)",
+      "append_layout_present": false,
+      "swallows_present": false
+    }
+  ]
+}
