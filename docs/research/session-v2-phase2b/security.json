@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "valid_schema",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_0",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_1",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_3",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_5",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_6",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_7",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_8",
+      "pass": true
+    },
+    {
+      "name": "invalid_schema_9",
+      "pass": true
+    },
+    {
+      "name": "duplicate_json_keys",
+      "pass": true
+    },
+    {
+      "name": "non_test_socket",
+      "pass": true
+    },
+    {
+      "name": "wire_reject_0",
+      "pass": true
+    },
+    {
+      "name": "wire_reject_1",
+      "pass": true
+    },
+    {
+      "name": "wire_reject_2",
+      "pass": true
+    },
+    {
+      "name": "wire_reject_3",
+      "pass": true
+    },
+    {
+      "name": "wire_reject_4",
+      "pass": true
+    },
+    {
+      "name": "readonly_ipc_1",
+      "pass": true
+    },
+    {
+      "name": "surface_cardinality_1",
+      "pass": true
+    },
+    {
+      "name": "readonly_ipc_2",
+      "pass": true
+    },
+    {
+      "name": "surface_cardinality_2",
+      "pass": true
+    }
+  ]
+}

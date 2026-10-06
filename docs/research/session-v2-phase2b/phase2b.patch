@@ -1,0 +1,3206 @@
+diff --git a/docs/research/session-v2-phase2b/README.md b/docs/research/session-v2-phase2b/README.md
+new file mode 100644
+index 00000000..9192d0c0
+--- /dev/null
++++ b/docs/research/session-v2-phase2b/README.md
+@@ -0,0 +1,34 @@
++# Firefox Window Identity — Phase 2B TEST_ONLY
++
++Rapport : [Phase 2B](../../session-restore-v2-phase2b.md).
++
++Depuis le worktree isolé, avec les outils déjà présents :
++
++```sh
++python -B prototype/firefox-window-identity/audit.py
++python -B prototype/firefox-window-identity/security_tests.py
++python -B prototype/firefox-window-identity/research.py 20
++python -B prototype/firefox-window-identity/title_cases.py
++python -B prototype/firefox-window-identity/validate.py
++git diff --check
++```
++
++Les commandes remplacent uniquement leurs preuves expérimentales. Ne pas pointer
++ces scripts vers un profil ou un socket utilisateur. Firefox 157.0-1 Arch est
++copié sans patch dans le laboratoire temporaire ; le XPI est installé dans le
++scope de cette seule copie. Ne pas installer ce XPI ou les manifests natifs dans
++le HOME utilisateur. Aucune signature production n'est revendiquée.
++
++| Fichier | Preuve |
++|---|---|
++| api-audit.json | Neuf APIs dans le paquet local, permissions, empreintes |
++| results.json | Vingt cycles, close/restore, erreurs, restart extension, inversion et swaps |
++| title-cases.json | Deux/trois titres identiques et coûts séparés |
++| security.json | Vingt-deux tests de parseur, protocole et IPC |
++| validation.json | Catégories de résultats, gates et manifeste SHA-256 |
++| phase2b.patch | Capture des nouveaux fichiers, hors auto-référence |
++
++Les UUID sont synthétiques. Les preuves ne contiennent pas de titre ou d'URL.
++Le canal de pilotage expérimental n'est pas le host de corrélation et ne doit pas
++être intégré à une future version production. Le moteur anchors-swap Phase 2 est
++importé en lecture seule, sans modification de sa protection TEST_ONLY.
+diff --git a/docs/research/session-v2-phase2b/api-audit.json b/docs/research/session-v2-phase2b/api-audit.json
+new file mode 100644
+index 00000000..cb09867a
+--- /dev/null
++++ b/docs/research/session-v2-phase2b/api-audit.json
+@@ -0,0 +1,118 @@
++{
++  "version": "157.0",
++  "package": "157.0-1",
++  "source_revision": "8eb25af4acf031ab1e06abf1a912275083c820ed",
++  "apis": [
++    {
++      "api": "sessions.setWindowValue",
++      "available": true,
++      "permissions": [
++        "sessions"
++      ]
++    },
++    {
++      "api": "sessions.getWindowValue",
++      "available": true,
++      "permissions": [
++        "sessions"
++      ]
++    },
++    {
++      "api": "sessions.removeWindowValue",
++      "available": true,
++      "permissions": [
++        "sessions"
++      ]
++    },
++    {
++      "api": "windows.getAll",
++      "available": true,
++      "permissions": []
++    },
++    {
++      "api": "windows.update",
++      "available": true,
++      "permissions": []
++    },
++    {
++      "api": "windows.onCreated",
++      "available": true,
++      "permissions": []
++    },
++    {
++      "api": "windows.onRemoved",
++      "available": true,
++      "permissions": []
++    },
++    {
++      "api": "runtime.connectNative",
++      "available": true,
++      "permissions": [
++        "nativeMessaging"
++      ]
++    },
++    {
++      "api": "runtime.sendNativeMessage",
++      "available": true,
++      "permissions": [
++        "nativeMessaging"
++      ]
++    }
++  ],
++  "sources": [
++    {
++      "archive": "browser/omni.ja",
++      "member": "chrome/browser/content/browser/schemas/sessions.json",
++      "sha256": "1117f2abbf1e94072aa9186963c8262776b42f77babb33853ebf88c2c27722f3"
++    },
++    {
++      "archive": "browser/omni.ja",
++      "member": "chrome/browser/content/browser/schemas/windows.json",
++      "sha256": "1e57c42100f351109f179d84a8680e50cfa48050040a94f74d6a955a49477a47"
++    },
++    {
++      "archive": "browser/omni.ja",
++      "member": "chrome/browser/content/browser/parent/ext-sessions.js",
++      "sha256": "5b155e704fb6739ab0bc7e9f9b09c18904d2f818c9cab5db03dd98e8d1377e7b"
++    },
++    {
++      "archive": "browser/omni.ja",
++      "member": "chrome/browser/content/browser/parent/ext-windows.js",
++      "sha256": "1693aa9e0bcf898665a9b0ee838f0813f5b17cd0a3f93b0b7cb4ec1783c6ab27"
++    },
++    {
++      "archive": "omni.ja",
++      "member": "chrome/toolkit/content/extensions/schemas/runtime.json",
++      "sha256": "9aae6d3fcb5c361f6b61a68839ad04a18700edc4601f47a94e684a8cec62d4af"
++    },
++    {
++      "archive": "omni.ja",
++      "member": "modules/AppConstants.sys.mjs",
++      "sha256": "a6146499b7b3dbc1757156b3c9a2b4f7b1e3c49d63b6c7fa3becb3e93db705d6"
++    },
++    {
++      "archive": "omni.ja",
++      "member": "modules/addons/XPIInstall.sys.mjs",
++      "sha256": "395e98e839f197e2b3ddaa01ed671dcba05cd550da59151e5aab3d6ae4aaf673"
++    },
++    {
++      "archive": "omni.ja",
++      "member": "modules/addons/XPIDatabase.sys.mjs",
++      "sha256": "b4b159e83047626ec51d7c998f24c3e94233c0387e58cdfa628bb4d2d2cc96ca"
++    }
++  ],
++  "require_signing": true,
++  "unsigned_application_scope": true,
++  "official_documentation": [
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/setWindowValue",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/getWindowValue",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/removeWindowValue",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/getAll",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/update",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/onCreated",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/onRemoved",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connectNative",
++    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendNativeMessage"
++  ],
++  "profile_read": false
++}
+diff --git a/docs/research/session-v2-phase2b/results.json b/docs/research/session-v2-phase2b/results.json
+new file mode 100644
+index 00000000..336c5e86
+--- /dev/null
++++ b/docs/research/session-v2-phase2b/results.json
+@@ -0,0 +1,1399 @@
++{
++  "phase": "2B",
++  "cycles": [
++    {
++      "cycle": 1,
++      "old": [
++        {
++          "windowId": 23,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 7
++        },
++        {
++          "windowId": 31,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 8
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 9
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 10
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 0,
++        "correlation_ms": 67,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 2,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 9
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 10
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 11
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 12
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 1,
++        "correlation_ms": 69,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 3,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 11
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 12
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 13
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 14
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 2,
++        "correlation_ms": 67,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 4,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 13
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 14
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 15
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 16
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 1,
++        "correlation_ms": 71,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 5,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 15
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 16
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 17
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 18
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 1,
++        "correlation_ms": 70,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 6,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 17
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 18
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 19
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 20
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 1,
++        "correlation_ms": 69,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 7,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 19
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 20
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 21
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 22
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 3,
++        "preface_ms": 2,
++        "correlation_ms": 69,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 8,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 21
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 22
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 23
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 24
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 0,
++        "correlation_ms": 74,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 9,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 23
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 24
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 25
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 26
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 0,
++        "correlation_ms": 70,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 10,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 25
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 26
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 27
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 28
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 1,
++        "correlation_ms": 67,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 11,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 27
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 28
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 29
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 30
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 0,
++        "correlation_ms": 66,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 12,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 29
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 30
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 31
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 32
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 1,
++        "correlation_ms": 66,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 13,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 31
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 32
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 33
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 34
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 1,
++        "correlation_ms": 67,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 14,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 33
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 34
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 35
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 36
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 3,
++        "preface_ms": 0,
++        "correlation_ms": 72,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 15,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 35
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 36
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 37
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 38
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 1,
++        "correlation_ms": 66,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 16,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 37
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 38
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 39
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 40
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 2,
++        "correlation_ms": 73,
++        "cleanup_ms": 0
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 17,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 39
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 40
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 41
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 42
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 2,
++        "correlation_ms": 69,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 18,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 41
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 42
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 43
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 44
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 0,
++        "correlation_ms": 72,
++        "cleanup_ms": 2
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 19,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 43
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 44
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 45
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 46
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 1,
++        "correlation_ms": 70,
++        "cleanup_ms": 1
++      },
++      "clean_exit": true
++    },
++    {
++      "cycle": 20,
++      "old": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 45
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 46
++        }
++      ],
++      "new": [
++        {
++          "windowId": 1,
++          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++          "existed": true,
++          "con_id": 47
++        },
++        {
++          "windowId": 7,
++          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++          "existed": true,
++          "con_id": 48
++        }
++      ],
++      "cardinality": 2,
++      "collisions": 0,
++      "missing": [],
++      "ready": {
++        "state": "ready",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++            "existed": true
++          },
++          {
++            "windowId": 7,
++            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++            "existed": true
++          }
++        ]
++      },
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 3,
++        "correlation_ms": 71,
++        "cleanup_ms": 0
++      },
++      "clean_exit": true
++    }
++  ],
++  "scope": "TEST_ONLY_HEADLESS_PRIVATE_FIREFOX",
++  "navigation_data_read": false,
++  "user_profile_access": false,
++  "laboratory": "/tmp/labfy-session-v2-TEST_ONLY-f932kfhx",
++  "initial_ready": {
++    "state": "ready",
++    "rows": [
++      {
++        "windowId": 1,
++        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++        "existed": false
++      }
++    ]
++  },
++  "logical_uuids": {
++    "A": "d61041d6-dc2c-4811-b014-4e17ce303884",
++    "B": "9d881f62-3e6d-4874-8122-675e3287cf4a"
++  },
++  "initial_mapping": {
++    "request": 2,
++    "result": "OK",
++    "rows": [
++      {
++        "windowId": 1,
++        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++        "existed": true,
++        "con_id": 6
++      },
++      {
++        "windowId": 23,
++        "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++        "existed": true,
++        "con_id": 7
++      }
++    ],
++    "times": {
++      "retrieval_ms": 1,
++      "preface_ms": 3,
++      "correlation_ms": 126,
++      "cleanup_ms": 3
++    }
++  },
++  "close_restore": {
++    "request": 3,
++    "result": "OK",
++    "before": [
++      {
++        "windowId": 1,
++        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++        "existed": true
++      },
++      {
++        "windowId": 23,
++        "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++        "existed": true
++      }
++    ],
++    "rows": [
++      {
++        "windowId": 23,
++        "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
++        "existed": true
++      },
++      {
++        "windowId": 31,
++        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
++        "existed": true
++      }
++    ]
++  },
++  "runtime_checks": [
++    {
++      "name": "duplicate_titles",
++      "pass": true
++    },
++    {
++      "name": "changing_titles",
++      "pass": true,
++      "times": {
++        "retrieval_ms": 1,
++        "preface_ms": 2,
++        "correlation_ms": 70,
++        "cleanup_ms": 2
++      }
++    },
++    {
++      "name": "cleanup_exception",
++      "pass": true,
++      "result": "TEST_EXCEPTION"
++    },
++    {
++      "name": "cleanup_timeout",
++      "pass": true,
++      "result": "CORRELATION_TIMEOUT"
++    },
++    {
++      "name": "native_host_absent",
++      "pass": true
++    },
++    {
++      "name": "native_host_restart",
++      "pass": true
++    },
++    {
++      "name": "background_restart",
++      "pass": true
++    },
++    {
++      "name": "background_restart_cleans_preface",
++      "pass": true
++    },
++    {
++      "name": "missing_uuid",
++      "pass": true
++    },
++    {
++      "name": "duplicate_uuid",
++      "pass": true
++    },
++    {
++      "name": "new_window_three_mapping",
++      "pass": true,
++      "result": "UNEXPECTED_EXTRA_WINDOW",
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 0,
++        "correlation_ms": 112,
++        "cleanup_ms": 4
++      }
++    },
++    {
++      "name": "five_window_mapping",
++      "pass": true,
++      "times": {
++        "retrieval_ms": 2,
++        "preface_ms": 2,
++        "correlation_ms": 215,
++        "cleanup_ms": 4
++      }
++    },
++    {
++      "name": "inverted_runtime_creation",
++      "pass": true,
++      "runtime_uuid_order": [
++        "9d881f62-3e6d-4874-8122-675e3287cf4a",
++        "d61041d6-dc2c-4811-b014-4e17ce303884"
++      ]
++    },
++    {
++      "name": "inverted_full_restart",
++      "pass": true,
++      "runtime_uuid_order": [
++        "9d881f62-3e6d-4874-8122-675e3287cf4a",
++        "d61041d6-dc2c-4811-b014-4e17ce303884"
++      ]
++    },
++    {
++      "name": "identical_titles_inverted_order",
++      "pass": true,
++      "uuid_tree_order": [
++        "9d881f62-3e6d-4874-8122-675e3287cf4a",
++        "d61041d6-dc2c-4811-b014-4e17ce303884"
++      ],
++      "same_pid": true,
++      "same_app_id": true,
++      "identical_titles": true
++    },
++    {
++      "name": "exact_firefox_anchors_swap",
++      "pass": true,
++      "final_tree": {
++        "TEST_ONLY_EXACT": {
++          "splitv": [
++            "A",
++            {
++              "splith": [
++                "K",
++                "B"
++              ]
++            }
++          ]
++        }
++      },
++      "uuid_positions": {
++        "9d881f62-3e6d-4874-8122-675e3287cf4a": [
++          "TEST_ONLY_EXACT",
++          [
++            0,
++            1,
++            1
++          ]
++        ],
++        "d61041d6-dc2c-4811-b014-4e17ce303884": [
++          "TEST_ONLY_EXACT",
++          [
++            0,
++            0
++          ]
++        ]
++      },
++      "swaps": [
++        {
++          "slot": "B",
++          "target": 53,
++          "anchor": 60,
++          "from": [
++            "TEST_ONLY_STAGE",
++            [
++              0
++            ]
++          ],
++          "to": [
++            "TEST_ONLY_EXACT",
++            [
++              0,
++              1,
++              1
++            ]
++          ],
++          "postcondition": true
++        },
++        {
++          "slot": "K",
++          "target": 61,
++          "anchor": 58,
++          "from": [
++            "TEST_ONLY_STAGE",
++            [
++              2
++            ]
++          ],
++          "to": [
++            "TEST_ONLY_EXACT",
++            [
++              0,
++              1,
++              0
++            ]
++          ],
++          "postcondition": true
++        },
++        {
++          "slot": "A",
++          "target": 54,
++          "anchor": 56,
++          "from": [
++            "TEST_ONLY_STAGE",
++            [
++              1
++            ]
++          ],
++          "to": [
++            "TEST_ONLY_EXACT",
++            [
++              0,
++              0
++            ]
++          ],
++          "postcondition": true
++        }
++      ],
++      "anchors_remaining": 0
++    },
++    {
++      "name": "provider_unavailable_preflight",
++      "pass": true
++    }
++  ],
++  "extension_absent": {
++    "pass": true,
++    "result": "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE",
++    "timeout_s": 2
++  },
++  "result": "PASS"
++}
+diff --git a/docs/research/session-v2-phase2b/security.json b/docs/research/session-v2-phase2b/security.json
+new file mode 100644
+index 00000000..ddfce1a2
+--- /dev/null
++++ b/docs/research/session-v2-phase2b/security.json
+@@ -0,0 +1,92 @@
++{
++  "checks": [
++    {
++      "name": "valid_schema",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_0",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_1",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_2",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_3",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_4",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_5",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_6",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_7",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_8",
++      "pass": true
++    },
++    {
++      "name": "invalid_schema_9",
++      "pass": true
++    },
++    {
++      "name": "duplicate_json_keys",
++      "pass": true
++    },
++    {
++      "name": "non_test_socket",
++      "pass": true
++    },
++    {
++      "name": "wire_reject_0",
++      "pass": true
++    },
++    {
++      "name": "wire_reject_1",
++      "pass": true
++    },
++    {
++      "name": "wire_reject_2",
++      "pass": true
++    },
++    {
++      "name": "wire_reject_3",
++      "pass": true
++    },
++    {
++      "name": "wire_reject_4",
++      "pass": true
++    },
++    {
++      "name": "readonly_ipc_1",
++      "pass": true
++    },
++    {
++      "name": "surface_cardinality_1",
++      "pass": true
++    },
++    {
++      "name": "readonly_ipc_2",
++      "pass": true
++    },
++    {
++      "name": "surface_cardinality_2",
++      "pass": true
++    }
++  ]
++}
+diff --git a/docs/research/session-v2-phase2b/title-cases.json b/docs/research/session-v2-phase2b/title-cases.json
+new file mode 100644
+index 00000000..f2ccdd2c
+--- /dev/null
++++ b/docs/research/session-v2-phase2b/title-cases.json
+@@ -0,0 +1,72 @@
++{
++  "cases": [
++    {
++      "count": 2,
++      "titles_equal": true,
++      "same_pid": true,
++      "mapping": {
++        "request": 2,
++        "result": "OK",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "4eba10d7-d96f-4e24-9e46-7a1865f2a451",
++            "existed": true,
++            "con_id": 8
++          },
++          {
++            "windowId": 7,
++            "uuid": "ae985b4b-8965-4cf9-8bfa-15ed87e387f3",
++            "existed": true,
++            "con_id": 9
++          }
++        ],
++        "times": {
++          "retrieval_ms": 0,
++          "preface_ms": 0,
++          "correlation_ms": 92,
++          "cleanup_ms": 1
++        }
++      },
++      "cleaned": true
++    },
++    {
++      "count": 3,
++      "titles_equal": true,
++      "same_pid": true,
++      "mapping": {
++        "request": 4,
++        "result": "OK",
++        "rows": [
++          {
++            "windowId": 1,
++            "uuid": "4eba10d7-d96f-4e24-9e46-7a1865f2a451",
++            "existed": true,
++            "con_id": 8
++          },
++          {
++            "windowId": 7,
++            "uuid": "ae985b4b-8965-4cf9-8bfa-15ed87e387f3",
++            "existed": true,
++            "con_id": 9
++          },
++          {
++            "windowId": 33,
++            "uuid": "901d0e0a-aacb-4b89-9986-76e7dc17755b",
++            "existed": true,
++            "con_id": 10
++          }
++        ],
++        "times": {
++          "retrieval_ms": 1,
++          "preface_ms": 1,
++          "correlation_ms": 122,
++          "cleanup_ms": 3
++        }
++      },
++      "cleaned": true
++    }
++  ],
++  "automatic_launch_ready_ms": 1388.543421999202,
++  "pass": true
++}
+diff --git a/docs/session-restore-v2-phase2b.md b/docs/session-restore-v2-phase2b.md
+new file mode 100644
+index 00000000..26b5b396
+--- /dev/null
++++ b/docs/session-restore-v2-phase2b.md
+@@ -0,0 +1,441 @@
++# QUICKSHELL_SWAY_SESSION_RESTORE_V2_PHASE2B_FIREFOX_WINDOW_IDENTITY_BRIDGE_V1
++
++Recherche et prototypes exclusivement. Aucun Firefox utilisateur, native host
++production, changement QuickShell, logout/login réel, changement `.dotfiles` ou
++push. Les phases précédentes restent figées.
++
++## Conclusion proposée à la revue
++
++```text
++WINDOW_VALUE_CLOSE_RESTORE=PASS
++WINDOW_VALUE_FULL_RESTART_RESTORE=PASS
++DUPLICATE_TITLE_UUID_IDENTITY=PASS
++TITLE_PREFACE_SWAY_CORRELATION=PASS
++EXACT_FIREFOX_ANCHORS_SWAP=PASS
++GO_FIREFOX_EXACT_IDENTITY_BRIDGE
++GO_ANCHORS_SWAP
++GO_FIREFOX_EXACT_IDENTITY
++MULTI_OUTPUT_PHYSICAL=UNVALIDATED
++PRODUCTION_IMPLEMENTATION=NOT_STARTED
++```
++
++GO sur Firefox 157.0-1 local, fenêtres normales TEST_ONLY, session native restaurée
++et même ID d'extension. Le pont fournit une identité exacte de **fenêtre logique**,
++pas une connaissance du contenu Netflix/ChatGPT. Labfy capture l'UUID présente
++à chaque position initiale puis remet cette même UUID à cette position. Firefox
++reste seul responsable du contenu. La recette réelle Netflix/ChatGPT n'a pas été
++effectuée et n'est pas revendiquée.
++
++Le NO-GO Phase 2 est levé par une capacité nouvelle coopérative, pas par une
++réinterprétation des anciennes preuves. Sans ce provider, le NO-GO exact reste
++applicable. Aucun fallback implicite vers titre, PID ou ordre.
++
++## 1. Commit Phase 2 et isolation
++
++```text
++168bedb486231a6be40dc6173165f9883e49cf83
++research(session-v2): validate anchors swap engine
++```
++
++Seuls les 24 fichiers Phase 2 ont été inclus après revalidation des 78 contrôles
++et des gates acquis. Pas de push. Les hooks ont été désactivés pour cette seule
++commande documentaire/expérimentale. Aucun commit Phase 2B.
++
++Worktree : `/home/fy59/Documents/Development/labfy-session-restore-v2`, branche
++`refactor/session-restore-v2`. Dépôt actif : HEAD
++`d41131037fc9aa468350134451cb137e37bfb3e4`, SHA-256 de `git diff --binary HEAD`
++inchangé : `fa6046538b3bf452009993cb79de9c123d54095336240e8942c127885716e2f3`.
++
++## 2. APIs Firefox auditées
++
++Audit des schémas et implémentations réellement installés, dans les deux
++`omni.ja` de Firefox 157.0-1. Révision source déclarée :
++`8eb25af4acf031ab1e06abf1a912275083c820ed`. Empreintes dans
++`research/session-v2-phase2b/api-audit.json`.
++
++| API | Permission locale | Usage effectivement testé |
++|---|---|---|
++| sessions.setWindowValue | sessions | UUID v4 affectée à la fenêtre |
++| sessions.getWindowValue | sessions | Lecture de cette seule clé Labfy |
++| sessions.removeWindowValue | sessions | Injection contrôlée de valeur absente |
++| windows.getAll | Aucune permission supplémentaire | populate=false ; extraction de id seulement |
++| windows.update | Aucune permission supplémentaire | titlePreface temporaire puis chaîne vide |
++| windows.onCreated | Aucune permission supplémentaire | Attribution aux nouvelles fenêtres |
++| windows.onRemoved | Aucune permission supplémentaire | Événement de cycle de vie, ID uniquement |
++| runtime.connectNative | nativeMessaging | Canal persistant du pilote expérimental |
++| runtime.sendNativeMessage | nativeMessaging | Host one-shot de corrélation |
++
++La documentation officielle décrit la visibilité des valeurs par la seule
++extension propriétaire et la conservation close/restore, avec changement possible
++de windowId : [setWindowValue](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/setWindowValue),
++[getWindowValue](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/getWindowValue),
++[removeWindowValue](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/removeWindowValue).
++Les vingt redémarrages ci-dessous apportent la preuve runtime supplémentaire.
++
++Les références d'énumération et de cycle de vie sont
++[getAll](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/getAll),
++[onCreated](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/onCreated)
++et [onRemoved](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/onRemoved).
++La présence et les permissions ne sont pas inférées de versions historiques :
++elles sont aussi extraites des schémas locaux.
++
++## 3. Permissions
++
++Manifest V2 expérimental, background persistant, ID fixe :
++`labfy-window-identity-test@labfy.invalid`.
++
++```json
++{"permissions": ["sessions", "nativeMessaging"]}
++```
++
++Pas de permission `tabs`, host permission, content script, history, cookies,
++storage ou management. L'extension ne demande pas de données d'onglets.
++`sessions` est une permission large de l'API Firefox ; notre code ne consomme
++que les valeurs Labfy et, dans le pilote close/restore, `sessions.restore()` dont
++il ignore complètement le retour. Aucun `getRecentlyClosed()`.
++
++## 4. Profil et installation TEST_ONLY
++
++Un nouveau profil explicite et HOME/XDG privés sont créés sous un laboratoire
++`/tmp/labfy-session-v2-TEST_ONLY-*`, avec bus de session utilisateur inaccessible.
++Toutes les surfaces sont dans un SwayFX headless privé. Firefox est lancé avec
++`--no-remote --profile <profil privé> --name TEST_ONLY_FIREFOX`.
++
++Le Firefox système est copié dans ce laboratoire. Ses binaires et `omni.ja`
++restent identiques aux originaux ; aucune bibliothèque modifiée, aucun patch de
++vérification de signature. Le paquet Arch expose déjà
++`MOZ_UNSIGNED_APP_SCOPE=true`. Le XPI de test est placé dans le `browser/extensions`
++de cette **copie privée** et activé par les prefs de scope du **profil privé**.
++Cela permet une extension réellement présente après restart, sans réinstallation
++Marionette à chaque cycle et sans compte de signature externe.
++
++Ce mode d'installation n'est pas une recommandation de distribution production.
++La Phase 3 devra traiter signature/installation et consentement normalement.
++Le vrai `/usr/lib/firefox` et le vrai HOME Mozilla ne sont pas modifiés.
++
++A est une page HTML locale du worktree ; B est la page HTML synthétique empaquetée
++dans le XPI. A est créée seule, son UUID est capturée, puis B est créée par une
++opération de test à destination locale fixe. L'oracle A/B vient donc de la
++création contrôlée et des UUID, pas d'un classement ultérieur des titres.
++Les pages modifient elles-mêmes leurs titres ; aucun script ne lit leur contenu.
++
++## 5–7. Valeurs, close/restore et arrêt complet
++
++Clé : `labfy.session.window_uuid`. Valeur : `crypto.randomUUID()` v4.
++Une valeur déjà présente est conservée ; une fenêtre nouvelle reçoit une valeur
++neuve. La persistance appartient à Firefox, pas au host ni à QuickShell.
++
++Close/restore : Window A passe de windowId 1 à 31 dans la série retenue ;
++`getWindowValue(31, KEY)` retrouve exactement UUID_A. B reste présente. PASS.
++
++Quit/relaunch : fermeture globale propre par Marionette, attente de sortie code 0,
++attente de disparition des surfaces, puis **un seul lancement sans URL**.
++`browser.startup.page=3` est défini uniquement dans le profil TEST_ONLY.
++L'extension démarre normalement et retrouve les UUID existantes. Aucun fichier
++sessionstore n'est ouvert par nos scripts ; Firefox utilise naturellement ses
++propres mécanismes internes via les APIs autorisées.
++
++## 8. Vingt cycles retenus
++
++Chaque ligne conserve les UUID complètes dans `results.json`, mais aucune URL ni
++chaîne de titre. L'ordre des colonnes IDs ci-dessous est B,A, l'ordre runtime
++observé, et non l'ordre cible A,B.
++
++| Cycle | Anciens windowIds | Nouveaux windowIds | UUID retrouvées | Cardinalité | Collisions | Manquantes |
++|---:|---|---|---|---:|---:|---:|
++| 1 | 23,31 | 1,7 | B,A | 2 | 0 | 0 |
++| 2 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 3 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 4 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 5 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 6 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 7 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 8 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 9 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 10 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 11 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 12 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 13 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 14 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 15 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 16 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 17 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 18 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 19 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++| 20 | 1,7 | 1,7 | B,A | 2 | 0 | 0 |
++
++Firefox peut réutiliser les mêmes **nombres** windowId au démarrage suivant.
++Ce n'est pas une identité persistante : le premier cycle et le close/restore
++démontrent leurs changements, et le pont n'en dépend pas. Les con_id de chaque
++cycle sont des observations runtime, jamais des champs du snapshot proposé.
++
++## 9–10. Titres dupliqués et collisions d'UUID
++
++Deux puis trois fenêtres réellement de même PID et de titres égaux sont mappées
++vers des con_id distincts ; leurs UUID restent distinctes. Les preuves booléennes
++et mappings sont dans `title-cases.json`, sans texte de titre.
++
++Un test séparé échantillonne les titres pendant le mapping, constate leur
++changement, puis jette les chaînes ; le mapping reste exact. Aucun hash de titre.
++
++Une collision d'UUID est injectée par `setWindowValue` sur deux fenêtres réelles.
++La demande de mapping échoue avant le premier préfixe :
++`EXACT_WINDOW_IDENTITY_COLLISION`. Aucun choix arbitraire, aucune fermeture.
++
++## 11–13. titlePreface, corrélation et fallback
++
++Pour chaque fenêtre, l'extension génère un nouveau token aléatoire runtime,
++indépendant de l'UUID, applique `[LABFY:<token>] ` avec `windows.update`, demande
++la corrélation, puis remet `titlePreface` à `""` dans un `finally`.
++
++Le host exige un préfixe exact, l'app-id de test exact, et **une seule** surface.
++Il lit Sway GET_TREE et ne retourne que UUID, con_id, résultat. Le suffixe du
++titre n'est ni extrait pour du matching, ni persisté, ni transmis.
++
++Le nettoyage est testé après succès, exception, timeout, host absent et reload du
++background avec un préfixe encore présent. Au démarrage, le background efface les
++préfixes de ses fenêtres avant de reprendre le protocole.
++
++La documentation de [windows.update](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/update)
++prévoit `titlePreface`, avec réserve pour certaines fenêtres sans titre. Nos
++preuves portent sur les fenêtres normales synthétiques titrées. Une corrélation
++absente doit expirer proprement ; pas d'extension silencieuse du support.
++
++`FOCUS_SWAY_CORRELATION=NOT_TESTED_NOT_NEEDED` : le chemin prioritaire passe,
++donc aucun fallback focus ni focus churn ajouté.
++
++Un background tué ne peut pas exécuter son finally. Le reload suivant nettoie
++effectivement le préfixe dans le test ; une extension définitivement désactivée
++au milieu d'un mapping ne bénéficie pas d'une garantie de nettoyage autonome
++en temps borné dans ce prototype. Cela doit être traité comme provider interrompu,
++jamais comme identité permanente ou succès de restore.
++
++## 14–16. Hosts, protocole et sécurité
++
++Deux hosts **expérimentaux** distincts :
++
++- `labfy_test_identity` : corrélation one-shot, aucun canal de commandes de test ;
++- `labfy_test_control` : pilote du laboratoire, fermeture/restauration/injection
++  de faute, à exclure entièrement de la production.
++
++Les manifests sont dans le HOME privé de l'enfant, mode 0600, sous un répertoire
++privé ; les lanceurs sont 0700. `allowed_extensions` contient seulement l'ID fixe,
++sans wildcard. Les chemins IPC sont fixés dans les lanceurs créés par le harness,
++jamais reçus dans les messages.
++
++```json
++{"op":"map-window","uuid":"<UUID-v4>","runtime_token":"<32-hex>"}
++```
++
++```json
++{"result":"OK","uuid":"<UUID-v4>","con_id":123}
++```
++
++Trois clés exactes en entrée, UUID v4 canonique et token validés, opérations
++inconnues et clés supplémentaires refusées, clés JSON dupliquées refusées.
++Messages natifs limités à 4096 octets ; header uint32 natif conforme au protocole
++Firefox, pas à un format persistant. Lecture encadrée, délais de message/IPC,
++réponse tree plafonnée à 4 MiB, retry de corrélation borné à deux secondes.
++L'IPC possède aussi un délai global de lecture ; pas de boucle sans fin.
++
++22 tests de sécurité passent : schéma, UUID, token, op, troncature, longueur,
++JSON/UTF-8 invalide, socket non TEST_ONLY, doublons JSON, unicité de surface et
++vérification du type IPC GET_TREE sur serveur contrôlé. Aucun shell, argv ou
++environnement reçu par le host de corrélation. Ses arguments de démarrage viennent
++du lanceur privé, pas du protocole de l'extension.
++
++Sources : [Native messaging](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging),
++[Native manifests](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_manifests),
++[connectNative](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connectNative),
++[sendNativeMessage](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendNativeMessage).
++
++Modèle de confiance : extension et host installés volontairement, socket du bon
++compositeur, applications non malveillantes. Un titre/app-id Wayland reste
++déclaratif ; ce protocole n'est pas une frontière contre un processus local
++compromis capable d'observer les tokens puis d'usurper des surfaces. Les ambiguïtés
++visibles sont refusées ; aucune résistance cryptographique à ce scénario n'est
++revendiquée.
++
++## 17–18. Mapping et identité dans le snapshot
++
++```text
++slot exact → UUID persistante de fenêtre → windowId Firefox actuel
++          → token éphémère → con_id Sway actuel → swap ciblé
++```
++
++Le mapping est bijectif, vérifié avant/après placement. Proposition de delta au
++format, sans modification du schéma Phase 2 figé :
++
++```json
++{
++  "slot_id": "firefox-a",
++  "application_id": "firefox",
++  "identity_requirement": "exact",
++  "identity_evidence": {
++    "type": "firefox-session-window-uuid",
++    "id": "d61041d6-dc2c-4811-b014-4e17ce303884"
++  }
++}
++```
++
++Ce UUID provient du laboratoire, pas d'un profil utilisateur. Aucun windowId,
++con_id, PID, préfixe, titre ou URL dans le snapshot proposé. L'application doit
++être associée au bon profil/provider ; le prototype valide un seul profil.
++
++## 19–21. Refus exacts
++
++| Situation | Résultat |
++|---|---|
++| UUID attendue absente ou remplacée par une valeur nouvelle | EXACT_WINDOW_IDENTITY_MISSING |
++| Deux fenêtres annoncent la même UUID | EXACT_WINDOW_IDENTITY_COLLISION |
++| Nouvelle fenêtre après capture | UUID neuve puis UNEXPECTED_EXTRA_WINDOW |
++| Host absent | FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE |
++| Extension effectivement absente | FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE après délai |
++
++L'ensemble des UUID observées doit être comparé à l'ensemble attendu. Une fenêtre
++sans valeur peut recevoir une UUID neuve au démarrage ; cela ne reconstitue jamais
++l'ancienne identité exacte manquante. Le preflight doit alors refuser.
++
++L'absence d'extension est testée réellement en retirant le XPI de la copie privée
++avant un dernier lancement. Aucun événement provider n'arrive dans le délai de
++deux secondes du test. Cette désinstallation finale n'est pas suivie d'une preuve
++de persistance : Firefox est libre de nettoyer les données de l'extension retirée.
++
++Les politiques `best-effort` restent distinctes et hors implémentation ici.
++Elles ne sont utilisées dans aucun test exact.
++
++## 22–23. Redémarrages et restauration automatique
++
++`runtime.reload()` conserve les UUID et rétablit le canal du pilote. Un reload
++avec marqueur visible prouve le cleanup de démarrage. Le native host one-shot
++est recréé pour les requêtes ; son absence puis son retour ne changent aucune
++UUID. Aucun daemon ne détient l'identité persistante.
++
++QuickShell n'est jamais lancé dans le laboratoire. Les cycles complets n'ont
++besoin ni de réinstaller l'extension ni de cliquer sur « restaurer Firefox » :
++launch once → restauration native → lecture UUID → corrélation par le pont.
++Le harness joue seulement le rôle du futur moteur et demande les mappings.
++
++## 24–26. Anchors-swap et ordre inversé
++
++Le moteur Phase 2 est réutilisé **sans modifier ses fichiers figés**.
++L'app-id Firefox est explicitement TEST_ONLY, ce qui respecte ses protections.
++Le test emploie aussi un vrai Kitty TEST_ONLY.
++
++```text
++V[UUID_A, H[Kitty, UUID_B]]
++```
++
++Fermer/restaurer A pendant que B reste ouverte inverse l'ordre runtime. Un arrêt
++complet supplémentaire conserve ensuite l'ordre de restauration **B,A**. Le tree
++Sway d'entrée est vérifié B,A ; si nécessaire le harness le force sur ces seules
++surfaces, et ce préconditionnement est distinct du moteur de placement.
++
++Titres identiques, même PID, même app-id : les swaps sont volontairement consommés
++B, Kitty, A. Après nettoyage et nouvelle corrélation indépendante :
++
++- UUID_A est dans la feuille supérieure ;
++- UUID_B est dans la feuille inférieure droite ;
++- Kitty est dans la feuille inférieure gauche ;
++- arbre normalisé exact, aucun anchor restant.
++
++La preuve `exact_firefox_anchors_swap` conserve les UUID et positions runtime,
++ainsi que les pré/postconditions des trois swaps. Le moteur ne consulte jamais
++l'ordre pour choisir la signification d'un slot.
++
++## 27. Privacy
++
++L'extension ne lit ni URL, titre d'onglet, historique, cookies, contenu, ni fichier
++de profil. `getAll(populate=false)` est immédiatement réduit aux IDs. Le host
++reçoit seulement UUID et token ; il compare le préfixe du titre Sway en mémoire,
++sans conserver le titre original. Cette consultation de préfixe est le mécanisme
++explicitement testé, pas un matching sur titre sémantique.
++
++Les preuves contiennent UUID, IDs runtime, états, booléens, durées et raisons.
++Pas de chaînes de titres ni de données de navigation. Les pages synthétiques
++contiennent naturellement leur propre HTML/texte, jamais exporté dans le protocole.
++Les logs du laboratoire ne sont pas une proposition de logs production.
++Les valeurs persistantes sont uniquement écrites via l'API native Firefox.
++
++## 28. Performances
++
++Mesures indicatives, un passage, en millisecondes ; 0 signifie inférieur à la
++résolution observée, pas coût nul. Host Python one-shot lancé par Firefox.
++
++| Fenêtres | Lecture UUID | Application préfixes | Corrélation | Nettoyage | Total indicatif |
++|---:|---:|---:|---:|---:|---:|
++| 2, probe complémentaire | 0 | 0 | 92 | 1 | 93 |
++| 3, même probe | 1 | 1 | 122 | 3 | 127 |
++| 5, série principale | 2 | 2 | 215 | 4 | 223 |
++
++Relance Firefox automatique jusqu'au provider prêt : environ 1389 ms dans le
++probe complémentaire. Le coût du pont est sensiblement inférieur sur cette
++machine, sans extrapolation à tous profils ni benchmark statistique. Les attentes
++artificielles du test « titres changeants » sont exclues des temps de phases.
++
++## 29–30. Verdict et recommandation Phase 3
++
++**GO_FIREFOX_EXACT_IDENTITY_BRIDGE**. Tous les gates demandés sont étayés :
++persistance full restart, distinction des UUID, titres dupliqués/changeants,
++ordre inversé, mapping bijectif, cleanup des chemins testés, privacy, host strict
++et placement anchors-swap exact.
++
++Après revue, architecture recommandée : petite WebExtension + petit native
++identity bridge + slots exacts V2. Aucun transfert du host de pilotage de test.
++L'extension devra être opt-in, installée/signée normalement, conserver un ID
++stable, et la restauration native du bon profil devra être consentie.
++
++À spécifier avant production : protocole versionné et handshake du provider,
++attente de stabilisation Firefox sans réassignation prématurée, concurrence avec
++ouverture/fermeture de fenêtres, isolation multi-profils, timeout et nettoyage
++après disparition définitive du background, conflits éventuels avec une autre
++extension utilisant titlePreface. Ne pas copier les délais heuristiques de ce
++prototype comme contrat produit. Une UUID effacée/perdue doit rester un refus
++explicite, pas un prétexte à réutiliser ordre ou titre.
++
++Ce GO ne valide ni session corrompue, ni suppression du profil/de l'extension,
++ni crash Firefox brutal, ni navigation privée, ni toutes les fenêtres sans titre,
++ni résistance à un client Wayland malveillant. Les upgrades Firefox devront
++rejouer les tests. La recette réelle logout/login et multi-output physique reste
++future. **Aucune implémentation production n'est autorisée par ce rapport.**
++
++## 31. Validation, fichiers et portée des comptes
++
++Fichiers expérimentaux dans `prototype/firefox-window-identity/` : manifest,
++background, host read-only, host de pilotage, pages, harness, tests sécurité,
++probe titres, audit des APIs et validateur. Preuves sous
++`docs/research/session-v2-phase2b/`.
++
++- Série principale : vingt full restarts, plus un full restart inversé dédié.
++- Dix-sept assertions/scénarios complémentaires dans `runtime_checks` ; ces
++  assertions ne sont pas dix-sept cycles complets supplémentaires.
++- Extension réellement absente : un scénario distinct.
++- Probe titres : deux cas, deux et trois fenêtres, avec une relance préparatoire.
++- Sécurité : vingt-deux contrôles du parseur et du host, pas vingt-deux restores.
++- `evidence_checks` : intégrité, syntaxe, permissions, audit privacy statique,
++  lecture des preuves, copies binaires, absence de processus et manifeste.
++
++Les essais exploratoires ne s'ajoutent pas à ces totaux. Une erreur du harness
++de désinstallation a été corrigée : le XPI désactivé doit sortir du dossier
++scanné, sinon Firefox le supprime. La série finale complète passe après correction.
++L'extraction source emploie Info-ZIP, les ZIP optimisés Mozilla n'étant pas lus
++directement par `zipfile` Python local. Ce n'est pas un défaut du pont.
++
++`validation.json` sépare ces catégories et contient les SHA-256 ; `phase2b.patch`
++capture les nouveaux fichiers sans toucher l'index réel. Les répertoires privés
++du laboratoire sont conservés pour diagnostic, sans processus actif. Aucun
++profil utilisateur ni contenu utilisateur n'y a été copié.
++
++## 32–33. État Git final
++
++```text
++?? docs/research/session-v2-phase2b/
++?? docs/session-restore-v2-phase2b.md
++?? prototype/firefox-window-identity/
++```
++
++`git diff --check` vide ; les fichiers non suivis sont également contrôlés par le
++validateur. Aucun changement suivi après le commit Phase 2. Aucune modification
++de production, aucun push, aucune revue indépendante revendiquée.
++
++QUICKSHELL_SWAY_SESSION_RESTORE_V2_PHASE2B_FIREFOX_WINDOW_IDENTITY_BRIDGE_V1=READY_FOR_REVIEW
+diff --git a/prototype/firefox-window-identity/audit.py b/prototype/firefox-window-identity/audit.py
+new file mode 100644
+index 00000000..59bc7c5d
+--- /dev/null
++++ b/prototype/firefox-window-identity/audit.py
+@@ -0,0 +1,63 @@
++"""Audit des schémas/code du paquet Firefox installé, jamais des profils."""
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++from research import REPO, atomic_json
++
++
++class Archive:
++    """omni.ja est un ZIP optimisé Mozilla ; Info-ZIP sait lire son index décalé."""
++    def __init__(self, path): self.path = path
++    def read(self, member):
++        reply = subprocess.run(["unzip", "-p", self.path, member], capture_output=True, timeout=5)
++        if not reply.stdout or len(reply.stdout) > 1024 * 1024: raise ValueError("SOURCE_EXTRACTION_FAILED")
++        return reply.stdout
++    def __enter__(self): return self
++    def __exit__(self, *_): pass
++
++
++def main():
++    sources = []
++    apis = []
++    with Archive("/usr/lib/firefox/browser/omni.ja") as archive:
++        for name, required in (("sessions", ["setWindowValue", "getWindowValue", "removeWindowValue"]),
++                               ("windows", ["getAll", "update", "onCreated", "onRemoved"])):
++            path = f"chrome/browser/content/browser/schemas/{name}.json"
++            data = archive.read(path)
++            schema = next(x for x in json.loads(data) if x["namespace"] == name)
++            sources.append({"archive": "browser/omni.ja", "member": path, "sha256": hashlib.sha256(data).hexdigest()})
++            for api in required:
++                item = next(x for x in schema.get("functions", []) + schema.get("events", []) if x["name"] == api)
++                apis.append({"api": name + "." + api, "available": True,
++                             "permissions": item.get("permissions", schema.get("permissions", []))})
++        for name in ("ext-sessions.js", "ext-windows.js"):
++            path = "chrome/browser/content/browser/parent/" + name
++            data = archive.read(path)
++            sources.append({"archive": "browser/omni.ja", "member": path, "sha256": hashlib.sha256(data).hexdigest()})
++    with Archive("/usr/lib/firefox/omni.ja") as archive:
++        path = "chrome/toolkit/content/extensions/schemas/runtime.json"
++        data = archive.read(path)
++        schema = next(x for x in json.loads(data) if x["namespace"] == "runtime")
++        sources.append({"archive": "omni.ja", "member": path, "sha256": hashlib.sha256(data).hexdigest()})
++        for name in ("connectNative", "sendNativeMessage"):
++            api = next(x for x in schema["functions"] if x["name"] == name)
++            apis.append({"api": "runtime." + name, "available": True, "permissions": api["permissions"]})
++        constants = archive.read("modules/AppConstants.sys.mjs").decode()
++        signing = "MOZ_REQUIRE_SIGNING: true" in constants
++        unsigned_app = "MOZ_UNSIGNED_APP_SCOPE: true" in constants
++        for path in ("modules/AppConstants.sys.mjs", "modules/addons/XPIInstall.sys.mjs", "modules/addons/XPIDatabase.sys.mjs"):
++            sources.append({"archive": "omni.ja", "member": path, "sha256": hashlib.sha256(archive.read(path)).hexdigest()})
++    app = Path("/usr/lib/firefox/application.ini").read_text()
++    stamp = re.search(r"SourceStamp=(\w+)", app)[1]
++    result = {"version": "157.0", "package": "157.0-1", "source_revision": stamp,
++              "apis": apis, "sources": sources, "require_signing": signing, "unsigned_application_scope": unsigned_app,
++              "official_documentation": [
++                  "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/" + r["api"].replace(".", "/") for r in apis],
++              "profile_read": False}
++    atomic_json(REPO / "docs/research/session-v2-phase2b/api-audit.json", result)
++    print("local APIs", len(apis), "PASS")
++
++
++if __name__ == "__main__": main()
+diff --git a/prototype/firefox-window-identity/control_host.py b/prototype/firefox-window-identity/control_host.py
+new file mode 100644
+index 00000000..e99d713a
+--- /dev/null
++++ b/prototype/firefox-window-identity/control_host.py
+@@ -0,0 +1,28 @@
++#!/usr/bin/python3
++"""Transport du pilote TEST_ONLY distinct du host read-only de corrélation.
++
++Aucune exécution de commande : passage de JSON encadré au socket privé possédé
++par le harness. Les opérations de test sont allowlistées dans l'extension.
++"""
++import select
++import socket
++import sys
++from native_host import read_message, write_message
++
++
++def main(path):
++    if not path.startswith("/tmp/labfy-session-v2-TEST_ONLY-"):
++        raise ValueError("NON_TEST_SOCKET_FORBIDDEN")
++    with socket.socket(socket.AF_UNIX) as connection:
++        connection.connect(path)
++        stream = connection.makefile("rwb", buffering=0)
++        while True:
++            ready, _, _ = select.select([sys.stdin.buffer.raw, stream], [], [], 30)
++            if not ready: break
++            for source in ready:
++                try: value = read_message(source)
++                except ValueError: return
++                write_message(stream if source is sys.stdin.buffer.raw else sys.stdout.buffer, value)
++
++
++if __name__ == "__main__": main(sys.argv[1])
+diff --git a/prototype/firefox-window-identity/extension/background.js b/prototype/firefox-window-identity/extension/background.js
+new file mode 100644
+index 00000000..19136473
+--- /dev/null
++++ b/prototype/firefox-window-identity/extension/background.js
+@@ -0,0 +1,132 @@
++/* TEST_ONLY : aucun accès tabs, contenu, URL ou titre. Le pilote natif séparé
++ * injecte uniquement des opérations de test allowlistées, jamais du JavaScript.
++ * L'UUID appartient à la fenêtre ; le windowId n'est qu'une adresse runtime.
++ */
++"use strict";
++const KEY = "labfy.session.window_uuid";
++const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
++const HOST = "labfy_test_identity";
++const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
++let chain = Promise.resolve();
++let events = [];
++let control;
++const windowIds = async () => (await browser.windows.getAll({populate: false, windowTypes: ["normal"]})).map(w => w.id);
++async function inventory(create = false) {
++  const rows = [];
++  for (const windowId of await windowIds()) {
++    let uuid = await browser.sessions.getWindowValue(windowId, KEY);
++    const existed = uuid !== undefined;
++    if (!existed && create) {
++      uuid = crypto.randomUUID();
++      await browser.sessions.setWindowValue(windowId, KEY, uuid);
++    }
++    if (uuid !== undefined && !UUID.test(uuid)) throw new Error("INVALID_UUID");
++    rows.push({windowId, uuid: uuid ?? null, existed});
++  }
++  return rows;
++}
++function validate(rows) {
++  if (rows.some(r => r.uuid === null)) throw new Error("EXACT_WINDOW_IDENTITY_MISSING");
++  if (new Set(rows.map(r => r.uuid)).size !== rows.length) throw new Error("EXACT_WINDOW_IDENTITY_COLLISION");
++}
++async function mapAll(mode = "normal") {
++  const start = performance.now();
++  const rows = await inventory(false);
++  const retrieval_ms = performance.now() - start;
++  validate(rows);
++  const mapped = [];
++  const times = {retrieval_ms, preface_ms: 0, correlation_ms: 0, cleanup_ms: 0};
++  for (const row of rows) {
++    const token = crypto.randomUUID().replaceAll("-", "");
++    let t;
++    try {
++      t = performance.now();
++      await browser.windows.update(row.windowId, {titlePreface: `[LABFY:${token}] `});
++      times.preface_ms += performance.now() - t;
++      if (mode === "exception") throw new Error("TEST_EXCEPTION");
++      if (mode === "changing") await sleep(350);
++      t = performance.now();
++      // Le timeout synthétique demande un token absent, sans contenu sensible.
++      const runtime_token = mode === "timeout" ? "0".repeat(32) : token;
++      let answer;
++      try {
++        answer = await browser.runtime.sendNativeMessage(HOST, {op: "map-window", uuid: row.uuid, runtime_token});
++      } catch (_) { throw new Error("FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE"); }
++      times.correlation_ms += performance.now() - t;
++      if (answer.result !== "OK") throw new Error(answer.result);
++      if (answer.uuid !== row.uuid || !Number.isSafeInteger(answer.con_id)) throw new Error("INVALID_HOST_RESPONSE");
++      mapped.push({...row, con_id: answer.con_id});
++    } finally {
++      t = performance.now();
++      await browser.windows.update(row.windowId, {titlePreface: ""});
++      times.cleanup_ms += performance.now() - t;
++    }
++  }
++  if (new Set(mapped.map(r => r.con_id)).size !== mapped.length) throw new Error("SURFACE_COLLISION");
++  return {rows: mapped, times};
++}
++async function execute(cmd) {
++  if (!cmd || typeof cmd !== "object") throw new Error("INVALID_CONTROL");
++  switch (cmd.op) {
++    case "inventory": return {rows: await inventory(false), events: events.splice(0)};
++    case "assign": return {rows: await inventory(true)};
++    case "create-test-window": {
++      // Page locale de l'extension, destination fixe ; aucun input URL ni lecture.
++      const created = await browser.windows.create({url: browser.runtime.getURL("B.html")});
++      await inventory(true);
++      return {windowId: created.id, rows: await inventory(false)};
++    }
++    case "remove-test-window":
++      await browser.windows.remove(cmd.windowId); return {result: "OK"};
++    case "map": return await mapAll(cmd.mode);
++    case "remove-value":
++      await browser.sessions.removeWindowValue(cmd.windowId, KEY); return {result: "OK"};
++    case "set-value":
++      if (!UUID.test(cmd.uuid)) throw new Error("INVALID_UUID");
++      await browser.sessions.setWindowValue(cmd.windowId, KEY, cmd.uuid); return {result: "OK"};
++    case "close-restore": {
++      const before = await inventory(false);
++      await browser.windows.remove(cmd.windowId);
++      await sleep(300);
++      // Aucun getRecentlyClosed, aucune inspection du retour (qui peut porter tabs).
++      await browser.sessions.restore();
++      await sleep(800);
++      return {before, rows: await inventory(false)};
++    }
++    case "reload":
++      setTimeout(() => browser.runtime.reload(), 100); return {result: "RELOADING"};
++    case "reload-with-preface": {
++      const ids = await windowIds();
++      await browser.windows.update(ids[0], {titlePreface: `[LABFY:${crypto.randomUUID().replaceAll("-", "")}] `});
++      setTimeout(() => browser.runtime.reload(), 500); return {result: "RELOADING"};
++    }
++    default: throw new Error("UNKNOWN_CONTROL_OP");
++  }
++}
++function enqueue(fn) {
++  const result = chain.then(fn);
++  chain = result.catch(() => {});
++  return result;
++}
++browser.windows.onCreated.addListener(w => {
++  events.push({state: "created", windowId: w.id});
++  if (events.length > 100) events.shift();
++  enqueue(async () => { await sleep(300); await inventory(true); }).catch(() => {});
++});
++browser.windows.onRemoved.addListener(windowId => {
++  events.push({state: "removed", windowId});
++  if (events.length > 100) events.shift();
++});
++async function startup() {
++  // Nettoyage idempotent, y compris après redémarrage du background.
++  for (const id of await windowIds()) await browser.windows.update(id, {titlePreface: ""});
++  await sleep(500);
++  const first = await inventory(true);
++  control = browser.runtime.connectNative("labfy_test_control");
++  control.onMessage.addListener(cmd => enqueue(async () => {
++    try { control.postMessage({request: cmd.request, result: "OK", ...await execute(cmd)}); }
++    catch (e) { control.postMessage({request: cmd.request, result: String(e.message).match(/^[A-Z_]+$/)?.[0] ?? "BRIDGE_ERROR"}); }
++  }));
++  control.postMessage({state: "ready", rows: first});
++}
++enqueue(startup).catch(() => {});
+diff --git a/prototype/firefox-window-identity/extension/manifest.json b/prototype/firefox-window-identity/extension/manifest.json
+new file mode 100644
+index 00000000..514dc064
+--- /dev/null
++++ b/prototype/firefox-window-identity/extension/manifest.json
+@@ -0,0 +1,8 @@
++{
++  "manifest_version": 2,
++  "name": "Labfy TEST_ONLY Window Identity",
++  "version": "0.1.0",
++  "browser_specific_settings": {"gecko": {"id": "labfy-window-identity-test@labfy.invalid", "strict_min_version": "157.0"}},
++  "permissions": ["sessions", "nativeMessaging"],
++  "background": {"scripts": ["background.js"], "persistent": true}
++}
+diff --git a/prototype/firefox-window-identity/native_host.py b/prototype/firefox-window-identity/native_host.py
+new file mode 100644
+index 00000000..b8c484af
+--- /dev/null
++++ b/prototype/firefox-window-identity/native_host.py
+@@ -0,0 +1,121 @@
++#!/usr/bin/python3
++"""Native host de corrélation TEST_ONLY, protocole borné et IPC lecture seule.
++
++WHY : aucun titre sémantique ne doit franchir la frontière du processus.
++CONTRACT : chemins épinglés par le lanceur privé, jamais fournis par message.
++INVARIANT : seules les réponses GET_TREE sont consultées ; aucun shell ni IPC
++mutateur, aucune conservation/transmission du suffixe du titre.
++"""
++import json
++import re
++import select
++import socket
++import struct
++import sys
++import time
++
++LIMIT = 4096
++UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
++TOKEN = re.compile(r"[0-9a-f]{32}\Z")
++
++
++def exact_read(stream, size, timeout=5):
++    result = bytearray()
++    end = time.monotonic() + timeout
++    while len(result) < size:
++        delay = end - time.monotonic()
++        if delay <= 0 or not select.select([stream], [], [], delay)[0]:
++            raise ValueError("MESSAGE_TIMEOUT")
++        part = stream.read(size - len(result))
++        if not part: raise ValueError("MESSAGE_TRUNCATED")
++        result.extend(part)
++    return bytes(result)
++
++
++def no_duplicates(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result: raise ValueError("DUPLICATE_FIELD")
++        result[key] = value
++    return result
++
++
++def read_message(stream):
++    size, = struct.unpack("=I", exact_read(stream, 4))
++    if size == 0 or size > LIMIT: raise ValueError("MESSAGE_BOUNDS")
++    return json.loads(exact_read(stream, size), object_pairs_hook=no_duplicates)
++
++
++def write_message(stream, value):
++    data = json.dumps(value, separators=(",", ":")).encode()
++    if len(data) > LIMIT: raise ValueError("MESSAGE_BOUNDS")
++    stream.write(struct.pack("=I", len(data)) + data)
++    stream.flush()
++
++
++def validate(message):
++    if not isinstance(message, dict) or set(message) != {"op", "uuid", "runtime_token"}:
++        raise ValueError("MESSAGE_SCHEMA")
++    if message["op"] != "map-window": raise ValueError("OP_NOT_ALLOWED")
++    if not isinstance(message["uuid"], str) or not UUID.fullmatch(message["uuid"]):
++        raise ValueError("INVALID_UUID")
++    if not isinstance(message["runtime_token"], str) or not TOKEN.fullmatch(message["runtime_token"]):
++        raise ValueError("INVALID_TOKEN")
++    return message
++
++
++def get_tree(path):
++    if not path.startswith("/tmp/labfy-session-v2-TEST_ONLY-"):
++        raise ValueError("NON_TEST_SOCKET_FORBIDDEN")
++    with socket.socket(socket.AF_UNIX) as connection:
++        end = time.monotonic() + 2
++        connection.settimeout(2)
++        connection.connect(path)
++        connection.sendall(struct.pack("<6sII", b"i3-ipc", 0, 4))
++        def read(size):
++            data = bytearray()
++            while len(data) < size:
++                remaining = end - time.monotonic()
++                if remaining <= 0: raise ValueError("IPC_TIMEOUT")
++                connection.settimeout(remaining)
++                part = connection.recv(size - len(data))
++                if not part: raise ValueError("IPC_CLOSED")
++                data.extend(part)
++            return data
++        magic, size, kind = struct.unpack("<6sII", read(14))
++        if magic != b"i3-ipc" or kind != 4 or size > 4 * 1024 * 1024:
++            raise ValueError("IPC_BOUNDS")
++        return json.loads(read(size))
++
++
++def walk(node):
++    yield node
++    for child in node.get("nodes", []) + node.get("floating_nodes", []):
++        yield from walk(child)
++
++
++def correlate(message, path):
++    message = validate(message)
++    prefix = "[LABFY:" + message["runtime_token"] + "] "
++    end = time.monotonic() + 2
++    while True:
++        # Le titre est nécessaire à la comparaison de préfixe, mais son suffixe
++        # n'est ni extrait, ni journalisé, ni retourné.
++        ids = [n["id"] for n in walk(get_tree(path))
++               if n.get("app_id") == "TEST_ONLY_FIREFOX" and (n.get("name") or "").startswith(prefix)]
++        if len(ids) > 1: return {"result": "SURFACE_COLLISION"}
++        if ids: return {"result": "OK", "uuid": message["uuid"], "con_id": ids[0]}
++        if time.monotonic() >= end: return {"result": "CORRELATION_TIMEOUT"}
++        time.sleep(.02)
++
++
++def main(path):
++    try:
++        answer = correlate(read_message(sys.stdin.buffer.raw), path)
++    except (ValueError, OSError, RecursionError):
++        answer = {"result": "INVALID_NATIVE_REQUEST"}
++    write_message(sys.stdout.buffer, answer)
++
++
++if __name__ == "__main__":
++    main(sys.argv[1])
+diff --git a/prototype/firefox-window-identity/pages/A.html b/prototype/firefox-window-identity/pages/A.html
+new file mode 100644
+index 00000000..64385715
+--- /dev/null
++++ b/prototype/firefox-window-identity/pages/A.html
+@@ -0,0 +1,2 @@
++<!doctype html><meta charset="utf-8"><title>TEST_ONLY_SHARED</title><h1>A</h1>
++<script>let n=0;setInterval(()=>{document.title=(++n%2)?"TEST_ONLY_SHARED":"TEST_ONLY_SHARED_CHANGED"},250);</script>
+diff --git a/prototype/firefox-window-identity/pages/B.html b/prototype/firefox-window-identity/pages/B.html
+new file mode 100644
+index 00000000..864237a1
+--- /dev/null
++++ b/prototype/firefox-window-identity/pages/B.html
+@@ -0,0 +1,2 @@
++<!doctype html><meta charset="utf-8"><title>TEST_ONLY_SHARED</title><h1>B</h1>
++<script>let n=0;setInterval(()=>{document.title=(++n%2)?"TEST_ONLY_SHARED":"TEST_ONLY_SHARED_CHANGED"},250);</script>
+diff --git a/prototype/firefox-window-identity/research.py b/prototype/firefox-window-identity/research.py
+new file mode 100644
+index 00000000..5888c9c9
+--- /dev/null
++++ b/prototype/firefox-window-identity/research.py
+@@ -0,0 +1,361 @@
++"""Pilote Phase 2B : profil, application Firefox et native manifests privés.
++
++CONTRACT : tout navigateur lancé appartient au compositeur TEST_ONLY. Aucun
++profil existant lu. L'application copiée reste binaire-identique au paquet local.
++Les preuves ne contiennent ni titre, ni URL, ni état interne de navigation.
++"""
++import json
++import os
++from pathlib import Path
++import shutil
++import socket
++import subprocess
++import sys
++import time
++import threading
++import uuid
++import zipfile
++
++HERE = Path(__file__).resolve().parent
++REPO = HERE.parents[1]
++sys.path.insert(0, str(REPO / "prototype/session-v2"))
++from lab import Lab, Surfaces, atomic_json, build_helper, until, location
++from firefox_probe import Marionette
++from engine import Engine
++from model import WorkspaceTree, SplitNode, WindowSlot
++from native_host import read_message, write_message
++
++OUT = REPO / "docs/research/session-v2-phase2b/results.json"
++EXTENSION = "labfy-window-identity-test@labfy.invalid"
++
++
++class Research:
++    def __init__(self, lab):
++        self.lab = lab
++        self.private = lab.directory / "identity"
++        self.private.mkdir(mode=0o700)
++        self.env = dict(lab.env)
++        for key, name in (("HOME", "home"), ("XDG_CONFIG_HOME", "config"), ("XDG_CACHE_HOME", "cache"),
++                          ("XDG_DATA_HOME", "data"), ("XDG_STATE_HOME", "state")):
++            path = self.private / name
++            path.mkdir(mode=0o700)
++            self.env[key] = str(path)
++        self.env.update(MOZ_ENABLE_WAYLAND="1", MOZ_NO_REMOTE="1", GTK_USE_PORTAL="0",
++                        DBUS_SESSION_BUS_ADDRESS="unix:path=" + str(self.private / "no-user-bus"))
++        self.profile = self.private / "profile"
++        self.profile.mkdir(mode=0o700)
++        with socket.socket() as reserve:
++            reserve.bind(("127.0.0.1", 0))
++            self.port = reserve.getsockname()[1]
++        prefs = {"browser.startup.page": 3, "browser.shell.checkDefaultBrowser": False,
++                 "browser.aboutwelcome.enabled": False, "browser.startup.homepage_override.mstone": "ignore",
++                 "browser.sessionstore.resume_from_crash": True, "browser.sessionstore.interval": 1000,
++                 "browser.warnOnQuitShortcut": False, "browser.tabs.warnOnClose": False,
++                 "browser.sessionstore.warnOnQuit": False, "browser.sessionstore.restore_on_demand": False,
++                 "browser.newtabpage.enabled": False, "datareporting.policy.dataSubmissionEnabled": False,
++                 "toolkit.telemetry.enabled": False, "app.update.auto": False,
++                 "marionette.port": self.port, "remote.prefs.recommended": False,
++                 "extensions.autoDisableScopes": 0, "extensions.enabledScopes": 15,
++                 "extensions.sideloadScopes": 15, "extensions.startupScanScopes": 15}
++        (self.profile / "user.js").write_text("\n".join(f'user_pref({json.dumps(k)}, {json.dumps(v)});' for k,v in prefs.items()) + "\n")
++        # Pas de patch binaire, pas de désactivation globale de signature : le
++        # paquet Arch autorise déjà son application scope non signé.
++        self.app = self.private / "firefox"
++        shutil.copytree("/usr/lib/firefox", self.app, symlinks=True)
++        extensions = self.app / "browser/extensions"
++        extensions.mkdir(exist_ok=True)
++        with zipfile.ZipFile(extensions / (EXTENSION + ".xpi"), "w") as archive:
++            for file in sorted((HERE / "extension").iterdir()): archive.write(file, file.name)
++            archive.write(HERE / "pages/B.html", "B.html")
++        self.listener = socket.socket(socket.AF_UNIX)
++        self.control_path = str(self.private / "control.sock")
++        self.listener.bind(self.control_path)
++        os.chmod(self.control_path, 0o600)
++        self.listener.listen(2)
++        self.listener.settimeout(20)
++        native_dir = Path(self.env["HOME"]) / ".mozilla/native-messaging-hosts"
++        native_dir.mkdir(parents=True, mode=0o700)
++        self.host_manifest = native_dir / "labfy_test_identity.json"
++        for name, script, arg in (("labfy_test_identity", "native_host.py", lab.socket),
++                                  ("labfy_test_control", "control_host.py", self.control_path)):
++            launcher = self.private / name
++            launcher.write_text("#!/usr/bin/python3\nimport sys\nsys.dont_write_bytecode=True\nsys.path.insert(0," + repr(str(HERE)) + ")\nfrom " + script[:-3] + " import main\nmain(" + repr(arg) + ")\n")
++            launcher.chmod(0o700)
++            atomic_json(native_dir / (name + ".json"), {"name": name, "description": "TEST_ONLY", "path": str(launcher),
++                       "type": "stdio", "allowed_extensions": [EXTENSION]})
++        self.request = 0
++        self.connection = None
++        self.stream = None
++        self.proc = None
++
++    def accept(self):
++        if self.stream: self.stream.close()
++        if self.connection: self.connection.close()
++        self.connection, _ = self.listener.accept()
++        self.stream = self.connection.makefile("rwb", buffering=0)
++        ready = read_message(self.stream)
++        assert ready["state"] == "ready", ready
++        return ready
++
++    def launch(self, initial=False, provider=True):
++        args = [str(self.app / "firefox"), "--no-remote", "--profile", str(self.profile), "--marionette", "--name", "TEST_ONLY_FIREFOX"]
++        if initial:
++            args += ["--new-window", (HERE / "pages/A.html").as_uri()]
++        self.proc = self.lab.spawn(args, env=self.env)
++        self.client = Marionette(self.port)
++        ready = self.accept() if provider else None
++        until(lambda: len(self.firefox()) == (1 if initial else 2), 15)
++        return ready
++
++    def firefox(self): return [n for n in self.lab.windows() if n["app_id"] == "TEST_ONLY_FIREFOX"]
++
++    def command(self, op, **fields):
++        self.request += 1
++        write_message(self.stream, {"request": self.request, "op": op, **fields})
++        answer = read_message(self.stream)
++        assert answer["request"] == self.request, answer
++        return answer
++
++    def mapped(self, **kwargs):
++        answer = self.command("map", **kwargs)
++        assert answer["result"] == "OK", answer
++        self.clean()
++        return answer
++
++    def clean(self):
++        until(lambda: all(not (n.get("name") or "").startswith("[LABFY:") for n in self.firefox()))
++
++    def quit(self):
++        self.client.quit()
++        self.proc.wait(timeout=20)
++        assert self.proc.returncode == 0
++        until(lambda: not self.firefox())
++
++    def close(self):
++        if self.stream: self.stream.close()
++        if self.connection: self.connection.close()
++        self.listener.close()
++
++
++def exact_assignment(expected, rows, available=True):
++    """Preflight pur : aucune dégradation vers titre/ordre ou cardinalité seule."""
++    if not available: return "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE"
++    values = [r["uuid"] for r in rows]
++    if len(values) != len(set(values)): return "EXACT_WINDOW_IDENTITY_COLLISION"
++    if None in values or not set(expected).issubset(values): return "EXACT_WINDOW_IDENTITY_MISSING"
++    if set(values) != set(expected): return "UNEXPECTED_EXTRA_WINDOW"
++    return "OK"
++
++
++def extended(research, expected, uuid_a, uuid_b, result):
++    lab = research.lab
++    checks = result["runtime_checks"] = []
++    def record(name, ok, **fields):
++        row = {"name": name, "pass": bool(ok), **fields}
++        checks.append(row)
++        atomic_json(OUT, result)
++        assert ok, row
++        print(name, "PASS", flush=True)
++
++    rows = research.mapped()["rows"]
++    until(lambda: len({n.get("name") for n in research.firefox()}) == 1, 5)
++    record("duplicate_titles", len({r["uuid"] for r in rows}) == 2)
++    samples = {"changed": False, "stop": False}
++    def sample():
++        previous = None
++        while not samples["stop"]:
++            # Comparaison transitoire TEST_ONLY ; aucune chaîne de titre conservée.
++            current = tuple((n["id"], n.get("name")) for n in research.firefox())
++            if previous is not None and current != previous: samples["changed"] = True
++            previous = current
++            time.sleep(.025)
++    sampler = threading.Thread(target=sample)
++    sampler.start()
++    try: changing = research.mapped(mode="changing")
++    finally:
++        samples["stop"] = True
++        sampler.join()
++    record("changing_titles", samples["changed"] and {r["uuid"] for r in changing["rows"]} == expected,
++           times=changing["times"])
++    for mode, code in (("exception", "TEST_EXCEPTION"), ("timeout", "CORRELATION_TIMEOUT")):
++        reply = research.command("map", mode=mode)
++        research.clean()
++        record("cleanup_" + mode, reply["result"] == code, result=reply["result"])
++
++    manifest = research.host_manifest
++    disabled = manifest.with_suffix(".disabled")
++    manifest.rename(disabled)
++    try:
++        missing = research.command("map")
++        research.clean()
++        record("native_host_absent", missing["result"] == "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE")
++    finally: disabled.rename(manifest)
++    after_host = research.mapped()
++    record("native_host_restart", {r["uuid"] for r in after_host["rows"]} == expected)
++    research.command("reload")
++    ready = research.accept()
++    record("background_restart", {r["uuid"] for r in ready["rows"]} == expected)
++    research.command("reload-with-preface")
++    until(lambda: any((n.get("name") or "").startswith("[LABFY:") for n in research.firefox()))
++    ready = research.accept()
++    research.clean()
++    record("background_restart_cleans_preface", {r["uuid"] for r in ready["rows"]} == expected)
++    a = next(r for r in research.mapped()["rows"] if r["uuid"] == uuid_a)
++    b = next(r for r in research.mapped()["rows"] if r["uuid"] == uuid_b)
++    research.command("remove-value", windowId=a["windowId"])
++    reply = research.command("map")
++    record("missing_uuid", reply["result"] == "EXACT_WINDOW_IDENTITY_MISSING")
++    research.command("set-value", windowId=a["windowId"], uuid=uuid_a)
++    research.command("set-value", windowId=b["windowId"], uuid=uuid_a)
++    reply = research.command("map")
++    record("duplicate_uuid", reply["result"] == "EXACT_WINDOW_IDENTITY_COLLISION")
++    research.command("set-value", windowId=b["windowId"], uuid=uuid_b)
++
++    extra = research.command("create-test-window")
++    extra_id = extra["windowId"]
++    three = research.mapped()
++    new_uuid = next(r["uuid"] for r in three["rows"] if r["windowId"] == extra_id)
++    record("new_window_three_mapping", new_uuid not in expected and len(three["rows"]) == 3,
++           result=exact_assignment(expected, three["rows"]), times=three["times"])
++    assert exact_assignment(expected, three["rows"]) == "UNEXPECTED_EXTRA_WINDOW"
++    research.command("create-test-window")
++    research.command("create-test-window")
++    five = research.mapped()
++    record("five_window_mapping", len(five["rows"]) == 5, times=five["times"])
++    for row in five["rows"]:
++        if row["uuid"] not in expected: research.command("remove-test-window", windowId=row["windowId"])
++    until(lambda: len(research.firefox()) == 2)
++    research.clean()
++
++    # Inverser réellement l'ordre de création : fermer/restaurer A tandis que B
++    # reste présente. Les UUID persistantes constituent l'oracle, pas les titres.
++    rows = research.mapped()["rows"]
++    a = next(r for r in rows if r["uuid"] == uuid_a)
++    reply = research.command("close-restore", windowId=a["windowId"])
++    record("inverted_runtime_creation", [r["uuid"] for r in reply["rows"]] == [uuid_b, uuid_a],
++           runtime_uuid_order=[r["uuid"] for r in reply["rows"]])
++    research.quit()
++    restored = research.launch()
++    record("inverted_full_restart", [r["uuid"] for r in restored["rows"]] == [uuid_b, uuid_a],
++           runtime_uuid_order=[r["uuid"] for r in restored["rows"]])
++    mapped = research.mapped()
++    by_uuid = {r["uuid"]: r["con_id"] for r in mapped["rows"]}
++    # L'ordre tree est forcé B,A s'il diffère, uniquement sur ces deux surfaces.
++    if [n["id"] for n in research.firefox()] != [by_uuid[uuid_b], by_uuid[uuid_a]]:
++        lab.command(f'[con_id={by_uuid[uuid_a]}] swap container with con_id {by_uuid[uuid_b]}')
++    until(lambda: len({n.get("name") for n in research.firefox()}) == 1)
++    same = research.firefox()
++    record("identical_titles_inverted_order", len({n["pid"] for n in same}) == 1 and
++           len({n["app_id"] for n in same}) == 1 and [n["id"] for n in same] == [by_uuid[uuid_b], by_uuid[uuid_a]],
++           uuid_tree_order=[uuid_b, uuid_a], same_pid=True, same_app_id=True, identical_titles=True)
++
++    binary = build_helper(lab.directory)
++    anchors = Surfaces(lab, binary)
++    tree = WorkspaceTree("TEST_ONLY_EXACT", SplitNode("splitv", (
++        WindowSlot("A"), SplitNode("splith", (WindowSlot("K"), WindowSlot("B"))))))
++    engine = Engine(lab, [tree], uuid.uuid4().hex, anchors.proc.pid, anchors.pidfd, anchors.create,
++                    expected_app_ids={"A": "TEST_ONLY_FIREFOX", "B": "TEST_ONLY_FIREFOX", "K": "TEST_ONLY_KITTY"})
++    try:
++        engine.build()
++        lab.command('workspace "TEST_ONLY_STAGE"')
++        kitty_id = lab.kitty("TEST_ONLY_KITTY")
++        # Nouvelle corrélation, après création anchors ; aucune réutilisation d'un
++        # con_id d'un cycle antérieur. Consommer volontairement B avant A.
++        current = research.mapped()
++        ids = {r["uuid"]: r["con_id"] for r in current["rows"]}
++        slots = {"A": ids[uuid_a], "B": ids[uuid_b], "K": kitty_id}
++        for slot in ("B", "K", "A"):
++            node = next(n for n in lab.windows() if n["id"] == slots[slot])
++            engine.swap(slot, node, "TEST_ONLY_EXACT")
++        engine.cleanup()
++        final = engine.verify(slots)
++        engine.focus(slots["A"])
++        final_mapping = research.mapped()
++        observed = {r["uuid"]: location(lab.tree(), r["con_id"]) for r in final_mapping["rows"]}
++        record("exact_firefox_anchors_swap", observed[uuid_a][0] == "TEST_ONLY_EXACT" and
++               observed[uuid_b][0] == "TEST_ONLY_EXACT" and
++               {r["uuid"]: r["con_id"] for r in final_mapping["rows"]} == ids,
++               final_tree=final, uuid_positions=observed, swaps=engine.swaps,
++               anchors_remaining=sum(n["app_id"].startswith("labfy-session-v2-anchor-") for n in lab.windows()))
++    finally:
++        engine.cleanup()
++        anchors.close()
++    record("provider_unavailable_preflight", exact_assignment(expected, [], False) == "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE")
++
++
++def unavailable_extension(research, result):
++    """Dernier test destructif du SEUL profil jetable : extension réellement absente.
++
++Ne pas utiliser ensuite ce profil pour une preuve de persistance : Firefox peut
++nettoyer les données d'une extension désinstallée. Pas de lecture de ces données.
++"""
++    xpi = research.app / "browser/extensions" / (EXTENSION + ".xpi")
++    # Firefox nettoie les fichiers renommés à l'intérieur de son répertoire
++    # extensions. Conserver le paquet hors du périmètre scanné du navigateur.
++    disabled = research.private / "disabled-test-extension.xpi"
++    xpi.rename(disabled)
++    try:
++        research.lab.command('workspace "TEST_ONLY_STAGE"')
++        research.launch(provider=False)
++        research.listener.settimeout(2)
++        try:
++            connection, _ = research.listener.accept()
++            connection.close()
++            raise AssertionError("PROVIDER_UNEXPECTEDLY_PRESENT")
++        except socket.timeout:
++            result["extension_absent"] = {"pass": True, "result": "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE", "timeout_s": 2}
++        research.quit()
++    finally: disabled.rename(xpi)
++
++
++def main(cycles):
++    result = {"phase": "2B", "cycles": [], "scope": "TEST_ONLY_HEADLESS_PRIVATE_FIREFOX",
++              "navigation_data_read": False, "user_profile_access": False}
++    OUT.parent.mkdir(parents=True, exist_ok=True)
++    with Lab() as lab:
++        research = Research(lab)
++        result["laboratory"] = str(lab.directory)
++        print("laboratory", lab.directory, flush=True)
++        try:
++            lab.command('workspace "TEST_ONLY_STAGE"')
++            result["initial_ready"] = research.launch(True)
++            uuid_a = result["initial_ready"]["rows"][0]["uuid"]
++            created_b = research.command("create-test-window")
++            uuid_b = next(r["uuid"] for r in created_b["rows"] if r["windowId"] == created_b["windowId"])
++            result["logical_uuids"] = {"A": uuid_a, "B": uuid_b}
++            initial = research.mapped()
++            result["initial_mapping"] = initial
++            print("initial mapping", initial, flush=True)
++            expected = {r["uuid"] for r in initial["rows"]}
++            close = research.command("close-restore", windowId=initial["rows"][0]["windowId"])
++            result["close_restore"] = close
++            assert {r["uuid"] for r in close["rows"]} == expected, close
++            print("close-restore PASS", flush=True)
++            before = research.mapped()
++            for cycle in range(1, cycles + 1):
++                research.quit()
++                ready = research.launch()
++                after = research.mapped()
++                row = {"cycle": cycle, "old": before["rows"], "new": after["rows"],
++                       "cardinality": len(after["rows"]), "collisions": len(after["rows"]) - len({r["uuid"] for r in after["rows"]}),
++                       "missing": sorted(expected - {r["uuid"] for r in after["rows"]}), "ready": ready,
++                       "times": after["times"], "clean_exit": True}
++                result["cycles"].append(row)
++                atomic_json(OUT, result)
++                assert row["cardinality"] == 2 and not row["collisions"] and not row["missing"], row
++                print("restart", cycle, "PASS", flush=True)
++                before = after
++            if cycles >= 20: extended(research, expected, uuid_a, uuid_b, result)
++            research.quit()
++            if cycles >= 20: unavailable_extension(research, result)
++            result["result"] = "PASS"
++        except Exception as exc:
++            result["result"] = "FAIL"
++            result["error"] = type(exc).__name__ + ":" + str(exc)
++            raise
++        finally:
++            atomic_json(OUT, result)
++            research.close()
++
++
++if __name__ == "__main__": main(int(sys.argv[1]) if len(sys.argv) > 1 else 20)
+diff --git a/prototype/firefox-window-identity/security_tests.py b/prototype/firefox-window-identity/security_tests.py
+new file mode 100644
+index 00000000..ee9a263f
+--- /dev/null
++++ b/prototype/firefox-window-identity/security_tests.py
+@@ -0,0 +1,72 @@
++"""Contrôles de protocole sur le vrai parseur/host, sans Firefox utilisateur."""
++import json
++from pathlib import Path
++import socket
++import struct
++import subprocess
++import sys
++import threading
++import uuid
++from native_host import validate, no_duplicates, correlate
++
++
++def run():
++    results = []
++    good = {"op": "map-window", "uuid": str(uuid.uuid4()), "runtime_token": uuid.uuid4().hex}
++    def check(name, passed):
++        results.append({"name": name, "pass": bool(passed)})
++        assert passed, name
++    check("valid_schema", validate(good) == good)
++    invalid = [None, [], {}, {**good, "command": "echo forbidden"}, {**good, "op": "exec"},
++               {**good, "uuid": "wrong"}, {**good, "uuid": 42}, {**good, "runtime_token": "x" * 10000},
++               {**good, "runtime_token": []}, {**good, "uuid": "00000000-0000-1000-8000-000000000000"}]
++    for index, message in enumerate(invalid):
++        try: validate(message)
++        except ValueError: check(f"invalid_schema_{index}", True)
++        else: check(f"invalid_schema_{index}", False)
++    try: no_duplicates([("op", "map-window"), ("op", "exec")])
++    except ValueError: check("duplicate_json_keys", True)
++    try: correlate(good, "/tmp/non-test-sway.sock")
++    except ValueError: check("non_test_socket", True)
++    root = Path(__file__).resolve().parent
++    malformed = [struct.pack("=I", 0), struct.pack("=I", 4097), struct.pack("=I", 100) + b"{}",
++                 struct.pack("=I", 1) + b"[", struct.pack("=I", 1) + b"\xff"]
++    for index, payload in enumerate(malformed):
++        process = subprocess.run([sys.executable, "-B", str(root / "native_host.py"), "/tmp/non-test-sway.sock"],
++                                 input=payload, capture_output=True, timeout=8)
++        size, = struct.unpack("=I", process.stdout[:4])
++        value = json.loads(process.stdout[4:])
++        check(f"wire_reject_{index}", process.returncode == 0 and size == len(process.stdout) - 4 and
++              value == {"result": "INVALID_NATIVE_REQUEST"} and not process.stderr)
++    # Faux serveur IPC local : prouve GET_TREE uniquement et unicité du marqueur.
++    import tempfile
++    with tempfile.TemporaryDirectory(prefix="labfy-session-v2-TEST_ONLY-") as private:
++        path = private + "/ipc.sock"
++        marker = "[LABFY:" + good["runtime_token"] + "] "
++        for count in (1, 2):
++            with socket.socket(socket.AF_UNIX) as server:
++                server.bind(path)
++                server.listen()
++                observed = []
++                def reply():
++                    connection, _ = server.accept()
++                    with connection:
++                        observed.append(connection.recv(14))
++                        tree = {"nodes": [{"id": i + 10, "app_id": "TEST_ONLY_FIREFOX", "name": marker + "synthetic"} for i in range(count)]}
++                        encoded = json.dumps(tree).encode()
++                        connection.sendall(struct.pack("<6sII", b"i3-ipc", len(encoded), 4) + encoded)
++                thread = threading.Thread(target=reply)
++                thread.start()
++                answer = correlate(good, path)
++                thread.join(timeout=3)
++                check(f"readonly_ipc_{count}", observed == [struct.pack("<6sII", b"i3-ipc", 0, 4)])
++                check(f"surface_cardinality_{count}", answer["result"] == ("OK" if count == 1 else "SURFACE_COLLISION"))
++            Path(path).unlink()
++    return results
++
++
++if __name__ == "__main__":
++    from research import REPO, atomic_json
++    rows = run()
++    atomic_json(REPO / "docs/research/session-v2-phase2b/security.json", {"checks": rows})
++    print("security", len(rows), "PASS")
+diff --git a/prototype/firefox-window-identity/title_cases.py b/prototype/firefox-window-identity/title_cases.py
+new file mode 100644
+index 00000000..b41e1d0c
+--- /dev/null
++++ b/prototype/firefox-window-identity/title_cases.py
+@@ -0,0 +1,35 @@
++"""Preuves complémentaires : trois titres égaux et durée launch vs mapping."""
++import time
++from research import Lab, Research, REPO, atomic_json, until
++
++
++def main():
++    result = {"cases": []}
++    with Lab() as lab:
++        research = Research(lab)
++        try:
++            lab.command('workspace "TEST_ONLY_STAGE"')
++            research.launch(True)
++            research.command("create-test-window")
++            research.quit()
++            start = time.monotonic()
++            research.launch()
++            result["automatic_launch_ready_ms"] = (time.monotonic() - start) * 1000
++            for count in (2, 3):
++                if count == 3: research.command("create-test-window")
++                until(lambda: len(research.firefox()) == count and len({n.get("name") for n in research.firefox()}) == 1, 10)
++                before = research.firefox()
++                mapped = research.mapped()
++                result["cases"].append({"count": count, "titles_equal": True,
++                                        "same_pid": len({n["pid"] for n in before}) == 1,
++                                        "mapping": mapped, "cleaned": True})
++                assert len(mapped["rows"]) == count and len({r["con_id"] for r in mapped["rows"]}) == count
++            research.quit()
++            result["pass"] = True
++        finally:
++            research.close()
++            atomic_json(REPO / "docs/research/session-v2-phase2b/title-cases.json", result)
++    print("two/three identical titles PASS")
++
++
++if __name__ == "__main__": main()
+diff --git a/prototype/firefox-window-identity/validate.py b/prototype/firefox-window-identity/validate.py
+new file mode 100644
+index 00000000..f43004e2
+--- /dev/null
++++ b/prototype/firefox-window-identity/validate.py
+@@ -0,0 +1,124 @@
++"""Validation consolidée Phase 2B ; aucun compteur documentaire = restauration."""
++import ast
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++from research import HERE, REPO, atomic_json, exact_assignment
++
++BASELINE = "168bedb486231a6be40dc6173165f9883e49cf83"
++ACTIVE_DIFF = "fa6046538b3bf452009993cb79de9c123d54095336240e8942c127885716e2f3"
++OUT = REPO / "docs/research/session-v2-phase2b"
++
++
++def sha(data): return hashlib.sha256(data).hexdigest()
++def git(*args, cwd=REPO): return subprocess.check_output(["git", *args], cwd=cwd)
++
++
++def main():
++    checks = []
++    def check(name, good):
++        checks.append({"name": name, "pass": bool(good)})
++        assert good, name
++    check("phase2_commit", git("rev-parse", "HEAD").decode().strip() == BASELINE)
++    check("isolated_branch", git("branch", "--show-current").decode().strip() == "refactor/session-restore-v2")
++    check("frozen_tracked_files", not git("diff", "HEAD", "--"))
++    check("real_index_empty", not git("diff", "--cached", "--"))
++    check("active_head", git("rev-parse", "HEAD", cwd="/home/fy59/.dotfiles").decode().strip() == "d41131037fc9aa468350134451cb137e37bfb3e4")
++    check("active_diff", sha(git("diff", "--binary", "HEAD", cwd="/home/fy59/.dotfiles")) == ACTIVE_DIFF)
++    p2 = json.loads((REPO / "docs/research/session-v2-phase2/validation.json").read_text())
++    for row in p2["files"]: check("phase2_sha:" + row["path"], sha((REPO / row["path"]).read_bytes()) == row["sha256"])
++    check("phase2_gates", p2["gates"]["anchors_swap"] == "GO_ANCHORS_SWAP" and p2["gates"]["firefox_exact"] == "NO_GO_FIREFOX_EXACT_IDENTITY")
++    manifest = json.loads((HERE / "extension/manifest.json").read_text())
++    check("minimal_permissions", set(manifest["permissions"]) == {"sessions", "nativeMessaging"})
++    check("no_content_or_hosts", not any(k in manifest for k in ("host_permissions", "content_scripts", "optional_permissions")))
++    check("fixed_extension_id", manifest["browser_specific_settings"]["gecko"]["id"] == "labfy-window-identity-test@labfy.invalid")
++    background = (HERE / "extension/background.js").read_text()
++    check("no_navigation_api", not any(s in background for s in ("browser.tabs.", "browser.history.", "browser.cookies.", "browser.sessions.getRecentlyClosed(", ".title;", ".url;")))
++    check("getall_unpopulated", "populate: false" in background)
++    host = (HERE / "native_host.py").read_text()
++    check("no_host_execution", not any(s in host for s in ("subprocess", "os.system", "eval(", "exec(")))
++    check("strict_input_fields", 'set(message) != {"op", "uuid", "runtime_token"}' in host)
++    for file in HERE.glob("*.py"):
++        ast.parse(file.read_text())
++        check("python_syntax:" + file.name, True)
++    subprocess.run(["node", "--check", str(HERE / "extension/background.js")], check=True)
++    check("javascript_syntax", True)
++    data = json.loads((OUT / "results.json").read_text())
++    check("suite_result", data["result"] == "PASS")
++    check("no_profile_or_navigation_read", data["navigation_data_read"] is False and data["user_profile_access"] is False)
++    expected = set(data["logical_uuids"].values())
++    check("distinct_source_uuids", len(expected) == 2)
++    close = data["close_restore"]
++    check("close_restore_uuid", {r["uuid"] for r in close["rows"]} == expected)
++    check("close_restore_changed_id", {r["windowId"] for r in close["before"]} != {r["windowId"] for r in close["rows"]})
++    check("twenty_full_restarts", len(data["cycles"]) == 20)
++    for row in data["cycles"]:
++        check("restart:" + str(row["cycle"]), row["clean_exit"] and row["cardinality"] == 2 and
++              not row["collisions"] and not row["missing"] and {r["uuid"] for r in row["new"]} == expected and
++              all(r["existed"] for r in row["ready"]["rows"]))
++    for row in data["runtime_checks"]: check("runtime:" + row["name"], row["pass"])
++    check("extension_actually_absent", data["extension_absent"]["pass"])
++    swap = next(r for r in data["runtime_checks"] if r["name"] == "exact_firefox_anchors_swap")
++    check("final_tree", swap["final_tree"] == {"TEST_ONLY_EXACT": {"splitv": ["A", {"splith": ["K", "B"]}]}})
++    check("final_zero_anchors", swap["anchors_remaining"] == 0)
++    titles = json.loads((OUT / "title-cases.json").read_text())
++    check("two_three_titles", titles["pass"] and [r["count"] for r in titles["cases"]] == [2, 3] and
++          all(r["same_pid"] and r["titles_equal"] and r["cleaned"] for r in titles["cases"]))
++    security = json.loads((OUT / "security.json").read_text())["checks"]
++    check("security_tests", len(security) == 22 and all(r["pass"] for r in security))
++    check("missing_expected_uuid_no_fallback", exact_assignment(expected, [{"uuid": "different"}]) == "EXACT_WINDOW_IDENTITY_MISSING")
++    audit = json.loads((OUT / "api-audit.json").read_text())
++    check("nine_local_apis", len(audit["apis"]) == 9 and all(r["available"] for r in audit["apis"]))
++    private = Path(data["laboratory"]) / "identity"
++    for file in ("firefox", "libxul.so", "omni.ja", "browser/omni.ja"):
++        check("unmodified_firefox:" + file, sha((private / "firefox" / file).read_bytes()) == sha((Path("/usr/lib/firefox") / file).read_bytes()))
++    for name in ("labfy_test_identity", "labfy_test_control"):
++        file = private / "home/.mozilla/native-messaging-hosts" / (name + ".json")
++        native = json.loads(file.read_text())
++        check("native_allowlist:" + name, native["allowed_extensions"] == [manifest["browser_specific_settings"]["gecko"]["id"]] and native["type"] == "stdio" and
++              Path(native["path"]).parent == private and file.stat().st_mode & 0o777 == 0o600)
++    # Ne conserver aucun environnement : simple détection du préfixe du labo.
++    remaining = []
++    for proc in Path("/proc").iterdir():
++        if not proc.name.isdigit(): continue
++        try:
++            if b"XDG_RUNTIME_DIR=/tmp/labfy-session-v2-TEST_ONLY-" in (proc / "environ").read_bytes(): remaining.append(proc.name)
++        except (PermissionError, FileNotFoundError, ProcessLookupError): pass
++    check("no_test_processes", not remaining)
++    # Champs de résultats sensibles interdits, y compris dans les listes imbriquées.
++    def private_keys(value):
++        if isinstance(value, dict):
++            return not ({"url", "title", "cookies", "history", "sessionstore", "environment", "tabs", "content"} & set(value)) and all(private_keys(v) for v in value.values())
++        if isinstance(value, list): return all(private_keys(v) for v in value)
++        return True
++    check("result_privacy_fields", private_keys(data) and private_keys(titles))
++    files = sorted([p for p in HERE.rglob("*") if p.is_file() and "__pycache__" not in p.parts] +
++                   [p for p in OUT.glob("*") if p.is_file() and p.name not in ("validation.json", "phase2b.patch")] +
++                   [REPO / "docs/session-restore-v2-phase2b.md"])
++    entries, patches = [], []
++    for file in files:
++        content = file.read_bytes()
++        check("whitespace:" + str(file.relative_to(REPO)), all(line.rstrip(b" \t") == line for line in content.splitlines()))
++        entries.append({"path": str(file.relative_to(REPO)), "sha256": sha(content)})
++        diff = subprocess.run(["git", "diff", "--no-index", "--", "/dev/null", str(file.relative_to(REPO))], cwd=REPO, capture_output=True)
++        assert diff.returncode in (0, 1)
++        patches.append(diff.stdout)
++    patch = b"".join(patches)
++    (OUT / "phase2b.patch").write_bytes(patch)
++    totals = {"evidence_checks": len(checks), "full_restart_series": 20, "additional_inverted_full_restart": 1,
++              "runtime_checks": len(data["runtime_checks"]), "extension_absent": 1, "title_cases": len(titles["cases"]),
++              "security_checks": len(security)}
++    gates = {"window_value_close_restore": "PASS", "window_value_full_restart_restore": "PASS",
++             "duplicate_title_uuid_identity": "PASS", "title_preface_sway_correlation": "PASS",
++             "focus_correlation": "NOT_TESTED_NOT_NEEDED", "exact_firefox_anchors_swap": "PASS",
++             "privacy": "PASS", "native_host": "PASS", "identity_bridge": "GO_FIREFOX_EXACT_IDENTITY_BRIDGE",
++             "phase3_identity": "GO_FIREFOX_EXACT_IDENTITY", "production": "NOT_STARTED", "multi_output_physical": "UNVALIDATED"}
++    atomic_json(OUT / "validation.json", {"phase2_commit": BASELINE, "evidence_checks": checks, "totals": totals,
++                "runtime_identity_tests": data["runtime_checks"], "security_tests": security, "gates": gates,
++                "files": entries, "patch_sha256": sha(patch), "active_diff_sha256": ACTIVE_DIFF})
++    print(json.dumps({"totals": totals, "gates": gates}))
++
++
++if __name__ == "__main__": main()

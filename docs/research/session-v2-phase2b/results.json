@@ -1,0 +1,1399 @@
+{
+  "phase": "2B",
+  "cycles": [
+    {
+      "cycle": 1,
+      "old": [
+        {
+          "windowId": 23,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 7
+        },
+        {
+          "windowId": 31,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 8
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 9
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 10
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 0,
+        "correlation_ms": 67,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 2,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 9
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 10
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 11
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 12
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 1,
+        "correlation_ms": 69,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 3,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 11
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 12
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 13
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 14
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 2,
+        "correlation_ms": 67,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 4,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 13
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 14
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 15
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 16
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 1,
+        "correlation_ms": 71,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 5,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 15
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 16
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 17
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 18
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 1,
+        "correlation_ms": 70,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 6,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 17
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 18
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 19
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 20
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 1,
+        "correlation_ms": 69,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 7,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 19
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 20
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 21
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 22
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 3,
+        "preface_ms": 2,
+        "correlation_ms": 69,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 8,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 21
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 22
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 23
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 24
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 0,
+        "correlation_ms": 74,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 9,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 23
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 24
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 25
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 26
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 0,
+        "correlation_ms": 70,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 10,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 25
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 26
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 27
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 28
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 1,
+        "correlation_ms": 67,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 11,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 27
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 28
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 29
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 30
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 0,
+        "correlation_ms": 66,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 12,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 29
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 30
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 31
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 32
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 1,
+        "correlation_ms": 66,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 13,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 31
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 32
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 33
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 34
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 1,
+        "correlation_ms": 67,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 14,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 33
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 34
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 35
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 36
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 3,
+        "preface_ms": 0,
+        "correlation_ms": 72,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 15,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 35
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 36
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 37
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 38
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 1,
+        "correlation_ms": 66,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 16,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 37
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 38
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 39
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 40
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 2,
+        "correlation_ms": 73,
+        "cleanup_ms": 0
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 17,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 39
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 40
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 41
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 42
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 2,
+        "correlation_ms": 69,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 18,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 41
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 42
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 43
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 44
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 0,
+        "correlation_ms": 72,
+        "cleanup_ms": 2
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 19,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 43
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 44
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 45
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 46
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 1,
+        "correlation_ms": 70,
+        "cleanup_ms": 1
+      },
+      "clean_exit": true
+    },
+    {
+      "cycle": 20,
+      "old": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 45
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 46
+        }
+      ],
+      "new": [
+        {
+          "windowId": 1,
+          "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+          "existed": true,
+          "con_id": 47
+        },
+        {
+          "windowId": 7,
+          "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+          "existed": true,
+          "con_id": 48
+        }
+      ],
+      "cardinality": 2,
+      "collisions": 0,
+      "missing": [],
+      "ready": {
+        "state": "ready",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+            "existed": true
+          },
+          {
+            "windowId": 7,
+            "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+            "existed": true
+          }
+        ]
+      },
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 3,
+        "correlation_ms": 71,
+        "cleanup_ms": 0
+      },
+      "clean_exit": true
+    }
+  ],
+  "scope": "TEST_ONLY_HEADLESS_PRIVATE_FIREFOX",
+  "navigation_data_read": false,
+  "user_profile_access": false,
+  "laboratory": "/tmp/labfy-session-v2-TEST_ONLY-f932kfhx",
+  "initial_ready": {
+    "state": "ready",
+    "rows": [
+      {
+        "windowId": 1,
+        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+        "existed": false
+      }
+    ]
+  },
+  "logical_uuids": {
+    "A": "d61041d6-dc2c-4811-b014-4e17ce303884",
+    "B": "9d881f62-3e6d-4874-8122-675e3287cf4a"
+  },
+  "initial_mapping": {
+    "request": 2,
+    "result": "OK",
+    "rows": [
+      {
+        "windowId": 1,
+        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+        "existed": true,
+        "con_id": 6
+      },
+      {
+        "windowId": 23,
+        "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+        "existed": true,
+        "con_id": 7
+      }
+    ],
+    "times": {
+      "retrieval_ms": 1,
+      "preface_ms": 3,
+      "correlation_ms": 126,
+      "cleanup_ms": 3
+    }
+  },
+  "close_restore": {
+    "request": 3,
+    "result": "OK",
+    "before": [
+      {
+        "windowId": 1,
+        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+        "existed": true
+      },
+      {
+        "windowId": 23,
+        "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+        "existed": true
+      }
+    ],
+    "rows": [
+      {
+        "windowId": 23,
+        "uuid": "9d881f62-3e6d-4874-8122-675e3287cf4a",
+        "existed": true
+      },
+      {
+        "windowId": 31,
+        "uuid": "d61041d6-dc2c-4811-b014-4e17ce303884",
+        "existed": true
+      }
+    ]
+  },
+  "runtime_checks": [
+    {
+      "name": "duplicate_titles",
+      "pass": true
+    },
+    {
+      "name": "changing_titles",
+      "pass": true,
+      "times": {
+        "retrieval_ms": 1,
+        "preface_ms": 2,
+        "correlation_ms": 70,
+        "cleanup_ms": 2
+      }
+    },
+    {
+      "name": "cleanup_exception",
+      "pass": true,
+      "result": "TEST_EXCEPTION"
+    },
+    {
+      "name": "cleanup_timeout",
+      "pass": true,
+      "result": "CORRELATION_TIMEOUT"
+    },
+    {
+      "name": "native_host_absent",
+      "pass": true
+    },
+    {
+      "name": "native_host_restart",
+      "pass": true
+    },
+    {
+      "name": "background_restart",
+      "pass": true
+    },
+    {
+      "name": "background_restart_cleans_preface",
+      "pass": true
+    },
+    {
+      "name": "missing_uuid",
+      "pass": true
+    },
+    {
+      "name": "duplicate_uuid",
+      "pass": true
+    },
+    {
+      "name": "new_window_three_mapping",
+      "pass": true,
+      "result": "UNEXPECTED_EXTRA_WINDOW",
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 0,
+        "correlation_ms": 112,
+        "cleanup_ms": 4
+      }
+    },
+    {
+      "name": "five_window_mapping",
+      "pass": true,
+      "times": {
+        "retrieval_ms": 2,
+        "preface_ms": 2,
+        "correlation_ms": 215,
+        "cleanup_ms": 4
+      }
+    },
+    {
+      "name": "inverted_runtime_creation",
+      "pass": true,
+      "runtime_uuid_order": [
+        "9d881f62-3e6d-4874-8122-675e3287cf4a",
+        "d61041d6-dc2c-4811-b014-4e17ce303884"
+      ]
+    },
+    {
+      "name": "inverted_full_restart",
+      "pass": true,
+      "runtime_uuid_order": [
+        "9d881f62-3e6d-4874-8122-675e3287cf4a",
+        "d61041d6-dc2c-4811-b014-4e17ce303884"
+      ]
+    },
+    {
+      "name": "identical_titles_inverted_order",
+      "pass": true,
+      "uuid_tree_order": [
+        "9d881f62-3e6d-4874-8122-675e3287cf4a",
+        "d61041d6-dc2c-4811-b014-4e17ce303884"
+      ],
+      "same_pid": true,
+      "same_app_id": true,
+      "identical_titles": true
+    },
+    {
+      "name": "exact_firefox_anchors_swap",
+      "pass": true,
+      "final_tree": {
+        "TEST_ONLY_EXACT": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "K",
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      "uuid_positions": {
+        "9d881f62-3e6d-4874-8122-675e3287cf4a": [
+          "TEST_ONLY_EXACT",
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "d61041d6-dc2c-4811-b014-4e17ce303884": [
+          "TEST_ONLY_EXACT",
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "swaps": [
+        {
+          "slot": "B",
+          "target": 53,
+          "anchor": 60,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_EXACT",
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "K",
+          "target": 61,
+          "anchor": 58,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_EXACT",
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "A",
+          "target": 54,
+          "anchor": 56,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_EXACT",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "anchors_remaining": 0
+    },
+    {
+      "name": "provider_unavailable_preflight",
+      "pass": true
+    }
+  ],
+  "extension_absent": {
+    "pass": true,
+    "result": "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE",
+    "timeout_s": 2
+  },
+  "result": "PASS"
+}

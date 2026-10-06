@@ -1,0 +1,118 @@
+{
+  "version": "157.0",
+  "package": "157.0-1",
+  "source_revision": "8eb25af4acf031ab1e06abf1a912275083c820ed",
+  "apis": [
+    {
+      "api": "sessions.setWindowValue",
+      "available": true,
+      "permissions": [
+        "sessions"
+      ]
+    },
+    {
+      "api": "sessions.getWindowValue",
+      "available": true,
+      "permissions": [
+        "sessions"
+      ]
+    },
+    {
+      "api": "sessions.removeWindowValue",
+      "available": true,
+      "permissions": [
+        "sessions"
+      ]
+    },
+    {
+      "api": "windows.getAll",
+      "available": true,
+      "permissions": []
+    },
+    {
+      "api": "windows.update",
+      "available": true,
+      "permissions": []
+    },
+    {
+      "api": "windows.onCreated",
+      "available": true,
+      "permissions": []
+    },
+    {
+      "api": "windows.onRemoved",
+      "available": true,
+      "permissions": []
+    },
+    {
+      "api": "runtime.connectNative",
+      "available": true,
+      "permissions": [
+        "nativeMessaging"
+      ]
+    },
+    {
+      "api": "runtime.sendNativeMessage",
+      "available": true,
+      "permissions": [
+        "nativeMessaging"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "archive": "browser/omni.ja",
+      "member": "chrome/browser/content/browser/schemas/sessions.json",
+      "sha256": "1117f2abbf1e94072aa9186963c8262776b42f77babb33853ebf88c2c27722f3"
+    },
+    {
+      "archive": "browser/omni.ja",
+      "member": "chrome/browser/content/browser/schemas/windows.json",
+      "sha256": "1e57c42100f351109f179d84a8680e50cfa48050040a94f74d6a955a49477a47"
+    },
+    {
+      "archive": "browser/omni.ja",
+      "member": "chrome/browser/content/browser/parent/ext-sessions.js",
+      "sha256": "5b155e704fb6739ab0bc7e9f9b09c18904d2f818c9cab5db03dd98e8d1377e7b"
+    },
+    {
+      "archive": "browser/omni.ja",
+      "member": "chrome/browser/content/browser/parent/ext-windows.js",
+      "sha256": "1693aa9e0bcf898665a9b0ee838f0813f5b17cd0a3f93b0b7cb4ec1783c6ab27"
+    },
+    {
+      "archive": "omni.ja",
+      "member": "chrome/toolkit/content/extensions/schemas/runtime.json",
+      "sha256": "9aae6d3fcb5c361f6b61a68839ad04a18700edc4601f47a94e684a8cec62d4af"
+    },
+    {
+      "archive": "omni.ja",
+      "member": "modules/AppConstants.sys.mjs",
+      "sha256": "a6146499b7b3dbc1757156b3c9a2b4f7b1e3c49d63b6c7fa3becb3e93db705d6"
+    },
+    {
+      "archive": "omni.ja",
+      "member": "modules/addons/XPIInstall.sys.mjs",
+      "sha256": "395e98e839f197e2b3ddaa01ed671dcba05cd550da59151e5aab3d6ae4aaf673"
+    },
+    {
+      "archive": "omni.ja",
+      "member": "modules/addons/XPIDatabase.sys.mjs",
+      "sha256": "b4b159e83047626ec51d7c998f24c3e94233c0387e58cdfa628bb4d2d2cc96ca"
+    }
+  ],
+  "require_signing": true,
+  "unsigned_application_scope": true,
+  "official_documentation": [
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/setWindowValue",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/getWindowValue",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/removeWindowValue",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/getAll",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/update",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/onCreated",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/onRemoved",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/connectNative",
+    "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendNativeMessage"
+  ],
+  "profile_read": false
+}

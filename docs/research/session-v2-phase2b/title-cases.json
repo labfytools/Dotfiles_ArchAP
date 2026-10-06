@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "count": 2,
+      "titles_equal": true,
+      "same_pid": true,
+      "mapping": {
+        "request": 2,
+        "result": "OK",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "4eba10d7-d96f-4e24-9e46-7a1865f2a451",
+            "existed": true,
+            "con_id": 8
+          },
+          {
+            "windowId": 7,
+            "uuid": "ae985b4b-8965-4cf9-8bfa-15ed87e387f3",
+            "existed": true,
+            "con_id": 9
+          }
+        ],
+        "times": {
+          "retrieval_ms": 0,
+          "preface_ms": 0,
+          "correlation_ms": 92,
+          "cleanup_ms": 1
+        }
+      },
+      "cleaned": true
+    },
+    {
+      "count": 3,
+      "titles_equal": true,
+      "same_pid": true,
+      "mapping": {
+        "request": 4,
+        "result": "OK",
+        "rows": [
+          {
+            "windowId": 1,
+            "uuid": "4eba10d7-d96f-4e24-9e46-7a1865f2a451",
+            "existed": true,
+            "con_id": 8
+          },
+          {
+            "windowId": 7,
+            "uuid": "ae985b4b-8965-4cf9-8bfa-15ed87e387f3",
+            "existed": true,
+            "con_id": 9
+          },
+          {
+            "windowId": 33,
+            "uuid": "901d0e0a-aacb-4b89-9986-76e7dc17755b",
+            "existed": true,
+            "con_id": 10
+          }
+        ],
+        "times": {
+          "retrieval_ms": 1,
+          "preface_ms": 1,
+          "correlation_ms": 122,
+          "cleanup_ms": 3
+        }
+      },
+      "cleaned": true
+    }
+  ],
+  "automatic_launch_ready_ms": 1388.543421999202,
+  "pass": true
+}

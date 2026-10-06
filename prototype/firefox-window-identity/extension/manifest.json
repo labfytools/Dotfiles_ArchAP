@@ -1,0 +1,8 @@
+{
+  "manifest_version": 2,
+  "name": "Labfy TEST_ONLY Window Identity",
+  "version": "0.1.0",
+  "browser_specific_settings": {"gecko": {"id": "labfy-window-identity-test@labfy.invalid", "strict_min_version": "157.0"}},
+  "permissions": ["sessions", "nativeMessaging"],
+  "background": {"scripts": ["background.js"], "persistent": true}
+}
