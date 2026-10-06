@@ -1,0 +1,22 @@
+{
+  "schema": "labfy.sway.session-v2",
+  "version": 1,
+  "metadata": {"captured_at": "2026-10-06T00:00:00Z", "source_session_key": "opaque-example", "reason": "test"},
+  "outputs": [{"output_id": "output-1", "connector": "HEADLESS-1"}],
+  "applications": [
+    {"application_id": "firefox", "desktop_entry": "firefox.desktop", "strategy": "browser-self-restore", "expected_windows": 2, "identity_evidence": "unproven", "match": {"app_id": "firefox"}},
+    {"application_id": "kitty", "desktop_entry": "kitty.desktop", "strategy": "terminal", "expected_windows": 1, "identity_evidence": "adapter-issued", "match": {"app_id": "kitty"}},
+    {"application_id": "limusic", "desktop_entry": "limusic-app.desktop", "strategy": "managed-autostart", "expected_windows": 1, "identity_evidence": "singleton", "managed_by": "sway-autostart", "match": {"app_id": "limusic-app"}}
+  ],
+  "window_slots": [
+    {"slot_id": "firefox-1", "application_id": "firefox", "workspace": "1", "tree_path": [0], "state": {"floating": false, "fullscreen": "none", "scratchpad": "none"}, "identity_requirement": "exact"},
+    {"slot_id": "kitty-1", "application_id": "kitty", "workspace": "1", "tree_path": [1, 0], "state": {"floating": false, "fullscreen": "none", "scratchpad": "none"}, "identity_requirement": "exact"},
+    {"slot_id": "firefox-2", "application_id": "firefox", "workspace": "1", "tree_path": [1, 1], "state": {"floating": false, "fullscreen": "none", "scratchpad": "none"}, "identity_requirement": "exact"},
+    {"slot_id": "limusic-1", "application_id": "limusic", "workspace": "10", "tree_path": [], "state": {"floating": false, "fullscreen": "none", "scratchpad": "none"}, "identity_requirement": "exact"}
+  ],
+  "workspaces": [
+    {"workspace": "1", "output_id": "output-1", "root": {"layout": "splitv", "children": [{"slot_id": "firefox-1"}, {"layout": "splith", "children": [{"slot_id": "kitty-1"}, {"slot_id": "firefox-2"}]}]}, "floating_slots": []},
+    {"workspace": "10", "output_id": "output-1", "root": {"slot_id": "limusic-1"}, "floating_slots": []}
+  ],
+  "focus": {"workspace": "1", "slot_id": "kitty-1"}
+}

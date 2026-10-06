@@ -1,0 +1,714 @@
+{
+  "scope": "NEW_TEST_PROFILE_ONLY",
+  "cycles": [
+    {
+      "cycle": 1,
+      "last_focus": "A",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 8,
+          "app_id": "firefox",
+          "pid": 242404,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 9,
+          "app_id": "firefox",
+          "pid": 242404,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1650.142060010694,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 2,
+      "last_focus": "B",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 10,
+          "app_id": "firefox",
+          "pid": 242839,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 11,
+          "app_id": "firefox",
+          "pid": 242839,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1542.1623869915493,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 3,
+      "last_focus": "A",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 12,
+          "app_id": "firefox",
+          "pid": 243284,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 13,
+          "app_id": "firefox",
+          "pid": 243284,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1552.4267500004498,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 4,
+      "last_focus": "B",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 14,
+          "app_id": "firefox",
+          "pid": 243729,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 15,
+          "app_id": "firefox",
+          "pid": 243729,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1557.221857001423,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 5,
+      "last_focus": "A",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 16,
+          "app_id": "firefox",
+          "pid": 244181,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 17,
+          "app_id": "firefox",
+          "pid": 244181,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1551.8011519889114,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 6,
+      "last_focus": "B",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 18,
+          "app_id": "firefox",
+          "pid": 244631,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 19,
+          "app_id": "firefox",
+          "pid": 244631,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1550.3748939954676,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 7,
+      "last_focus": "A",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 20,
+          "app_id": "firefox",
+          "pid": 245069,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 21,
+          "app_id": "firefox",
+          "pid": 245069,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1546.8619960010983,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 8,
+      "last_focus": "B",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 22,
+          "app_id": "firefox",
+          "pid": 245512,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 23,
+          "app_id": "firefox",
+          "pid": 245512,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1555.3683110047132,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 9,
+      "last_focus": "A",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 24,
+          "app_id": "firefox",
+          "pid": 245965,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 25,
+          "app_id": "firefox",
+          "pid": 245965,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1549.6016440010862,
+      "marks_persisted": false,
+      "count": 2
+    },
+    {
+      "cycle": 10,
+      "last_focus": "B",
+      "logical_snapshot": [
+        "A",
+        "B"
+      ],
+      "snapshot_tree_order": [
+        "A",
+        "B"
+      ],
+      "clean_exit": 0,
+      "creation_order": [
+        "A",
+        "B"
+      ],
+      "get_tree_order": [
+        "A",
+        "B"
+      ],
+      "top_levels": [
+        {
+          "con_id": 26,
+          "app_id": "firefox",
+          "pid": 246413,
+          "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              0
+            ]
+          ],
+          "focused": false
+        },
+        {
+          "con_id": 27,
+          "app_id": "firefox",
+          "pid": 246413,
+          "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+          "class": null,
+          "instance": null,
+          "marks": [],
+          "position": [
+            "TEST_ONLY_FIREFOX",
+            [
+              1
+            ]
+          ],
+          "focused": true
+        }
+      ],
+      "new_event_initial_titles": [
+        null,
+        null
+      ],
+      "event_error": null,
+      "elapsed_ms": 1556.2912319874158,
+      "marks_persisted": false,
+      "count": 2
+    }
+  ],
+  "user_profile_access": false,
+  "sessionstore_read": false,
+  "web_content_read": false,
+  "profile_directory": "/tmp/labfy-session-v2-TEST_ONLY-ztewpn91/firefox-test/profile",
+  "version": "Mozilla Firefox 157.0",
+  "initial_metadata": [
+    {
+      "con_id": 6,
+      "app_id": "firefox",
+      "pid": 241934,
+      "title": "TEST_ONLY_A",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          0
+        ]
+      ],
+      "focused": false
+    },
+    {
+      "con_id": 7,
+      "app_id": "firefox",
+      "pid": 241934,
+      "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          1
+        ]
+      ],
+      "focused": true
+    }
+  ],
+  "title_collision_metadata": [
+    {
+      "con_id": 6,
+      "app_id": "firefox",
+      "pid": 241934,
+      "title": "TEST_ONLY_SHARED",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          0
+        ]
+      ],
+      "focused": false
+    },
+    {
+      "con_id": 7,
+      "app_id": "firefox",
+      "pid": 241934,
+      "title": "TEST_ONLY_SHARED \u2014 Mozilla Firefox",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          1
+        ]
+      ],
+      "focused": true
+    }
+  ],
+  "final_exit": 0,
+  "cleanup": "Firefox TEST_ONLY quitt\u00e9 proprement, compositeur arr\u00eat\u00e9 par le harness",
+  "identity_verdict": "UNPROVEN",
+  "title_verdict": "UNSTABLE_AND_INSUFFICIENT",
+  "order_contractually_stable": false,
+  "order_empirically_stable": true
+}

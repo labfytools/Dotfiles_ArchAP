@@ -1,0 +1,239 @@
+{
+  "crash_tests": [
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 1,
+      "anchors_cleaned": 1,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.014718010788783431,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "anchor",
+        1
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.74748999543954,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.00983799691312015,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "all-anchors",
+        4
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.70144399581477,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.013625001884065568,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "swap",
+        1
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.59652899438515,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.012382995919324458,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "swap",
+        3
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.63528100657277,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.009787996532395482,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "before-cleanup",
+        0
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.73353399569169,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 3,
+      "anchors_cleaned": 3,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.00833599187899381,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "cleanup",
+        1
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.686044999049045,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 0,
+      "anchors_cleaned": 0,
+      "phase": "finished",
+      "resume_after_detection_ms": 0.009438008419238031,
+      "reason": "SUCCESS",
+      "anchors_final": 0,
+      "crash_point": [
+        "normal",
+        0
+      ],
+      "engine_returncode": 0,
+      "kill_to_guard_complete_ms": null,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true,
+      "post_resume_shape": {
+        "splitv": [
+          {
+            "splith": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "splith": [
+              "C",
+              "D"
+            ]
+          }
+        ]
+      },
+      "final_tree_verified": true,
+      "final_focus_verified": true
+    },
+    {
+      "initial_state": "T",
+      "helpers_suspended": 0,
+      "helpers_resumed": 0,
+      "anchors_detected": 0,
+      "anchors_cleaned": 0,
+      "phase": "finished",
+      "resume_after_detection_ms": 0.0004809990059584379,
+      "reason": "SUCCESS",
+      "anchors_final": 0,
+      "crash_point": [
+        "initial-stopped",
+        0
+      ],
+      "engine_returncode": 0,
+      "kill_to_guard_complete_ms": null,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true,
+      "post_resume_shape": {
+        "splitv": [
+          {
+            "splith": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "splith": [
+              "C",
+              "D"
+            ]
+          }
+        ]
+      },
+      "final_tree_verified": true,
+      "final_focus_verified": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 1,
+      "anchors_cleaned": 1,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.0174730084836483,
+      "reason": "ENGINE_DEADLINE",
+      "anchors_final": 0,
+      "crash_point": [
+        "deadline",
+        0
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": null,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    }
+  ],
+  "runtime_directory": "/tmp/labfy-session-v2-TEST_ONLY-wt725x8n"
+}

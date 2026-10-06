@@ -1,0 +1,3409 @@
+{
+  "runtime_restore_tests": [
+    {
+      "target": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "a886d65f746c44ec986b30f0fe72edee",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "a886d65f746c44ec986b30f0fe72edee",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-a886d65f746c44ec986b30f0fe72edee-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "application_wait_ms": 21.1289109865902,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 8,
+          "anchor": 6,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 42.53750300267711,
+        "verification_ms": 1.3616029900731519,
+        "swap_ms": 1.7319600010523573,
+        "cleanup_ms": 0.3338509995955974
+      },
+      "shape_name": "A",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "c1d98004b37b4023a8057658a5f3a49f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "c1d98004b37b4023a8057658a5f3a49f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c1d98004b37b4023a8057658a5f3a49f-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "c1d98004b37b4023a8057658a5f3a49f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c1d98004b37b4023a8057658a5f3a49f-A",
+          "slot_id": "A",
+          "layout": "splith",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "c1d98004b37b4023a8057658a5f3a49f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c1d98004b37b4023a8057658a5f3a49f-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "c1d98004b37b4023a8057658a5f3a49f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c1d98004b37b4023a8057658a5f3a49f-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "application_wait_ms": 42.58367800503038,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 12,
+          "anchor": 9,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 13,
+          "anchor": 10,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 83.94369200686924,
+        "verification_ms": 1.139289015554823,
+        "swap_ms": 3.211813003872521,
+        "cleanup_ms": 0.47228799667209387
+      },
+      "shape_name": "H_AB",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "a2902dbda6af493fa71a353c3e6416a4",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "a2902dbda6af493fa71a353c3e6416a4",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-a2902dbda6af493fa71a353c3e6416a4-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "a2902dbda6af493fa71a353c3e6416a4",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-a2902dbda6af493fa71a353c3e6416a4-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "a2902dbda6af493fa71a353c3e6416a4",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-a2902dbda6af493fa71a353c3e6416a4-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "a2902dbda6af493fa71a353c3e6416a4",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-a2902dbda6af493fa71a353c3e6416a4-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "application_wait_ms": 43.232494994299486,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 18,
+          "anchor": 14,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 19,
+          "anchor": 16,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 63.08541299949866,
+        "verification_ms": 1.2917519925395027,
+        "swap_ms": 3.494739008601755,
+        "cleanup_ms": 0.3824809973593801
+      },
+      "shape_name": "V_AB",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ecf479e3ba1d4032b7839e9856183ada-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ecf479e3ba1d4032b7839e9856183ada-A",
+          "slot_id": "A",
+          "layout": "splith",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ecf479e3ba1d4032b7839e9856183ada-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ecf479e3ba1d4032b7839e9856183ada-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ecf479e3ba1d4032b7839e9856183ada-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ecf479e3ba1d4032b7839e9856183ada",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ecf479e3ba1d4032b7839e9856183ada-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 2,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "application_wait_ms": 64.7348110069288,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 24,
+          "anchor": 20,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 25,
+          "anchor": 21,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 26,
+          "anchor": 22,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              2
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 106.62806600157637,
+        "verification_ms": 1.1349120031809434,
+        "swap_ms": 4.848416996537708,
+        "cleanup_ms": 0.27485100144986063
+      },
+      "shape_name": "H_ABC",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-e58c7cd1841c44e1acb4c59b635e8e8b-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-e58c7cd1841c44e1acb4c59b635e8e8b-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-e58c7cd1841c44e1acb4c59b635e8e8b-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-e58c7cd1841c44e1acb4c59b635e8e8b-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-e58c7cd1841c44e1acb4c59b635e8e8b-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "e58c7cd1841c44e1acb4c59b635e8e8b",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-e58c7cd1841c44e1acb4c59b635e8e8b-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 2,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "application_wait_ms": 65.02845700015314,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 32,
+          "anchor": 27,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 33,
+          "anchor": 29,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 34,
+          "anchor": 30,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              2
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 86.08815900515765,
+        "verification_ms": 2.818380991811864,
+        "swap_ms": 8.502401018631645,
+        "cleanup_ms": 0.3613919980125502
+      },
+      "shape_name": "V_ABC",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-B",
+          "slot_id": "B",
+          "layout": "splith",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "d0bfdb8b95f14004b4e4388da1106808",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-d0bfdb8b95f14004b4e4388da1106808-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 65.04579000466038,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 41,
+          "anchor": 35,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 42,
+          "anchor": 37,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 43,
+          "anchor": 39,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 85.82415799901355,
+        "verification_ms": 1.390375997289084,
+        "swap_ms": 6.57865300308913,
+        "cleanup_ms": 0.5966600001556799
+      },
+      "shape_name": "V_A_HBC",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "splitv": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-A",
+          "slot_id": "A",
+          "layout": "splith",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-B",
+          "slot_id": "B",
+          "layout": "splitv",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "b5d6f778413d4c08893a44aea1e7db2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-b5d6f778413d4c08893a44aea1e7db2c-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "splitv": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 65.09140400157776,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "splitv": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "splitv": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "splitv": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "splitv": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 49,
+          "anchor": 44,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 50,
+          "anchor": 45,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 51,
+          "anchor": 47,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 86.44522300164681,
+        "verification_ms": 1.4632599923061207,
+        "swap_ms": 11.128575992188416,
+        "cleanup_ms": 0.5426989955594763
+      },
+      "shape_name": "H_A_VBC",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            {
+              "splith": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splith": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-A",
+          "slot_id": "A",
+          "layout": "splith",
+          "parent": [
+            0
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [
+            0
+          ],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-C",
+          "slot_id": "C",
+          "layout": "splith",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "ff464ee430f84c30aa94b8a659ddfd22",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-ff464ee430f84c30aa94b8a659ddfd22-D",
+          "slot_id": "D",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            {
+              "splith": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splith": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 88.46762399480212,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            {
+              "splith": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splith": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            {
+              "splith": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splith": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            {
+              "splith": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splith": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            {
+              "splith": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splith": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 60,
+          "anchor": 52,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 61,
+          "anchor": 56,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 62,
+          "anchor": 54,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "D",
+          "target": 63,
+          "anchor": 58,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              3
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 110.00068800058216,
+        "verification_ms": 2.626143002999015,
+        "swap_ms": 28.893670983961783,
+        "cleanup_ms": 0.6449290085583925
+      },
+      "shape_name": "V_HAB_HCD",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            {
+              "splitv": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splitv": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-A",
+          "slot_id": "A",
+          "layout": "splith",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [
+            0
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [
+            0
+          ],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-C",
+          "slot_id": "C",
+          "layout": "splitv",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "c9fa1c8c3215414fa3712aeda54c78c8",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-c9fa1c8c3215414fa3712aeda54c78c8-D",
+          "slot_id": "D",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            {
+              "splitv": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splitv": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 86.59786700445693,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            {
+              "splitv": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splitv": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            {
+              "splitv": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splitv": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            {
+              "splitv": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splitv": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            {
+              "splitv": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "splitv": [
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 71,
+          "anchor": 64,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 72,
+          "anchor": 67,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 73,
+          "anchor": 65,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "D",
+          "target": 74,
+          "anchor": 69,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              3
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 108.31111599691212,
+        "verification_ms": 1.7971320048673078,
+        "swap_ms": 15.806062991032377,
+        "cleanup_ms": 0.47286899643950164
+      },
+      "shape_name": "H_VAB_VCD",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                {
+                  "splitv": [
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-B",
+          "slot_id": "B",
+          "layout": "splith",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-C",
+          "slot_id": "C",
+          "layout": "splitv",
+          "parent": [
+            1,
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "72543d4ca6554cc298b6bdd68cd9f612",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-72543d4ca6554cc298b6bdd68cd9f612-D",
+          "slot_id": "D",
+          "layout": "",
+          "parent": [
+            1,
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                {
+                  "splitv": [
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 86.69776299211662,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                {
+                  "splitv": [
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                {
+                  "splitv": [
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                {
+                  "splitv": [
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                {
+                  "splitv": [
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 83,
+          "anchor": 75,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 84,
+          "anchor": 77,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 85,
+          "anchor": 79,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "D",
+          "target": 86,
+          "anchor": 81,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              3
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 109.69865600054618,
+        "verification_ms": 1.4122980210231617,
+        "swap_ms": 9.788421011762694,
+        "cleanup_ms": 0.5175529950065538
+      },
+      "shape_name": "DEEP",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-B",
+          "slot_id": "B",
+          "layout": "splith",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "cbf6be1141a5424a99ad4c13806aa718",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-cbf6be1141a5424a99ad4c13806aa718-D",
+          "slot_id": "D",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 2,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 87.14730800420512,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "splith": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 94,
+          "anchor": 87,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 95,
+          "anchor": 89,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 96,
+          "anchor": 91,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "D",
+          "target": 97,
+          "anchor": 92,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              3
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 107.37722799240146,
+        "verification_ms": 1.3538069906644523,
+        "swap_ms": 10.978586011333391,
+        "cleanup_ms": 0.45985500037204474
+      },
+      "shape_name": "MULTICHILD_NESTED",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "tabbed": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-169ed0b730c74fd5aa26d89aaa44a284-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-169ed0b730c74fd5aa26d89aaa44a284-A",
+          "slot_id": "A",
+          "layout": "tabbed",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-169ed0b730c74fd5aa26d89aaa44a284-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-169ed0b730c74fd5aa26d89aaa44a284-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-169ed0b730c74fd5aa26d89aaa44a284-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "169ed0b730c74fd5aa26d89aaa44a284",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-169ed0b730c74fd5aa26d89aaa44a284-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 2,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "tabbed": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "application_wait_ms": 64.6280919900164,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "tabbed": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "tabbed": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "tabbed": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "tabbed": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 103,
+          "anchor": 98,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 104,
+          "anchor": 100,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 105,
+          "anchor": 101,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              2
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 84.72800000163261,
+        "verification_ms": 1.6335180116584525,
+        "swap_ms": 6.44416399882175,
+        "cleanup_ms": 0.5640589952236041
+      },
+      "shape_name": "TABBED",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "stacked": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-dde9480f1f504120b105c46b5999cd2c-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-dde9480f1f504120b105c46b5999cd2c-A",
+          "slot_id": "A",
+          "layout": "stacked",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-dde9480f1f504120b105c46b5999cd2c-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-dde9480f1f504120b105c46b5999cd2c-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-dde9480f1f504120b105c46b5999cd2c-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "dde9480f1f504120b105c46b5999cd2c",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-dde9480f1f504120b105c46b5999cd2c-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [],
+          "child_order": 2,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "status": "FAIL",
+      "reason": "('[con_id=106] layout stacked', [{'success': False, 'parse_error': True, 'error': \"Expected 'layout default|tabbed|stacking|splitv|splith' or 'layout toggle [split|all]' or 'layout toggle [split|tabbed|stacking|splitv|splith] [split|tabbed|stacking|splitv|splith]...'\"}])",
+      "failure_shapes": {
+        "TEST_ONLY_TARGET": "A"
+      },
+      "anchors_final": 0,
+      "swaps": [],
+      "timings_ms": {
+        "cleanup_ms": 20.94194399251137
+      },
+      "shape_name": "STACKED",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "tabbed": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-A",
+          "slot_id": "A",
+          "layout": "splitv",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-B",
+          "slot_id": "B",
+          "layout": "tabbed",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "0d02a1906f4c480dafc4787e19f50ef0",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-0d02a1906f4c480dafc4787e19f50ef0-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "anchors_shape": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "tabbed": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "application_wait_ms": 64.85612700635102,
+      "during_arrival": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "tabbed": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "after_swaps": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "tabbed": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "final_live_normalized": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "tabbed": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "focus_verified": true,
+      "post_resume": {
+        "TEST_ONLY_TARGET": {
+          "splitv": [
+            "A",
+            {
+              "tabbed": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "PASS",
+      "slot_cardinality": "PROVEN",
+      "semantic_window_identity": "SYNTHETIC_APP_ID_EXACT",
+      "anchors_final": 0,
+      "swaps": [
+        {
+          "slot": "A",
+          "target": 113,
+          "anchor": 107,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              0
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "B",
+          "target": 114,
+          "anchor": 109,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              1
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "postcondition": true
+        },
+        {
+          "slot": "C",
+          "target": 115,
+          "anchor": 111,
+          "from": [
+            "TEST_ONLY_STAGE",
+            [
+              2
+            ]
+          ],
+          "to": [
+            "TEST_ONLY_TARGET",
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "postcondition": true
+        }
+      ],
+      "timings_ms": {
+        "anchor_structure_build_ms": 87.02562301186845,
+        "verification_ms": 1.3075620081508532,
+        "swap_ms": 8.42881501012016,
+        "cleanup_ms": 0.555493010324426
+      },
+      "shape_name": "V_A_TBC",
+      "order_index": 0
+    },
+    {
+      "target": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            {
+              "stacked": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      },
+      "anchor_plan": [
+        {
+          "kind": "workspace",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "",
+          "slot_id": "",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-A",
+          "slot_id": "A",
+          "layout": "splith",
+          "parent": [],
+          "child_order": 0,
+          "root": true
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-A",
+          "slot_id": "A",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 1,
+          "root": false
+        },
+        {
+          "kind": "set-layout",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-B",
+          "slot_id": "B",
+          "layout": "stacked",
+          "parent": [
+            1
+          ],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "focus-anchor",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-B",
+          "slot_id": "B",
+          "layout": "",
+          "parent": [],
+          "child_order": 0,
+          "root": false
+        },
+        {
+          "kind": "create-anchor",
+          "transaction_id": "25dc8b89d1244108ba146bbd38d74d1f",
+          "workspace": "TEST_ONLY_TARGET",
+          "anchor_id": "labfy-session-v2-anchor-25dc8b89d1244108ba146bbd38d74d1f-C",
+          "slot_id": "C",
+          "layout": "",
+          "parent": [
+            1
+          ],
+          "child_order": 1,
+          "root": false
+        }
+      ],
+      "arrival_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "autotiling": "none",
+      "same_app": false,
+      "status": "FAIL",
+      "reason": "('[con_id=117] layout stacked', [{'success': False, 'parse_error': True, 'error': \"Expected 'layout default|tabbed|stacking|splitv|splith' or 'layout toggle [split|all]' or 'layout toggle [split|tabbed|stacking|splitv|splith] [split|tabbed|stacking|splitv|splith]...'\"}])",
+      "failure_shapes": {
+        "TEST_ONLY_TARGET": {
+          "splith": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "anchors_final": 0,
+      "swaps": [],
+      "timings_ms": {
+        "cleanup_ms": 21.38893499795813
+      },
+      "shape_name": "H_A_SBC",
+      "order_index": 0
+    }
+  ]
+}

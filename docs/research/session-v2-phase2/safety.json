@@ -1,0 +1,155 @@
+{
+  "evidence_checks": [
+    {
+      "name": "launch-policy-managed-autostart",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-single-window",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-multi-instance",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-terminal",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-browser-self-restore",
+      "pass": true
+    },
+    {
+      "name": "unknown-strategy",
+      "pass": true
+    },
+    {
+      "name": "single-multi",
+      "pass": true
+    },
+    {
+      "name": "workspace-injection",
+      "pass": true
+    },
+    {
+      "name": "slot-injection",
+      "pass": true
+    },
+    {
+      "name": "duplicate-slot",
+      "pass": true
+    },
+    {
+      "name": "invalid-layout",
+      "pass": true
+    },
+    {
+      "name": "invalid-transaction",
+      "pass": true
+    },
+    {
+      "name": "missing-output",
+      "pass": true
+    },
+    {
+      "name": "multi-output-synthetic",
+      "pass": true
+    },
+    {
+      "name": "typed-plan-no-runtime-id-no-launch",
+      "pass": true
+    }
+  ],
+  "runtime_restore_tests": [
+    {
+      "name": "extra",
+      "reason": "UNEXPECTED_EXTRA_WINDOW",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 44.501014999696054
+    },
+    {
+      "name": "missing",
+      "reason": "APPLICATION_WINDOWS_INCOMPLETE",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 228.7760119943414
+    },
+    {
+      "name": "late",
+      "reason": null,
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 105.9664760105079
+    },
+    {
+      "name": "spoof",
+      "reason": "ANCHOR_OWNERSHIP_INVALID",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 44.29552299552597
+    },
+    {
+      "name": "foreign-cleanup",
+      "reason": null,
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 66.0339439928066
+    },
+    {
+      "name": "wrong-app",
+      "reason": "APPLICATION_IDENTITY_INCOMPATIBLE",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 22.708243996021338
+    },
+    {
+      "name": "wrong-workspace",
+      "reason": "TARGET_WORKSPACE_CHANGED",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 23.849915000027977
+    },
+    {
+      "name": "anchor-moved",
+      "reason": "ANCHOR_WORKSPACE_CHANGED",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 24.70436500152573
+    },
+    {
+      "name": "missing-anchor",
+      "reason": "ANCHOR_OWNERSHIP_INVALID",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 42.79587499331683
+    },
+    {
+      "name": "missing-target",
+      "reason": "TARGET_IDENTITY_CHANGED",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 45.848208988900296
+    },
+    {
+      "name": "inactive",
+      "reason": "TRANSACTION_INACTIVE",
+      "pass": true,
+      "real_windows_preserved": true,
+      "anchors_final": 0,
+      "elapsed_ms": 21.973366994643584
+    }
+  ],
+  "MULTI_OUTPUT_PHYSICAL": "UNVALIDATED"
+}

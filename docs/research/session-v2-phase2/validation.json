@@ -1,0 +1,2202 @@
+{
+  "phase1_commit": "ede8111b66e883c8dfe916703a03ba6a8afeece2",
+  "evidence_checks": [
+    {
+      "name": "Phase1 docs/session-restore-v2-design.md",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/README.md",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/anchor-evidence.json",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/anchor_probe.py",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/append-layout-evidence.json",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/headless.conf",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/local-audit.json",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/local_audit.py",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/multi_window_helper.py",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/probe.py",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/source-audit.json",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/source_audit.py",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/v1-knowledge.tar.gz",
+      "pass": true
+    },
+    {
+      "name": "Phase1 docs/research/session-v2/verify_evidence.py",
+      "pass": true
+    },
+    {
+      "name": "Commit Phase1",
+      "pass": true
+    },
+    {
+      "name": "Aucun delta suivi apr\u00e8s commit Phase1",
+      "pass": true
+    },
+    {
+      "name": "HEAD d\u00e9p\u00f4t actif",
+      "pass": true
+    },
+    {
+      "name": "Diff actif intact",
+      "pass": true
+    },
+    {
+      "name": "Archive V1",
+      "pass": true
+    },
+    {
+      "name": "Sources V1 actives intactes",
+      "pass": true
+    },
+    {
+      "name": "Syntaxe Python",
+      "pass": true
+    },
+    {
+      "name": "Sch\u00e9ma et exemple JSON",
+      "pass": true
+    },
+    {
+      "name": "Exemple : relations slots/arbre/cardinalit\u00e9",
+      "pass": true
+    },
+    {
+      "name": "15 shapes, 84 ex\u00e9cutions ordonn\u00e9es",
+      "pass": true
+    },
+    {
+      "name": "Arbres, ordre et nettoyage",
+      "pass": true
+    },
+    {
+      "name": "Contr\u00f4le autotiling actif divergent",
+      "pass": true
+    },
+    {
+      "name": "Aucune autre divergence inattendue",
+      "pass": true
+    },
+    {
+      "name": "Autotiling suspendu ma\u00eetris\u00e9",
+      "pass": true
+    },
+    {
+      "name": "Tous les ancrages nettoy\u00e9s",
+      "pass": true
+    },
+    {
+      "name": "Same-app cardinalit\u00e9 et identit\u00e9 s\u00e9par\u00e9es",
+      "pass": true
+    },
+    {
+      "name": "Same-app m\u00e9tadonn\u00e9es observ\u00e9es identiques",
+      "pass": true
+    },
+    {
+      "name": "Floating et multi-workspace",
+      "pass": true
+    },
+    {
+      "name": "Tests purs et s\u00fbret\u00e9 runtime",
+      "pass": true
+    },
+    {
+      "name": "9 tests guard",
+      "pass": true
+    },
+    {
+      "name": "Six SIGKILL et borne de reprise",
+      "pass": true
+    },
+    {
+      "name": "10 cycles Firefox complets et propres",
+      "pass": true
+    },
+    {
+      "name": "Snapshot logique A,B r\u00e9ellement construit",
+      "pass": true
+    },
+    {
+      "name": "Collision de titres synth\u00e9tiques",
+      "pass": true
+    },
+    {
+      "name": "Marks non persistants",
+      "pass": true
+    },
+    {
+      "name": "Pas de lecture \u00e9tat interne ou profil utilisateur",
+      "pass": true
+    },
+    {
+      "name": "Aucun processus TEST_ONLY r\u00e9siduel",
+      "pass": true
+    },
+    {
+      "name": "Whitespace README.md",
+      "pass": true
+    },
+    {
+      "name": "Whitespace crash.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace firefox-title.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace firefox.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace runtime.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace safety.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace session-example.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace session-schema.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace smoke.json",
+      "pass": true
+    },
+    {
+      "name": "Whitespace crash_suite.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace engine.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace firefox_probe.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace guard.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace lab.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace model.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace A.html",
+      "pass": true
+    },
+    {
+      "name": "Whitespace B.html",
+      "pass": true
+    },
+    {
+      "name": "Whitespace runtime_suite.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace safety_suite.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace surfaces.c",
+      "pass": true
+    },
+    {
+      "name": "Whitespace validate.py",
+      "pass": true
+    },
+    {
+      "name": "Whitespace session-restore-v2-phase2.md",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-managed-autostart",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-single-window",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-multi-instance",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-terminal",
+      "pass": true
+    },
+    {
+      "name": "launch-policy-browser-self-restore",
+      "pass": true
+    },
+    {
+      "name": "unknown-strategy",
+      "pass": true
+    },
+    {
+      "name": "single-multi",
+      "pass": true
+    },
+    {
+      "name": "workspace-injection",
+      "pass": true
+    },
+    {
+      "name": "slot-injection",
+      "pass": true
+    },
+    {
+      "name": "duplicate-slot",
+      "pass": true
+    },
+    {
+      "name": "invalid-layout",
+      "pass": true
+    },
+    {
+      "name": "invalid-transaction",
+      "pass": true
+    },
+    {
+      "name": "missing-output",
+      "pass": true
+    },
+    {
+      "name": "multi-output-synthetic",
+      "pass": true
+    },
+    {
+      "name": "typed-plan-no-runtime-id-no-launch",
+      "pass": true
+    }
+  ],
+  "runtime_restore_tests": {
+    "structural": [
+      {
+        "index": 0,
+        "shape": "A",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 1,
+        "shape": "A",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 2,
+        "shape": "A",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 3,
+        "shape": "A",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 4,
+        "shape": "H_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 5,
+        "shape": "H_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 6,
+        "shape": "H_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 7,
+        "shape": "H_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 8,
+        "shape": "V_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 9,
+        "shape": "V_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 10,
+        "shape": "V_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 11,
+        "shape": "V_AB",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 12,
+        "shape": "H_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 13,
+        "shape": "H_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 14,
+        "shape": "H_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 15,
+        "shape": "H_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 16,
+        "shape": "H_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 17,
+        "shape": "H_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 18,
+        "shape": "V_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 19,
+        "shape": "V_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 20,
+        "shape": "V_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 21,
+        "shape": "V_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 22,
+        "shape": "V_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 23,
+        "shape": "V_ABC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 24,
+        "shape": "V_A_HBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 25,
+        "shape": "V_A_HBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 26,
+        "shape": "V_A_HBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 27,
+        "shape": "V_A_HBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 28,
+        "shape": "V_A_HBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 29,
+        "shape": "V_A_HBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 30,
+        "shape": "H_A_VBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 31,
+        "shape": "H_A_VBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 32,
+        "shape": "H_A_VBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 33,
+        "shape": "H_A_VBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 34,
+        "shape": "H_A_VBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 35,
+        "shape": "H_A_VBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 36,
+        "shape": "V_HAB_HCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 37,
+        "shape": "V_HAB_HCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 38,
+        "shape": "V_HAB_HCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 39,
+        "shape": "V_HAB_HCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 40,
+        "shape": "V_HAB_HCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 41,
+        "shape": "V_HAB_HCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 42,
+        "shape": "H_VAB_VCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 43,
+        "shape": "H_VAB_VCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 44,
+        "shape": "H_VAB_VCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 45,
+        "shape": "H_VAB_VCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 46,
+        "shape": "H_VAB_VCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 47,
+        "shape": "H_VAB_VCD",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 48,
+        "shape": "DEEP",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 49,
+        "shape": "DEEP",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 50,
+        "shape": "DEEP",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 51,
+        "shape": "DEEP",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 52,
+        "shape": "DEEP",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 53,
+        "shape": "DEEP",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 54,
+        "shape": "MULTICHILD_NESTED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 55,
+        "shape": "MULTICHILD_NESTED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 56,
+        "shape": "MULTICHILD_NESTED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 57,
+        "shape": "MULTICHILD_NESTED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 58,
+        "shape": "MULTICHILD_NESTED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 59,
+        "shape": "MULTICHILD_NESTED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 60,
+        "shape": "TABBED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 61,
+        "shape": "TABBED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 62,
+        "shape": "TABBED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 63,
+        "shape": "TABBED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 64,
+        "shape": "TABBED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 65,
+        "shape": "TABBED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 66,
+        "shape": "STACKED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 67,
+        "shape": "STACKED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 68,
+        "shape": "STACKED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 69,
+        "shape": "STACKED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 70,
+        "shape": "STACKED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 71,
+        "shape": "STACKED",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 72,
+        "shape": "V_A_TBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 73,
+        "shape": "V_A_TBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 74,
+        "shape": "V_A_TBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 75,
+        "shape": "V_A_TBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 76,
+        "shape": "V_A_TBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 77,
+        "shape": "V_A_TBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 78,
+        "shape": "H_A_SBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 79,
+        "shape": "H_A_SBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 80,
+        "shape": "H_A_SBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 81,
+        "shape": "H_A_SBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 82,
+        "shape": "H_A_SBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 83,
+        "shape": "H_A_SBC",
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 84,
+        "shape": "H_ABC",
+        "autotiling": "active",
+        "observed": "FAIL",
+        "expected": "FAIL",
+        "anchors_final": 0
+      },
+      {
+        "index": 85,
+        "shape": "DEEP",
+        "autotiling": "active",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 86,
+        "shape": "V_HAB_HCD",
+        "autotiling": "active",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 87,
+        "shape": "TABBED",
+        "autotiling": "active",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 88,
+        "shape": "V_A_TBC",
+        "autotiling": "active",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 89,
+        "shape": "H_ABC",
+        "autotiling": "suspended",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 90,
+        "shape": "DEEP",
+        "autotiling": "suspended",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 91,
+        "shape": "V_HAB_HCD",
+        "autotiling": "suspended",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 92,
+        "shape": "TABBED",
+        "autotiling": "suspended",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 93,
+        "shape": "V_A_TBC",
+        "autotiling": "suspended",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 94,
+        "shape": null,
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 95,
+        "shape": null,
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 96,
+        "shape": null,
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 97,
+        "shape": null,
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 98,
+        "shape": null,
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      },
+      {
+        "index": 99,
+        "shape": null,
+        "autotiling": "none",
+        "observed": "PASS",
+        "expected": "PASS",
+        "anchors_final": 0
+      }
+    ],
+    "safety": [
+      {
+        "name": "extra",
+        "reason": "UNEXPECTED_EXTRA_WINDOW",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 44.501014999696054
+      },
+      {
+        "name": "missing",
+        "reason": "APPLICATION_WINDOWS_INCOMPLETE",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 228.7760119943414
+      },
+      {
+        "name": "late",
+        "reason": null,
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 105.9664760105079
+      },
+      {
+        "name": "spoof",
+        "reason": "ANCHOR_OWNERSHIP_INVALID",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 44.29552299552597
+      },
+      {
+        "name": "foreign-cleanup",
+        "reason": null,
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 66.0339439928066
+      },
+      {
+        "name": "wrong-app",
+        "reason": "APPLICATION_IDENTITY_INCOMPATIBLE",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 22.708243996021338
+      },
+      {
+        "name": "wrong-workspace",
+        "reason": "TARGET_WORKSPACE_CHANGED",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 23.849915000027977
+      },
+      {
+        "name": "anchor-moved",
+        "reason": "ANCHOR_WORKSPACE_CHANGED",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 24.70436500152573
+      },
+      {
+        "name": "missing-anchor",
+        "reason": "ANCHOR_OWNERSHIP_INVALID",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 42.79587499331683
+      },
+      {
+        "name": "missing-target",
+        "reason": "TARGET_IDENTITY_CHANGED",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 45.848208988900296
+      },
+      {
+        "name": "inactive",
+        "reason": "TRANSACTION_INACTIVE",
+        "pass": true,
+        "real_windows_preserved": true,
+        "anchors_final": 0,
+        "elapsed_ms": 21.973366994643584
+      }
+    ]
+  },
+  "crash_tests": [
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 1,
+      "anchors_cleaned": 1,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.014718010788783431,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "anchor",
+        1
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.74748999543954,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.00983799691312015,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "all-anchors",
+        4
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.70144399581477,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.013625001884065568,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "swap",
+        1
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.59652899438515,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.012382995919324458,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "swap",
+        3
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.63528100657277,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 4,
+      "anchors_cleaned": 4,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.009787996532395482,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "before-cleanup",
+        0
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.73353399569169,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 3,
+      "anchors_cleaned": 3,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.00833599187899381,
+      "reason": "ENGINE_EXITED",
+      "anchors_final": 0,
+      "crash_point": [
+        "cleanup",
+        1
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": 43.686044999049045,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 0,
+      "anchors_cleaned": 0,
+      "phase": "finished",
+      "resume_after_detection_ms": 0.009438008419238031,
+      "reason": "SUCCESS",
+      "anchors_final": 0,
+      "crash_point": [
+        "normal",
+        0
+      ],
+      "engine_returncode": 0,
+      "kill_to_guard_complete_ms": null,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true,
+      "post_resume_shape": {
+        "splitv": [
+          {
+            "splith": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "splith": [
+              "C",
+              "D"
+            ]
+          }
+        ]
+      },
+      "final_tree_verified": true,
+      "final_focus_verified": true
+    },
+    {
+      "initial_state": "T",
+      "helpers_suspended": 0,
+      "helpers_resumed": 0,
+      "anchors_detected": 0,
+      "anchors_cleaned": 0,
+      "phase": "finished",
+      "resume_after_detection_ms": 0.0004809990059584379,
+      "reason": "SUCCESS",
+      "anchors_final": 0,
+      "crash_point": [
+        "initial-stopped",
+        0
+      ],
+      "engine_returncode": 0,
+      "kill_to_guard_complete_ms": null,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true,
+      "post_resume_shape": {
+        "splitv": [
+          {
+            "splith": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "splith": [
+              "C",
+              "D"
+            ]
+          }
+        ]
+      },
+      "final_tree_verified": true,
+      "final_focus_verified": true
+    },
+    {
+      "initial_state": "S",
+      "helpers_suspended": 1,
+      "helpers_resumed": 1,
+      "anchors_detected": 1,
+      "anchors_cleaned": 1,
+      "phase": "interrupted",
+      "resume_after_detection_ms": 0.0174730084836483,
+      "reason": "ENGINE_DEADLINE",
+      "anchors_final": 0,
+      "crash_point": [
+        "deadline",
+        0
+      ],
+      "engine_returncode": -9,
+      "kill_to_guard_complete_ms": null,
+      "initial_state_preserved": true,
+      "all_real_preserved": true,
+      "foreign_transaction_preserved": true,
+      "desktop_responds": true,
+      "pass": true
+    }
+  ],
+  "identity_tests": {
+    "firefox_cycles": [
+      {
+        "cycle": 1,
+        "last_focus": "A",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 8,
+            "app_id": "firefox",
+            "pid": 242404,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 9,
+            "app_id": "firefox",
+            "pid": 242404,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1650.142060010694,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 2,
+        "last_focus": "B",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 10,
+            "app_id": "firefox",
+            "pid": 242839,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 11,
+            "app_id": "firefox",
+            "pid": 242839,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1542.1623869915493,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 3,
+        "last_focus": "A",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 12,
+            "app_id": "firefox",
+            "pid": 243284,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 13,
+            "app_id": "firefox",
+            "pid": 243284,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1552.4267500004498,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 4,
+        "last_focus": "B",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 14,
+            "app_id": "firefox",
+            "pid": 243729,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 15,
+            "app_id": "firefox",
+            "pid": 243729,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1557.221857001423,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 5,
+        "last_focus": "A",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 16,
+            "app_id": "firefox",
+            "pid": 244181,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 17,
+            "app_id": "firefox",
+            "pid": 244181,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1551.8011519889114,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 6,
+        "last_focus": "B",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 18,
+            "app_id": "firefox",
+            "pid": 244631,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 19,
+            "app_id": "firefox",
+            "pid": 244631,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1550.3748939954676,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 7,
+        "last_focus": "A",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 20,
+            "app_id": "firefox",
+            "pid": 245069,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 21,
+            "app_id": "firefox",
+            "pid": 245069,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1546.8619960010983,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 8,
+        "last_focus": "B",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 22,
+            "app_id": "firefox",
+            "pid": 245512,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 23,
+            "app_id": "firefox",
+            "pid": 245512,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1555.3683110047132,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 9,
+        "last_focus": "A",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 24,
+            "app_id": "firefox",
+            "pid": 245965,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 25,
+            "app_id": "firefox",
+            "pid": 245965,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1549.6016440010862,
+        "marks_persisted": false,
+        "count": 2
+      },
+      {
+        "cycle": 10,
+        "last_focus": "B",
+        "logical_snapshot": [
+          "A",
+          "B"
+        ],
+        "snapshot_tree_order": [
+          "A",
+          "B"
+        ],
+        "clean_exit": 0,
+        "creation_order": [
+          "A",
+          "B"
+        ],
+        "get_tree_order": [
+          "A",
+          "B"
+        ],
+        "top_levels": [
+          {
+            "con_id": 26,
+            "app_id": "firefox",
+            "pid": 246413,
+            "title": "TEST_ONLY_A \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                0
+              ]
+            ],
+            "focused": false
+          },
+          {
+            "con_id": 27,
+            "app_id": "firefox",
+            "pid": 246413,
+            "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+            "class": null,
+            "instance": null,
+            "marks": [],
+            "position": [
+              "TEST_ONLY_FIREFOX",
+              [
+                1
+              ]
+            ],
+            "focused": true
+          }
+        ],
+        "new_event_initial_titles": [
+          null,
+          null
+        ],
+        "event_error": null,
+        "elapsed_ms": 1556.2912319874158,
+        "marks_persisted": false,
+        "count": 2
+      }
+    ],
+    "title_collision": true,
+    "same_app": [
+      {
+        "windows": 2,
+        "cardinality": "PROVEN",
+        "semantic_identity": "UNPROVEN"
+      },
+      {
+        "windows": 3,
+        "cardinality": "PROVEN",
+        "semantic_identity": "UNPROVEN"
+      }
+    ]
+  },
+  "totals": {
+    "evidence_checks": 78,
+    "structural_runtime": 100,
+    "structural_successes": 99,
+    "expected_interference_failures": 1,
+    "safety_runtime": 11,
+    "crash_guard": 9,
+    "firefox_restore_cycles": 10
+  },
+  "gates": {
+    "anchors_swap": "GO_ANCHORS_SWAP",
+    "arrival_order": "PASS",
+    "firefox_identity": "UNPROVEN",
+    "firefox_exact": "NO_GO_FIREFOX_EXACT_IDENTITY",
+    "multi_output_physical": "UNVALIDATED"
+  },
+  "active_diff_sha256": "fa6046538b3bf452009993cb79de9c123d54095336240e8942c127885716e2f3",
+  "files": [
+    {
+      "path": "docs/research/session-v2-phase2/README.md",
+      "sha256": "5737c04e25b2e8bb1d92e4c5207dd2a91181be81f256c25f3b0cd4628ea47d0b"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/crash.json",
+      "sha256": "24f2b8c9ff141810a6e7aaeed862016b7979c1f3be31dc76eb54494db67f9dc7"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/firefox-title.json",
+      "sha256": "70e377e3dbdb3797d9c5bac3ddcbb5fb103a09c9e0ace755a979a61c19e26d32"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/firefox.json",
+      "sha256": "4ec4d04b2c395a11e09055e40250823c6e5e2cd8324922ec349b798aac670fab"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/runtime.json",
+      "sha256": "0f31b0c001e350bcd5c3a392fba229d46e9cb5fc99e610812a327eb4dea4ff9d"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/safety.json",
+      "sha256": "986ed657e61ebfef9d93c4bf5dc0ea57c8ae36d39d2c580de7dc640f4b81999d"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/session-example.json",
+      "sha256": "508cad90d1ec8d67997e1283e1df47a367458255b1f9c8706d33ffbfe352f9eb"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/session-schema.json",
+      "sha256": "e29689bf92b7c2cd8f36b5927b37c66eb444b8878c923b1410915acc1e5fecde"
+    },
+    {
+      "path": "docs/research/session-v2-phase2/smoke.json",
+      "sha256": "e9492fa369b053c067f09148dd5fae5115a83c4e658d63a65ae3fddde1d5e3a1"
+    },
+    {
+      "path": "prototype/session-v2/crash_suite.py",
+      "sha256": "ce5b677ec49ab8f7f661755566f85b885e4e1b418f94697742e7484735c8cd64"
+    },
+    {
+      "path": "prototype/session-v2/engine.py",
+      "sha256": "c27ca68b8d9039ee5e9fb27b687c44bafc6d4a6f7701e2a7d83dd4136994009e"
+    },
+    {
+      "path": "prototype/session-v2/firefox_probe.py",
+      "sha256": "a0dd16d8517a189f9e670a2a473dedf063ccf60f94c7dae4c134a02fe44bab9b"
+    },
+    {
+      "path": "prototype/session-v2/guard.py",
+      "sha256": "04feed95a7eef809a3fb0318ef7c58bb8d5ce1a72d4a749898fd84c180e9daae"
+    },
+    {
+      "path": "prototype/session-v2/lab.py",
+      "sha256": "da215d48fc869db62babf545133b2596ef2a5e2a9dfe6d876a79d0cba274bde0"
+    },
+    {
+      "path": "prototype/session-v2/model.py",
+      "sha256": "5ced772877102f6538899e00f0389e16c7caa59547c75858bf697a2e2450efbe"
+    },
+    {
+      "path": "prototype/session-v2/pages/A.html",
+      "sha256": "5948a02d9341ded4de173488308d7f0185acd56d882e578c02733692dc02889c"
+    },
+    {
+      "path": "prototype/session-v2/pages/B.html",
+      "sha256": "f9e7c4bbc67f8cfd4a96433a117fe91f17ae9cdfea0d9f63669129965f3065c1"
+    },
+    {
+      "path": "prototype/session-v2/runtime_suite.py",
+      "sha256": "9f0ef54a6d987e3b61a849c93751b40a0017e89a0b52a9ea0af474d2f99579b7"
+    },
+    {
+      "path": "prototype/session-v2/safety_suite.py",
+      "sha256": "4c322ee83be1db6fa5f31f4a2cfad39373cc7a90fe12faf939451d3528e0e677"
+    },
+    {
+      "path": "prototype/session-v2/surfaces.c",
+      "sha256": "e91c756958f55fb8ed6fef71ae0d2b181b52ac23d5dfc914dbd066c7c42d8a4d"
+    },
+    {
+      "path": "prototype/session-v2/validate.py",
+      "sha256": "164dcb086d1f4c4244704de984a2c672cf946609d56eaeb0c3c985715c162630"
+    },
+    {
+      "path": "docs/session-restore-v2-phase2.md",
+      "sha256": "4a6dd0554e2394407259814845d2a72b81ccc442df9c2b2fc45c75dd21e17c85"
+    }
+  ],
+  "patch_sha256": "ee1cb4bcac7711a6c9604a7c9702032497686ae882f33aa7099d7642ab630f3a"
+}

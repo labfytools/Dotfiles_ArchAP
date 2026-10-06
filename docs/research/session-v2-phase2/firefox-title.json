@@ -1,0 +1,84 @@
+{
+  "scope": "NEW_TEST_PROFILE_ONLY",
+  "cycles": [],
+  "user_profile_access": false,
+  "sessionstore_read": false,
+  "web_content_read": false,
+  "profile_directory": "/tmp/labfy-session-v2-TEST_ONLY-abzj9r5k/firefox-test/profile",
+  "version": "Mozilla Firefox 157.0",
+  "initial_metadata": [
+    {
+      "con_id": 6,
+      "app_id": "firefox",
+      "pid": 251267,
+      "title": "TEST_ONLY_A",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          0
+        ]
+      ],
+      "focused": false
+    },
+    {
+      "con_id": 7,
+      "app_id": "firefox",
+      "pid": 251267,
+      "title": "TEST_ONLY_B \u2014 Mozilla Firefox",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          1
+        ]
+      ],
+      "focused": true
+    }
+  ],
+  "identity_setup_native_relaunch": true,
+  "title_collision_metadata": [
+    {
+      "con_id": 8,
+      "app_id": "firefox",
+      "pid": 251640,
+      "title": "TEST_ONLY_SHARED \u2014 Mozilla Firefox",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          0
+        ]
+      ],
+      "focused": false
+    },
+    {
+      "con_id": 9,
+      "app_id": "firefox",
+      "pid": 251640,
+      "title": "TEST_ONLY_SHARED \u2014 Mozilla Firefox",
+      "class": null,
+      "instance": null,
+      "marks": [],
+      "position": [
+        "TEST_ONLY_FIREFOX",
+        [
+          1
+        ]
+      ],
+      "focused": true
+    }
+  ],
+  "final_exit": 0,
+  "cleanup": "Firefox TEST_ONLY quitt\u00e9 proprement, compositeur arr\u00eat\u00e9 par le harness",
+  "identity_verdict": "UNPROVEN",
+  "title_verdict": "UNSTABLE_AND_INSUFFICIENT",
+  "order_contractually_stable": false,
+  "order_empirically_stable": false
+}
