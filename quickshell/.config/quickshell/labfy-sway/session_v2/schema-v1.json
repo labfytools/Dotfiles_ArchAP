@@ -25,7 +25,7 @@
         "application_id": {"$ref": "#/$defs/id"}, "desktop_entry": {"allOf": [{"$ref": "#/$defs/id"}, {"pattern": "\\.desktop$"}]},
         "strategy": {"enum": ["managed-autostart", "single-window", "multi-instance", "terminal", "browser-self-restore", "unknown"]},
         "expected_windows": {"type": "integer", "minimum": 1, "maximum": 256},
-        "managed_by": {"enum": [null, "autostart"]}, "identity_provider": {"enum": [null, "firefox-session-window-uuid"]}
+        "managed_by": {"enum": [null, "autostart", "sway-autostart"]}, "identity_provider": {"enum": [null, "firefox-session-window-uuid"]}
       }
     },
     "geometry": {

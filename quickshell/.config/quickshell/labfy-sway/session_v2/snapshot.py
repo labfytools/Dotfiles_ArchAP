@@ -26,7 +26,7 @@ def capture(sway, catalog, provider, reason="manual"):
         members = [n for n in nodes if specs[n["id"]].application_id == s.application_id]
         apps[s.application_id] = {"application_id": s.application_id, "desktop_entry": s.desktop_entry,
             "strategy": s.strategy, "expected_windows": len(members),
-            "managed_by": "autostart" if s.strategy == "managed-autostart" else None, "identity_provider": s.provider}
+            "managed_by": (s.managed_by or "autostart") if s.strategy == "managed-autostart" else None, "identity_provider": s.provider}
         if s.provider == PROVIDER:
             require(provider is not None, "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE")
             identities.update({v: k for k, v in provider.capture(members).items()})

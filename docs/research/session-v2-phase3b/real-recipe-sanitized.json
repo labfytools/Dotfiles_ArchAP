@@ -1,0 +1,42 @@
+{
+  "schema": "labfy.sway.session-v2-restore-attempt",
+  "version": 1,
+  "phase": "complete",
+  "status": "success",
+  "reason": "SUCCESS",
+  "applications_expected": 3,
+  "applications_observed": 3,
+  "slots_expected": 5,
+  "slots_filled": 5,
+  "anchors_created": 5,
+  "anchors_swapped": 5,
+  "anchors_cleaned": 5,
+  "helpers_suspended": 1,
+  "helpers_resumed": 1,
+  "providers": [
+    "firefox-session-window-uuid"
+  ],
+  "identity_level": "exact",
+  "final_tree_verified": true,
+  "final_focus_verified": true,
+  "timings_ms": {
+    "anchor_build": 211.57639600278344,
+    "application_wait": 1592.1837690111715,
+    "swap": 39.07333999814,
+    "cleanup": 88.71534699574113,
+    "verification": 481.1827769881347
+  },
+  "USER_VISUAL_VALIDATION": "PASS",
+  "USER_INTERACTIONS_AFTER_RESTORE_CLICK": 0,
+  "REAL_RECIPE": "PASS",
+  "anchors_remaining": 0,
+  "transaction_active": false,
+  "backend": "v2",
+  "busy": false,
+  "application_counts": {
+    "firefox": 3,
+    "kitty": 1,
+    "limusic-app": 1
+  },
+  "observed_at": "2026-10-07T05:48:15.542332+02:00"
+}

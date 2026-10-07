@@ -52,7 +52,7 @@ def validate(data):
         require(a["desktop_entry"].endswith(".desktop"), "SCHEMA_DESKTOP_ENTRY")
         require(type(a["strategy"]) is str and a["strategy"] in STRATEGIES, "SCHEMA_STRATEGY")
         integer(a["expected_windows"], 1, 256)
-        require(a["managed_by"] is None or a["managed_by"] == "autostart", "SCHEMA_MANAGED_BY")
+        require(a["managed_by"] in (None, "autostart", "sway-autostart"), "SCHEMA_MANAGED_BY")
         require(a["identity_provider"] in (None, PROVIDER), "SCHEMA_PROVIDER")
         require(a["application_id"] not in apps, "DUPLICATE_APPLICATION")
         apps[a["application_id"]] = a

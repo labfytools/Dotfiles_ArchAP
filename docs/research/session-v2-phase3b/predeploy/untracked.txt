@@ -1,0 +1,11 @@
+bin/.local/bin/labfy-investigation-web
+quickshell/.config/quickshell/labfy-sway/SessionStartupPrompt.qml
+quickshell/.config/quickshell/labfy-sway/controlcenter/SessionExitGate.qml
+systemd/.config/systemd/user/labfy-investigation-web.service
+systemd/.config/systemd/user/trainlog-btd.service.d/program-recalage.conf
+systemd/.config/systemd/user/trainlog-syncd.service.d/program-recalage.conf
+tests/qml/tst_session_exit_gate.qml
+tests/test_session_exit_gate_qml.py
+tests/test_session_startup.py
+tests/test_session_startup_qml.py
+wallpapers/.wallpapers/Sway_Wallpaper_Blue_1920x1080.png

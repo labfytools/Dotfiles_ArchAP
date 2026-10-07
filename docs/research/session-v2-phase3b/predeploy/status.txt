@@ -1,0 +1,29 @@
+ M docs/session-restore-v1.md
+ M nvim/.config/nvim/lazy-lock.json
+ M quickshell/.config/quickshell/labfy-sway/Bar.qml
+ M quickshell/.config/quickshell/labfy-sway/controlcenter/ControlCenter.qml
+ M quickshell/.config/quickshell/labfy-sway/controlcenter/SessionManager.qml
+ M quickshell/.config/quickshell/labfy-sway/session/session_executor.py
+ M quickshell/.config/quickshell/labfy-sway/session/session_restore.py
+ M quickshell/.config/quickshell/labfy-sway/session/session_snapshot.py
+ M quickshell/.config/quickshell/labfy-sway/session/session_tree_restore.py
+ M quickshell/.config/quickshell/labfy-sway/shell.qml
+ M quickshell/.config/quickshell/labfy-sway/windows/WindowStrip.qml
+ M tests/test_session_executor.py
+ M tests/test_session_manager_qml.py
+ M tests/test_session_restore.py
+ M tests/test_session_snapshot.py
+ M tests/test_session_tree_restore.py
+ D wallpapers/.wallpapers/662412-vanilla-arch-wallpaper-linuxart-blur.png
+ D wallpapers/.wallpapers/662412-vanilla-arch-wallpaper-linuxart.png
+?? bin/.local/bin/labfy-investigation-web
+?? quickshell/.config/quickshell/labfy-sway/SessionStartupPrompt.qml
+?? quickshell/.config/quickshell/labfy-sway/controlcenter/SessionExitGate.qml
+?? systemd/.config/systemd/user/labfy-investigation-web.service
+?? systemd/.config/systemd/user/trainlog-btd.service.d/
+?? systemd/.config/systemd/user/trainlog-syncd.service.d/program-recalage.conf
+?? tests/qml/
+?? tests/test_session_exit_gate_qml.py
+?? tests/test_session_startup.py
+?? tests/test_session_startup_qml.py
+?? wallpapers/.wallpapers/Sway_Wallpaper_Blue_1920x1080.png

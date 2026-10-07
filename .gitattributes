@@ -1,0 +1,4 @@
+
+# Preuves Git brutes : conserver les espaces de contexte sans altérer les hachages.
+docs/research/session-v2-phase3b/**/*.diff -whitespace
+docs/research/session-v2-phase3b/*.diff -whitespace

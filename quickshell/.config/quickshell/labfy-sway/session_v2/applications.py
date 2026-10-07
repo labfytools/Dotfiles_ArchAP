@@ -16,9 +16,11 @@ class Spec:
     strategy: str
     argv: tuple
     provider: str | None = None
+    managed_by: str | None = None
 
 
 DEFAULT = (
+    Spec("limusic", "limusic.desktop", ("limusic-app",), "managed-autostart", (), managed_by="sway-autostart"),
     Spec("firefox", "firefox.desktop", ("firefox", "org.mozilla.firefox"), "browser-self-restore", ("/usr/bin/firefox",), "firefox-session-window-uuid"),
     Spec("kitty", "kitty.desktop", ("kitty",), "terminal", ("/usr/bin/kitty",)),
 )
@@ -42,7 +44,8 @@ class Catalog:
         require(app["desktop_entry"] == s.desktop_entry and app["strategy"] == s.strategy and app["identity_provider"] == s.provider,
                 "APPLICATION_POLICY_MISMATCH")
         require(s.strategy != "unknown", "APPLICATION_UNSUPPORTED")
-        require((app["managed_by"] == "autostart") == (s.strategy == "managed-autostart"), "APPLICATION_POLICY_MISMATCH")
+        owner = (s.managed_by or "autostart") if s.strategy == "managed-autostart" else None
+        require(app["managed_by"] == owner, "APPLICATION_POLICY_MISMATCH")
         return s
 
 

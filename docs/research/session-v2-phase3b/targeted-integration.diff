@@ -1,0 +1,123 @@
+--- predeploy/quickshell/.config/quickshell/labfy-sway/Bar.qml
++++ production/quickshell/.config/quickshell/labfy-sway/Bar.qml
+@@ -162,7 +162,7 @@
+         barWindow: bar
+         service: bar.notificationService
+     }
+-    SessionStartupPrompt {
++    SessionStartupPromptV2 {
+         barWindow: bar
+         startupHost: bar.startupHost
+     }
+--- predeploy/quickshell/.config/quickshell/labfy-sway/controlcenter/ControlCenter.qml
++++ production/quickshell/.config/quickshell/labfy-sway/controlcenter/ControlCenter.qml
+@@ -6,6 +6,7 @@
+ import Quickshell.Bluetooth
+ import "../components"
+ import "../theme"
++import "../sessionui"
+ 
+ PopupWindow {
+     id: popup
+@@ -25,7 +26,7 @@
+     readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME")
+         || ((Quickshell.env("HOME") || "") + "/.config")
+     readonly property string sessionBackend: configHome
+-        + "/quickshell/labfy-sway/session/session_snapshot.py"
++        + "/quickshell/labfy-sway/session-v2.py"
+     // Une seule table associe les libellés, confirmations et commandes de session.
+     readonly property var sessionActions: [
+         { id: "lock", label: "Verrouiller", icon: "", accent: Theme.accent, command: ["swaylock"] },
+@@ -73,13 +74,13 @@
+     SessionExitGate {
+         id: sessionExitGate
+         actions: popup.sessionActions
++        checkpointSuccessStatus: "saved"
+         onConfirmationRequested: popup.openPage("confirmation")
+         onCheckpointRequested: reason => {
+             // WHY: Sway IPC doit rester vivant jusqu'à la fin de la capture.
+             // CONTRACT: argv direct, puis aucune action système avant validation du résultat.
+-            checkpointProcess.command = ["python3", popup.sessionBackend, "--compact",
+-                "checkpoint-last", "--reason", reason];
+-            checkpointProcess.running = true;
++            if (!SessionV2Service.run("checkpoint-last", "", reason, popup))
++                sessionExitGate.checkpointFinished(2, 0, "{}", "Une opération de session est déjà en cours.");
+         }
+         onCommandRequested: command => {
+             // CONTRACT: UWSM possède le cycle de vie de Sway ; lock/suspend et
+@@ -93,14 +94,12 @@
+         }
+     }
+ 
+-    Process {
+-        id: checkpointProcess
+-        running: false
+-        stdout: StdioCollector { id: checkpointOutput; waitForEnd: true }
+-        stderr: StdioCollector { id: checkpointErrorOutput; waitForEnd: true }
+-        onExited: (exitCode, exitStatus) => {
+-            sessionExitGate.checkpointFinished(exitCode, exitStatus,
+-                checkpointOutput.text, checkpointErrorOutput.text);
++    Connections {
++        target: SessionV2Service
++        function onCompleted(owner, kind, value, okay) {
++            if (owner === popup && kind === "checkpoint-last")
++                sessionExitGate.checkpointFinished(okay ? 0 : 2, 0,
++                    JSON.stringify(value), okay ? "" : "Le checkpoint V2 a échoué.");
+         }
+     }
+ 
+@@ -270,7 +269,7 @@
+             LocationTimePage {
+                 onBackRequested: popup.openPage("appearance")
+             }
+-            SessionManager {
++            SessionManagerV2 {
+                 activePage: popup.visible && popup.currentPage === popup.pages.sessionManager
+                 onBackRequested: popup.openPage("session")
+             }
+@@ -281,7 +280,7 @@
+ 
+                 Text {
+                     width: parent.width
+-                    text: "Impossible de sauvegarder la session actuelle."
++                    text: "La session n’a pas pu être sauvegardée."
+                     color: Theme.warningForeground
+                     font.pixelSize: 16
+                     font.bold: true
+@@ -298,7 +297,7 @@
+                     spacing: 8
+                     ActionButton {
+                         label: "Annuler"
+-                        enabled: !checkpointProcess.running
++                        enabled: !sessionExitGate.busy
+                         onClicked: {
+                             sessionExitGate.cancel();
+                             popup.openPage("session");
+@@ -306,7 +305,7 @@
+                     }
+                     ActionButton {
+                         danger: true
+-                        enabled: !checkpointProcess.running
++                        enabled: !sessionExitGate.busy
+                         label: popup.pendingAction && popup.pendingAction.id === "reboot"
+                             ? "Redémarrer sans sauvegarder"
+                             : popup.pendingAction && popup.pendingAction.id === "poweroff"
+--- predeploy/quickshell/.config/quickshell/labfy-sway/controlcenter/SessionExitGate.qml
++++ production/quickshell/.config/quickshell/labfy-sway/controlcenter/SessionExitGate.qml
+@@ -4,6 +4,7 @@
+     id: gate
+ 
+     required property var actions
++    property string checkpointSuccessStatus: "success"
+     property var pendingAction: null
+     property var checkpointAction: null
+     property bool busy: false
+@@ -52,7 +53,7 @@
+         busy = false;
+         checkpointAction = null;
+         if (exitCode === 0 && exitStatus === 0 && response
+-                && response.status === "success") {
++                && response.status === checkpointSuccessStatus) {
+             pendingAction = null;
+             commandRequested(completedAction.command);
+             return;

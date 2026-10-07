@@ -6,7 +6,7 @@ import sys
 import time
 
 REPO = Path(__file__).resolve().parents[2]
-BACKEND = REPO / "quickshell/.config/quickshell/labfy-sway"
+BACKEND = Path(os.environ.get("LABFY_SESSION_V2_BACKEND", str(REPO / "quickshell/.config/quickshell/labfy-sway")))
 sys.path.insert(0, str(BACKEND))
 sys.path.insert(0, str(REPO / "prototype/session-v2"))
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"

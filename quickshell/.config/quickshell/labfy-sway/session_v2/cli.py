@@ -17,6 +17,7 @@ from .snapshot import capture
 from .layout import compile_plan
 from .executor import Executor
 from .observability import validate as validate_report
+from .startup import acknowledge
 
 
 def migration(path):
@@ -37,16 +38,18 @@ def migration(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Backend de restauration de session V2")
-    parser.add_argument("command", choices=("capture", "save", "list", "show", "delete", "plan", "apply", "checkpoint-last", "startup-status", "apply-last", "restore-status", "analyze-v1-migration"))
+    parser.add_argument("command", choices=("capture", "save", "list", "show", "delete", "plan", "apply", "checkpoint-last", "startup-status", "acknowledge-startup", "apply-last", "restore-status", "analyze-v1-migration"))
     parser.add_argument("name", nargs="?")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--stdout", action="store_true")
+    parser.add_argument("--choice", choices=("new", "restored"))
+    parser.add_argument("--transaction-id")
     parser.add_argument("--reason", choices=("logout", "reboot", "poweroff"), default="logout")
     parser.add_argument("--socket", default=os.environ.get("SWAYSOCK", ""))
     parser.add_argument("--anchor-binary", default=str(Path(__file__).parent / "libexec/labfy-v2-anchor"))
     args = parser.parse_args(argv)
     try:
-        if args.command in ("capture", "save", "delete", "apply", "checkpoint-last", "apply-last"):
+        if args.command in ("capture", "save", "delete", "apply", "checkpoint-last", "apply-last", "acknowledge-startup"):
             require(args.execute, "EXECUTE_REQUIRED")
         state, runtime = paths()
         store = Store(state)
@@ -54,14 +57,18 @@ def main(argv=None):
         if command == "list": result = {"sessions": store.list()}
         elif command == "show": result = store.load(args.name)
         elif command == "delete": store.delete(args.name); result = {"status": "deleted"}
-        elif command == "restore-status": result = read(runtime / "session-v2-restore-attempt.json", validate_report)
+        elif command == "restore-status":
+            try: result = read(runtime / "session-v2-restore-attempt.json", validate_report)
+            except FileNotFoundError: result = {"status": "idle", "reason": "NO_RESTORE_ATTEMPT"}
         elif command == "analyze-v1-migration": result = migration(args.name)
         elif command == "plan": result = {"operations": [asdict(x) for x in compile_plan(store.load(args.name), "0" * 32)]}
         else:
             sway = Sway(args.socket)
             catalog = Catalog()
             provider = FirefoxProvider(sway, runtime)
-            if command == "startup-status":
+            if command == "acknowledge-startup":
+                result = acknowledge(runtime, sway.session, args.choice, args.transaction_id)
+            elif command == "startup-status":
                 try: last = store.last()
                 except FileNotFoundError: last = None
                 if last is None:
@@ -73,6 +80,7 @@ def main(argv=None):
                         eligible = last["metadata"]["sway_session"] != sway.session and seen.get("session") != sway.session
                         if args.execute and eligible: atomic(marker, {"session": sway.session})
                     result = {"eligible": eligible, "claimed": bool(args.execute and eligible)}
+                    result.update(windows=len(last['window_slots']), workspaces=len(last['workspaces']))
             elif command in ("capture", "save", "checkpoint-last"):
                 with lock(private_dir(runtime / "session-v2")):
                     data = capture(sway, catalog, provider, args.reason if command == "checkpoint-last" else "manual")

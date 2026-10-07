@@ -1,0 +1,120 @@
+{
+  "phase3a": "d8d40015c2e27a72718bbf2b5e47f1250b3af6ca",
+  "files": [
+    {
+      "path": "session_v2/__init__.py",
+      "sha256": "dc36f1c7a89fb266b5e752a7f0fe6d92a98f24bc6d6a7ff2c7f9d9c7469eb799",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/errors.py",
+      "sha256": "0a55f652e57ad9931dd01043dce3d92f1ec1bc2b7d368155a0fd5ceabff54b24",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/model.py",
+      "sha256": "1d770b182a4670986fb4dab0a823d7a81fe52c1e098daf0fbca5e6ed751ccf72",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/schema.py",
+      "sha256": "3848c6d1257c9c0cfec6b442e1a1f7f39b80d2d7a4bd4bcf6b0509f0c4c13292",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/storage.py",
+      "sha256": "516eebe7bacd2c1da5d77574ae76c413bdf88af6f66808070c5bc2853b5b1755",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/checkpoint.py",
+      "sha256": "91fd32df88ece2b6afdcad48d046c0ebf26a63a4592eadb114a3634a9d5f71ff",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/ipc.py",
+      "sha256": "91c4f94a6ea60631e1cbe31b0fb7b9de546a01d84cbad4417cdc4a4e21ce10dd",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/applications.py",
+      "sha256": "54c185900c9d10f8e0973d6a3991ba9f1dc18507cc90429d1c97aefec1f85672",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/slots.py",
+      "sha256": "92b390c3757765e41979153eadba7fe776420139ba029023d1cdf49478640f5d",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/layout.py",
+      "sha256": "f0bf7ce7965b103cb72ee4e58e6ed4c0e2e25cf7790d28fe584a97e2a4741d69",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/observability.py",
+      "sha256": "eb2b125c7c9c7a1d5b9adbcbe3993528d52ac9e6393b643047a45767240e5ce4",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/anchors.py",
+      "sha256": "2902e32517d385adca131ab409e200db32f6ee3741f2094b7cec174907587b72",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/guard.py",
+      "sha256": "8820b51bb87288d71eff9446df389f17b919f89de4b6fae4aaa3e62da8375ac7",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/firefox_identity.py",
+      "sha256": "afaf4df5ce5243870f98c0a2dfd4c1e4946b67ab19a6e8e20627d5acb9c3814d",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/native_host.py",
+      "sha256": "bf0bc3bbb971b5afd62a0d72ae581a8062bbfc80192822b1a410cba3ed0767a5",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/snapshot.py",
+      "sha256": "92a9fc2bcb08b1306a07416ac31ea93aa5cc6de45b79cc9ac7c7d6abb2654352",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/executor.py",
+      "sha256": "ef23cfa642f84bc95c8b6dca072fd0344b8a462ce08fb40d1903d95ae981d769",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/cli.py",
+      "sha256": "aac4272139cb930aedcd76027dde0480fa993d2e2a2582fea674ab31ef511d4b",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/schema-v1.json",
+      "sha256": "2279ca780818e5df327af9987e0db50444e05fd2750cbe0cc1d158eaf5a82c39",
+      "mode": "0o644"
+    },
+    {
+      "path": "session_v2/anchor_helper.c",
+      "sha256": "f69865a6215f571d225a893e7141011fc51aea228fe3864fac6e29dcf45477bb",
+      "mode": "0o644"
+    },
+    {
+      "path": "session-v2.py",
+      "sha256": "6e314028634d35acdabce0ebf0150cd789b9e33fe6f2aaf298b1a909e70b60f5",
+      "mode": "0o755"
+    },
+    {
+      "path": "session-v2-native-host.py",
+      "sha256": "726199fe7a70613f366d0a078f85b5fb6a48794fff5afafba624135212809d20",
+      "mode": "0o755"
+    },
+    {
+      "path": "session_v2/libexec/labfy-v2-anchor",
+      "sha256": "e89c8f41cbb87b8c407bd8fb5c47a2b2c7ed32671070cc7671f7165aadaa3873",
+      "mode": "0o755"
+    }
+  ]
+}
