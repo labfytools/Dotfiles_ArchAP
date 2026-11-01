@@ -2,7 +2,9 @@
 
 Ce guide déploie la couche utilisateur depuis un clone neuf. Il n'installe pas
 Arch Linux, ne modifie pas `/etc` et n'automatise pas les dépendances externes.
-Pour une reconstruction complète, commencer par [Recovery](recovery.md).
+Pour une reconstruction complète, commencer par `arch-system/docs/reinstall.md`,
+puis suivre [la matrice de session](archasp-session-contract.md) et
+[Recovery](recovery.md).
 
 ## 1. Prérequis
 
