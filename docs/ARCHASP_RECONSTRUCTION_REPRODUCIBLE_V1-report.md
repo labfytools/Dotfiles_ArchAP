@@ -30,7 +30,9 @@ n'a été effectué ; ces résultats ne sont donc pas un PASS physique.
 
 Les sources administrateur ont été **déplacées, pas supprimées**. Les quatre
 liens d'activation cités ont été retirés du dépôt ; les unités restent suivies.
-Aucun projet externe n'a été importé.
+Aucun projet externe n'a été importé. La validation des liens imbriqués
+par `find -L` a été renforcée dans le commit complémentaire
+`11a98ff1` du test du lot 4.
 
 ## 3. Tests et codes retour
 
