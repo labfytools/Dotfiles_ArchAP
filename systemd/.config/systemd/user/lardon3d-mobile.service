@@ -1,4 +1,6 @@
 [Unit]
+# WHY: an optional external rollout may be absent on a fresh HOME.
+ConditionFileIsExecutable=%h/.local/share/lardon3d/mobile-scan-v1/start-mobile.sh
 Description=Lardon3D LIVE capture over private Samsung hotspot (DEBUG HTTP)
 Documentation=file://%h/Documents/Development/lardon3d-live-pc-v1/tools/live_scan_pc/README.md
 StartLimitIntervalSec=0

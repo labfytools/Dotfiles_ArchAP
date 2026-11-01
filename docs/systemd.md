@@ -161,3 +161,28 @@ Ne pas lancer ou activer en bloc toutes les unités : celles liées à des
 projets externes sont facultatives et peuvent exiger une configuration locale.
 Les modifications des services système se font dans `arch-system`, jamais par
 une commande `systemctl` non documentée dans ce dépôt.
+
+## Intégrations facultatives sur clone neuf
+
+Trainlog (`trainlog-btd`, `trainlog-syncd`, `trainlog-web`) et le timer
+`arch-sentinel-sample.timer` ne sont plus liés automatiquement à
+`default.target` ou `timers.target`. Les unités demeurent disponibles.
+Les unités Trainlog et `lardon3d-mobile` ont une condition d'exécutable :
+leur absence saute le démarrage, y compris si un ancien lien d'activation
+persiste sur une cible. Une condition ne prouve pas que le projet et ses
+données sont complets ; l'opérateur vérifie le rollout avant activation.
+
+| Intégration | Déployer et vérifier avant activation sur cible neuve | Activation future |
+| --- | --- | --- |
+| Trainlog Bluetooth / sync | Restaurer le rollout `program-recalage-v1-3a4ec34`, son script exécutable et la configuration privée `~/.config/trainlog/sync-generation-config-v1.json` depuis son périmètre ; vérifier `test -x` pour les deux binaires et `test -r` pour la configuration. | `systemctl --user enable trainlog-btd.service trainlog-syncd.service` après revue de la configuration ; démarrer sur session de test. |
+| Trainlog Web | Restaurer le projet et le lien exécutable `~/.local/bin/trainlog`, configurer le backend et le proxy nginx local séparément ; vérifier le port cible sans données privées dans les logs. | `systemctl --user enable trainlog-web.service` puis démarrer sur cible de test. |
+| Arch Sentinel | Installer le projet externe et vérifier `command -v arch-sentinel` et `arch-sentinel --help` avant la collecte. | `systemctl --user enable arch-sentinel-sample.timer` après revue du calendrier. |
+| Lardon FreeCAD / Lardon3D mobile | Restaurer les projets et leurs scripts aux chemins documentés par les unités ; vérifier `ConditionPathExists`, `ConditionFileIsExecutable` et le répertoire de travail. | Démarrer à la demande ; n'activer aucune unité par défaut. |
+| Labfy Investigation | Restaurer le projet sous `~/Documents/Investigations/Template/labfy-investigation`, vérifier l'exécutable avant le raccourci Sway ; l'ancienne unité Web a été retirée. | Raccourci utilisateur seulement. |
+| Proton Mail Bridge / hyprwhspr et autres | Installer le paquet et les ressources propres à chaque application avant activation ; vérifier `ExecStart`, `Environment` et éventuels drop-ins par `systemctl --user cat`. | Activer uniquement selon l'usage. |
+
+Les drop-ins locaux non versionnés peuvent changer le comportement effectif :
+les inspecter sur la cible sans les importer automatiquement. Le rollback
+réactive uniquement les liens précédemment voulus après restauration des
+projets, ou revient au commit précédent de ce dépôt puis redéploie Stow sur
+une cible de test. Aucun `systemctl` n'est lancé sur ArchASP dans cette mission.

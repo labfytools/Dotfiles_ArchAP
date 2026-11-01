@@ -1,4 +1,6 @@
 [Unit]
+# WHY: an optional external rollout may be absent on a fresh HOME.
+ConditionFileIsExecutable=%h/.local/bin/trainlog
 Description=Trainlog Web local user service
 Documentation=https://github.com/labfytools/trainlog
 After=default.target
