@@ -23,7 +23,7 @@ stow --dir="$repo" --target="$test_home" "${packages[@]}"
 [[ -e "$test_home/.config/systemd/user/quickshell-labfy-sway.service" ]]
 [[ -e "$test_home/.config/xdg-desktop-portal/portals.conf" ]]
 [[ -L "$test_home/.zshrc" ]]
-[[ -z $(find "$test_home" -xtype l -print -quit) ]]
+[[ -z $(find -L "$test_home" -type l -print -quit) ]]
 for service in trainlog-btd trainlog-syncd trainlog-web; do
     [[ ! -e "$test_home/.config/systemd/user/default.target.wants/$service.service" ]]
 done
