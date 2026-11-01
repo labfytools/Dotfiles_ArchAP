@@ -25,7 +25,7 @@ pas une action à exécuter sur ArchASP pendant cette mission.
 | 2 | `kitty`, `yazi`, `jq` : terminal et FileChooser | officiels ; backend termfilechooser externe épinglé, phase 3 | `command -v kitty yazi jq`; voir `portal/README.md` |
 | 2 | `firefox`, `neovim`, `tmux`, `starship`, `atuin`, `fzf`, `bat`, `eza` : applications de base | officiels ou source vérifiée selon disponibilité ; plugins Neovim et sous-modules hors paquets | `command -v firefox nvim tmux starship atuin fzf bat eza` |
 | 2 | `gtklock`, `swayidle`, `playerctl`, PAM `labfy-lock` : verrouillage | paquets vérifiés ; fichier PAM installé par root avant premier verrouillage | `command -v gtklock swayidle playerctl`; `test -r /etc/pam.d/labfy-lock` |
-| 2 | `tlp`, `batlimit-set` : limite ASUS | paquet TLP + helper root de `bin/root` | `command -v tlp`; `test -x /usr/local/sbin/batlimit-set` |
+| 2 | `tlp`, `batlimit-set` : limite ASUS | paquet TLP + helper root de `admin/root` | `command -v tlp`; `test -x /usr/local/sbin/batlimit-set` |
 | 3 | Qt6 et QuickShell : UI, notifications, agent Polkit | Qt 6.12.x pour le correctif popup épinglé ; build privé Qt exact, jamais copié entre versions | `pkg-config --modversion Qt6Core`; `labfy-quickshell --version`; voir `tools/build-quickshell-popup-fix` |
 | 3 | `xdg-desktop-portal-termfilechooser` : FileChooser Yazi | build utilisateur externe au commit épinglé du `portal/README.md` | tester les trois fichiers installés décrits dans ce guide |
 | 3 | `gnome-keyring` : route Secret | paquet et service utilisateur ; aucune copie des clés | `pacman -Q gnome-keyring`; vérifier `portals.conf` |

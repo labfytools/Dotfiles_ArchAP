@@ -7,7 +7,7 @@ Déploiement administrateur après revue :
 
 ```sh
 sudo install -o root -g root -m 0755 \
-  /home/fy59/.dotfiles/bin/root/usr/local/sbin/batlimit-set \
+  "$HOME/.dotfiles/admin/root/usr/local/sbin/batlimit-set" \
   /usr/local/sbin/batlimit-set
 ```
 

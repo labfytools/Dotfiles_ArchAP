@@ -96,7 +96,7 @@ changements de fuseau effectués par `timedatectl`. Le service utilisateur
 `quickshell-labfy-sway.service` le lance une seule fois par session ;
 aucune règle `sudoers` propre au fuseau n'est nécessaire.
 Le backend batterie exige TLP et `/usr/local/sbin/batlimit-set`, déployé
-séparément avec les droits root selon `bin/root/README.md`.
+séparément avec les droits root selon `admin/root/README.md`.
 Avant le premier verrouillage par `labfy-lock`, installer la politique
 `system/pam.d/labfy-lock` dans `/etc/pam.d/labfy-lock` avec les droits root,
 selon [la procédure PAM](../system/pam.d/README.md). Le package Stow
@@ -162,3 +162,21 @@ sway --validate --config "$HOME/.config/sway/config"
 
 La dernière commande nécessite Sway installé. Un lien cassé ou une unité en
 échec doit être diagnostiqué avant de considérer la restauration terminée.
+
+## Portabilité et sources administrateur
+
+`admin/root/` contient le helper ASUS à installer séparément par root ; il
+n'appartient à aucun des 29 packages Stow utilisateur. Sur HOME neuf,
+`stow --no` ne doit proposer aucun lien `root`. Les chemins utilisateur des
+unités systemd utilisent `%h`, ceux des commandes Sway utilisent `$HOME` dans
+leur commande exécutée ; les chemins `/usr` et `/etc` restent des emplacements
+système. Les sources `greetd/mosaic-login-v2/` et leurs manifestes portent
+encore des chemins `/home/fy59` : ce protocole expérimental de migration du
+login est lié à cet utilisateur et ne fait pas partie du déploiement Stow.
+L'adapter et le revalider séparément avant usage sur un autre compte.
+
+Sur une cible jetable, vérifier `find "$HOME" -xtype l` après Stow et les
+quatre révisions `git submodule status --recursive` sans préfixe `-` ni `+`.
+Le rollback utilisateur est `stow --delete --target="$HOME"` avec la même
+liste de packages, après inspection des liens ; conserver d'abord tout fichier
+préexistant de la cible.

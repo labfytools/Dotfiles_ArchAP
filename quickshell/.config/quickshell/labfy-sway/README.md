@@ -99,7 +99,7 @@ est écrit hors Git via `Quickshell.statePath("notifications.json")` dans
 `labfy-quickshell-updates.timer` exécute `bin/check-updates.py`, qui publie un
 état JSON dans `$XDG_RUNTIME_DIR`. `batlimit` (CLI) et Réglages rapides →
 Batterie (GUI) passent par `/usr/local/sbin/batlimit-set`. Le seuil courant
-est 60 % ; le helper root est documenté dans `bin/root/README.md`.
+est 60 % ; le helper root est documenté dans `admin/root/README.md`.
 
 Dépendances essentielles : `quickshell`, SwayFX 0.6, `scenefx`, une Nerd Font,
 NetworkManager, BlueZ, PipeWire, TLP/`tlpctl`, `checkupdates`, `yay`, `df`,
