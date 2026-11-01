@@ -8,4 +8,8 @@ if [[ ! -r "$prefix_dir/qt-build-version" ]] || [[ $(< "$prefix_dir/qt-build-ver
     echo 'Rebuild with ~/.dotfiles/tools/build-quickshell-popup-fix for the installed Qt.' >&2
     exit 1
 fi
+if [[ ! -x "$prefix_dir/bin/quickshell" ]]; then
+    echo "QuickShell binary missing: $prefix_dir/bin/quickshell" >&2
+    exit 1
+fi
 exec "$prefix_dir/bin/quickshell" "$@"

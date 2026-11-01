@@ -7,11 +7,23 @@ set -euo pipefail
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 work_dir="${XDG_CACHE_HOME:-$HOME/.cache}/labfy-quickshell-popup"
 prefix_dir="$HOME/.local/opt/quickshell-qt612-popup"
+# CONTRACT: --check is read-only and fails before network or installation.
+case "${1:-}" in
+    --check|'') ;;
+    *) echo 'Usage: build-quickshell-popup-fix [--check]' >&2; exit 2 ;;
+esac
+for tool in pkg-config curl sha256sum tar patch cmake ninja; do
+    command -v "$tool" >/dev/null || { echo "Missing build tool: $tool" >&2; exit 1; }
+done
 qt_version=$(pkg-config --modversion Qt6Core)
 case "$qt_version" in
     6.12.*) ;;
     *) echo "This patch is validated for Qt 6.12.x; found $qt_version" >&2; exit 1 ;;
 esac
+if [[ "${1:-}" == --check ]]; then
+    printf 'QuickShell popup build prerequisites: Qt %s; tools available.\n' "$qt_version"
+    exit 0
+fi
 mkdir -p "$work_dir"
 fetch() {
     local url=$1 archive=$2 digest=$3
