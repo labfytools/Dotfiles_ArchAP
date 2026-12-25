@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Claude Desktop dans le scratchpad.
+#   --start : au login, lance Claude et range sa première fenêtre.
+#   sans argument : affiche ou masque Claude, et le lance s'il est fermé.
+# WHY: une règle for_window rangerait aussi les fenêtres ouvertes plus tard à la
+# main. Le script ne vise que la première fenêtre du lancement qu'il a fait.
+
+readonly CRITERIA='app_id="^com[.]anthropic[.]Claude$"'
+
+first_window() {
+    swaymsg -t get_tree -r |
+        jq -r 'first(.. | objects | select(.app_id? == "com.anthropic.Claude") | .id) // empty'
+}
+
+start() {
+    # Un seul lancement à la fois ; une fenêtre déjà ouverte reste où elle est.
+    exec 9>"${XDG_RUNTIME_DIR:-/tmp}/claude-scratchpad.lock"
+    flock -n 9 || return 1
+    [[ -z $(first_window) ]] || return 1
+    setsid claude-desktop >/dev/null 2>&1 9>&- &
+    local id
+    for _ in {1..480}; do
+        id=$(first_window)
+        if [[ -n $id ]]; then
+            swaymsg -q "[con_id=$id] floating enable, resize set 80ppt 85ppt, move position center, move scratchpad"
+            return
+        fi
+        sleep 0.25
+    done
+    return 1
+}
+
+if [[ ${1-} == --start ]]; then
+    start
+elif [[ -z $(first_window) ]]; then
+    start && swaymsg -q "[$CRITERIA] scratchpad show"
+else
+    # Ouverte à la main, la fenêtre n'est pas dans le scratchpad : la montrer suffit.
+    swaymsg -q "[$CRITERIA] scratchpad show" 2>/dev/null || swaymsg -q "[$CRITERIA] focus"
+fi

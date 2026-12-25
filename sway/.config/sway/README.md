@@ -28,6 +28,8 @@ login : Carstio (workspace 1), Tryton (2) et flo-meca.fr (3) dans Firefox via
 Ce listener réutilise les événements `window::floating` pour appliquer la
 bordure serveur de 2 px lors des bascules IPC, puis restaure la bordure
 antérieure au retour en mosaïque. Aucun second abonné permanent n'est lancé.
+Le scratchpad reçoit un terminal Kitty (`Mod+Alt+Entrée`) et Claude Desktop
+(`Mod+Alt+a`, `scripts/claude-scratchpad`) ; `Mod+i` garde le cycle natif.
 Cliphist, swayidle, wlsunset et QuickShell sont gérés par systemd user ;
 aucune commande `qs` n'est lancée par Sway. Le fichier `swayfx` fixe les
 animations à 0, les coins à 4, les ombres validées et le flou uniquement sur
