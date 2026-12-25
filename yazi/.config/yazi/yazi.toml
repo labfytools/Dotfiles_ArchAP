@@ -49,13 +49,13 @@ rules = [
 
 [mgr]
 ratio          = [ 2, 5, 3 ]
-sort_by        = "alphabetical"
+sort_by        = "mtime"  # Plus récents en haut
 sort_sensitive = false
-sort_reverse 	 = false
+sort_reverse   = true
 sort_dir_first = true
 sort_translit  = false
-linemode       = "none"
-show_hidden    = false
+linemode       = "size"
+show_hidden    = true
 show_symlink   = true
 scrolloff      = 5
 mouse_events   = [ "click", "scroll", "drag" ]
