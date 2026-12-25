@@ -7,7 +7,7 @@ Clavier RGB et utilise la navigation retour habituelle. Aucune nouvelle fenêtre
 Le singleton `rgbkeyboard/RgbKeyboardService.qml` possède un seul Process pour
 l'ensemble des barres/écrans. Il invoque directement
 `~/.local/bin/labfy-rgb` avec un tableau d'arguments, sans shell, sudo ou pkexec.
-Ce chemin est actuellement un lien vers `/home/fy59/labfy-rgb/build/labfy-rgb`.
+Ce chemin est actuellement un lien vers `/home/fy59/Documents/Development/labfy-rgb/build/labfy-rgb`.
 
 Le CLI utilise le périphérique I2C/ASUS/5570 découvert, vérifie son descripteur
 et obtient un verrou exclusif. La règle uaccess dédiée fournit l'accès de la
@@ -76,5 +76,5 @@ erreur code 4, exécutable disparu et absence d'activation par défaut sont vér
 
 `qmllint` porte sur les trois QML modifiés/ajoutés. Les journaux de la session
 active et les observations visuelles sont conservés dans le projet CLI,
-`/home/fy59/labfy-rgb/audit/v3/`. Le contrôle final du rendu et des préférences
+`/home/fy59/Documents/Development/labfy-rgb/audit/v3/`. Le contrôle final du rendu et des préférences
 reste accessible sans redémarrer SwayFX.
