@@ -28,6 +28,9 @@ assign [class="(?i)^vmware$"] workspace number 4
 exec ~/.config/sway/scripts/open-workspaces.py
 # Workspace 4 : VMware sans machine virtuelle démarrée.
 exec ~/.local/bin/vmware-on-demand
+# Scratchpad : terminal rangé par la règle dédiée, Mod+i pour l'afficher.
+# WHY: une fenêtre rangée dès son ouverture ignore `resize` ; Kitty fixe sa taille.
+exec kitty --app-id=scratchpad-terminal -o remember_window_size=no -o initial_window_width=1600 -o initial_window_height=1000
 # Workspace 10
 exec strawberry
 exec autotiling
