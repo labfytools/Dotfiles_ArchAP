@@ -39,3 +39,9 @@ En cas d'échec après désinstallation du paquet, exécuter d'abord
 Remettre `config: "swaylock"`, recharger uniquement le lockscreen si
 nécessaire et refaire un essai manuel. Ne pas lancer `swaylock`
 par-dessus une session `WlSessionLock` déjà verrouillée.
+
+## Trousseau déverrouillé au login
+
+`sudo ./trousseau-au-login.sh` ajoute `pam_gnome_keyring` à `/etc/pam.d/greetd`
+et `/etc/pam.d/passwd` (`--annuler` pour revenir). Le mot de passe du trousseau
+« Connexion » doit être celui de la session.
