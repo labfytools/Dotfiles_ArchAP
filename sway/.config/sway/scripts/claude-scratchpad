@@ -19,7 +19,7 @@ start() {
     [[ -z $(first_window) ]] || return 1
     setsid claude-desktop >/dev/null 2>&1 9>&- &
     local id
-    for _ in {1..480}; do
+    for _ in {1..2400}; do
         id=$(first_window)
         if [[ -n $id ]]; then
             swaymsg -q "[con_id=$id] floating enable, resize set 80ppt 85ppt, move position center, move scratchpad"
