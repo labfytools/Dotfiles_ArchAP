@@ -7,12 +7,14 @@ ouvertes plus tard dans la journée. Le script ne vise que les fenêtres créée
 pendant son exécution, puis se termine.
 """
 
+import configparser
 import json
 import re
 import subprocess
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 # (workspace, adresse, titre attendu de la fenêtre)
 PAGES = (
@@ -23,6 +25,34 @@ PAGES = (
 # Les conteneurs Podman et le réseau peuvent démarrer après Sway.
 READY_TIMEOUT = 120
 WINDOW_TIMEOUT = 45
+# Sans ceci, Firefox rouvre les fenêtres de la veille sur le workspace 1, en
+# plus de celles du script. « Restaurer la session » reste dans l'Historique.
+FIREFOX_PREFS = {
+    "browser.startup.page": "1",
+    "browser.sessionstore.resume_from_crash": "false",
+}
+
+
+def disable_session_restore(root=None):
+    """Écrire les préférences dans user.js, lu par Firefox à son démarrage."""
+    root = root or Path.home() / ".config/mozilla/firefox"
+    if not root.is_dir():
+        root = Path.home() / ".mozilla/firefox"
+    ini = configparser.ConfigParser(interpolation=None)
+    ini.read(root / "profiles.ini", encoding="utf-8")
+    paths = [ini[s]["Default"] for s in ini.sections()
+             if s.startswith("Install") and "Default" in ini[s]]
+    paths = paths or [ini[s]["Path"] for s in ini.sections()
+                      if ini[s].get("Default") == "1" and "Path" in ini[s]]
+    for path in set(paths):
+        user_js = root / path / "user.js"
+        old = user_js.read_text(encoding="utf-8") if user_js.exists() else ""
+        lines = [line for line in old.splitlines()
+                 if not any(f'"{name}"' in line for name in FIREFOX_PREFS)]
+        lines += [f'user_pref("{name}", {value});' for name, value in FIREFOX_PREFS.items()]
+        new = "\n".join(lines) + "\n"
+        if new != old and user_js.parent.is_dir():
+            user_js.write_text(new, encoding="utf-8")
 
 
 def swaymsg(*args):
@@ -70,6 +100,10 @@ def open_page(workspace, url, title):
 
 
 def main():
+    try:
+        disable_session_restore()
+    except (OSError, configparser.Error, ValueError) as error:
+        print(f"Préférences Firefox non écrites : {error}")
     waiting = list(PAGES)
     deadline = time.monotonic() + READY_TIMEOUT
     while waiting:
