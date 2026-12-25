@@ -65,7 +65,7 @@ Row {
             percent: area.audioBrightnessController.volumePercent
             available: area.audioBrightnessController.volumeAvailable
             clickable: true
-            onActivated: area.openPageRequested(15)
+            onActivated: area.openPageRequested(13)
             onAdjusted: steps => {
                 area.adjustedFromBar("volume");
                 area.audioBrightnessController.adjustVolume(steps);
@@ -97,7 +97,7 @@ Row {
             automaticActive: area.keepAwakeController.applicationRequestCount > 0
             remainingSeconds: area.keepAwakeController.keepAwakeRemainingSeconds
             unlimited: area.keepAwakeController.keepAwakeMinutes === 0
-            onActivated: area.openPageRequested(16)
+            onActivated: area.openPageRequested(14)
         }
         UpdatesIndicator {
             id: updatesIndicator

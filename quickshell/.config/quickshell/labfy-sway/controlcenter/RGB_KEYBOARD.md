@@ -1,6 +1,6 @@
 # Clavier RGB — LABFY_RGB_V3
 
-La sous-page interne `RGB_KEYBOARD` est ajoutée en fin du StackLayout (index 17),
+La sous-page interne `RGB_KEYBOARD` est ajoutée en fin du StackLayout (index 15),
 sans déplacer les indices historiques. Elle s'ouvre depuis Réglages rapides →
 Clavier RGB et utilise la navigation retour habituelle. Aucune nouvelle fenêtre.
 

@@ -10,7 +10,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "quickshell/.config/quickshell/labfy-sway"
-sys.path.insert(0, str(ROOT / "tests/session_v2/fixtures"))
+sys.path.insert(0, str(ROOT / "tests/fixtures"))
 from headless import Lab
 
 

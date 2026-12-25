@@ -9,7 +9,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tests/session_v2/fixtures'))
+sys.path.insert(0, str(ROOT / 'tests/fixtures'))
 from headless import Lab
 SOURCE = ROOT / 'quickshell/.config/quickshell/labfy-sway'
 QS = str(Path.home() / '.local/opt/quickshell-qt612-popup/bin/quickshell')

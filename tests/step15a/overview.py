@@ -9,7 +9,7 @@ import sys
 import time
 
 REPO=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(REPO/'tests/session_v2/fixtures'))
+sys.path.insert(0,str(REPO/'tests/fixtures'))
 from headless import Lab
 SRC=REPO/'quickshell/.config/quickshell/labfy-sway'
 QS=str(Path.home()/'.local/opt/quickshell-qt612-popup/bin/quickshell')

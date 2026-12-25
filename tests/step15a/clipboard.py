@@ -14,7 +14,7 @@ import sys
 import time
 
 REPO=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(REPO/'tests/session_v2/fixtures'))
+sys.path.insert(0,str(REPO/'tests/fixtures'))
 from headless import Lab
 ART=Path(os.environ['STEP15A_ARTIFACTS']);ART.mkdir(mode=0o700,parents=True,exist_ok=True)
 with Lab() as lab:

@@ -9,7 +9,7 @@ import sys
 import time
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / 'tests/session_v2/fixtures'))
+sys.path.insert(0, str(REPO / 'tests/fixtures'))
 from headless import Lab
 from ipc_proxy import IpcProxy
 
@@ -24,7 +24,7 @@ class DockLab(Lab):
     def __init__(self):
         super().__init__()
         self.config=self.directory/'dock-sway.conf'
-        base=(REPO/'tests/session_v2/fixtures/headless.conf').read_text()
+        base=(REPO/'tests/fixtures/headless.conf').read_text()
         effects=(REPO/'sway/.config/sway/swayfx').read_text().split('layer_effects "labfy-sway-dock"')[1]
         effects='layer_effects "labfy-sway-dock"'+effects
         self.config.write_text(base+'\noutput HEADLESS-1 bg #11111b solid_color\nset $bar_blur enable\n'+effects)

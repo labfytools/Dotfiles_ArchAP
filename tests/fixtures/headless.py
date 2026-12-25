@@ -28,7 +28,7 @@ def walk(node):
 
 class Lab:
     def __init__(self):
-        self.directory = Path(tempfile.mkdtemp(prefix="labfy-session-v2-TEST_ONLY-"))
+        self.directory = Path(tempfile.mkdtemp(prefix="labfy-headless-TEST_ONLY-"))
         self.children = []
         self.logs = []
         self.socket = None

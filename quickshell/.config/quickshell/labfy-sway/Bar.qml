@@ -766,8 +766,4 @@ PanelWindow {
         barWindow: bar
         service: bar.notificationService
     }
-    SessionStartupPromptV2 {
-        barWindow: bar
-        startupHost: bar.startupHost
-    }
 }

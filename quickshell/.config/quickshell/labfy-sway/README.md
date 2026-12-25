@@ -162,9 +162,6 @@ Le contrôle visuel synthétique peut être activé avec
 Les tests Python synthétiques du daemon et de son IPC sont décrits dans
 [systemd.md](../../../../docs/systemd.md#supports-amovibles-usbsd-et-mtp).
 
-Cette fonction est indépendante de Session Restore : elle ne lit ni n'écrit de
-checkpoint de session et n'intervient pas dans son démarrage.
-
 Les 29 tests `unittest` synthétiques et `qmllint` sont passants. Un Samsung réel
 a été reconnu et les opérations ciblées de montage et de retrait en sécurité
 ont été vérifiées dans le code isolé. La recette UI sur matériel MTP reste à
@@ -358,37 +355,6 @@ annuler un vrai travail. Le backend se teste avec
 | time | Clock / Date Center |
 | menu | page Session |
 
-
-## Session V2 au démarrage
-
-Limusic reste possédé par l’autostart Sway (`managed-autostart`, aucun lancement
-par Session V2). Après un clic explicite sur **Restaurer**, le dialogue retire
-sa surface focusable et attend deux observations de son retrait, avec un délai
-maximal de 1,5 seconde. Un reçu passif affiche ensuite la progression sans
-reprendre le clavier. Le backend vérifie séparément deux observations cohérentes
-du focus et l’identité de session avant toute reprise, mutation ou création de
-journal de restauration. Un focus réellement inconnu ou instable produit
-`DEFERRED` ; **Réessayer** et **Nouvelle session** restent accessibles.
-Une interruption ou un redémarrage conserve le claim et présente l’état sans
-relancer automatiquement la restauration ; un journal ambigu reste protégé.
-Le focus final d’un client tiers présent au début du lot est rétabli avec son
-identité et son emplacement vérifiés ; les transitions intermédiaires restent
-prédites et contrôlées avant et après IPC. Les intentions exactes précèdent chaque IPC autorisée, jamais un refus préalable.
-
-État actuel : **phase 0 prewarm validée sur SwayFX 0.6 headless ; prochain
-login réel encore à tester**. Le premier login du 17 octobre a échoué avec
-l’ancienne séquence et a nécessité une récupération manuelle. Le moteur ouvre
-désormais les applications absentes avant les mutations, puis vérifie
-arbre et focus final ; une divergence durant la transaction reste un refus.
-Les tests focus Python et Qt/QML avec fixtures simulées sont complétés par
-`tests/session_v2/phase3b_ui.py` sur un compositeur privé et le vrai QuickShell,
-dont le refus avec focus nul puis activation utilisateur explicite et retry.
-Après DEFERRED, le dialogue ne capte plus le clavier : activez vous-même une
-fenêtre ou un espace avec vos raccourcis Sway puis cliquez **Réessayer** ; aucune
-relance n’est automatique, y compris après redémarrage QuickShell.
-Voir [Session Restore V2](../../../../docs/session-restore-v2.md) pour les
-commandes, les preuves et les limites de l’environnement. La recette réussie
-du 7 octobre est historique ; elle ne valide pas cette révision au login réel.
 
 ## Dock et favoris partagés
 

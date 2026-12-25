@@ -50,5 +50,5 @@ assert.equal(model.screenForEvent([screen, other], other.name,
     { kind: "volume", screen, until: 100 }, "volume", 101), other);
 assert.equal(model.pageShows("brightness", 0), true);
 assert.equal(model.pageShows("microphone", 0), false);
-assert.equal(model.pageShows("microphone", 15), true);
+assert.equal(model.pageShows("microphone", 13), true);
 console.log("OSD observation et minuteur: PASS");

@@ -128,9 +128,6 @@ logicielles ne constituent pas une recette UI sur matériel MTP : celle-ci reste
 et de retrait en sécurité ont été vérifiées dans le code isolé. La validation
 matérielle USB Ventoy V1 avait été effectuée avant le commit précédent.
 
-La gestion des supports amovibles est indépendante de Session Restore : elle ne
-participe ni aux checkpoints, ni au choix de restauration au démarrage.
-
 ## Dépendances externes
 
 Les unités Trainlog, Lardon et Arch Sentinel supposent que leurs projets ou

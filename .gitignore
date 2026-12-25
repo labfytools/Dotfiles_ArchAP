@@ -33,10 +33,6 @@ bin/.local/bin/goose
 bin/.local/bin/trainlog
 bin/.local/bin/trainlog-bt-watch
 
-# Session V2 : sorties locales reproductibles, jamais distribuées par Git.
-/build/session-v2/
-/build/session-v2-tests/
-/quickshell/.config/quickshell/labfy-sway/session_v2/libexec/
 
 # Thèmes d’icônes fournis par les paquets Arch ; sources locales ignorées.
 icons/.icons/

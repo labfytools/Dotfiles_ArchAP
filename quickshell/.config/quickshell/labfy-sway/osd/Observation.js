@@ -32,5 +32,5 @@ function screenForEvent(screens, focusedName, origin, kind, now) {
 
 function pageShows(kind, page) {
     return kind === "brightness" ? page === 0
-        : kind === "microphone" ? page === 15 : page === 0 || page === 15;
+        : kind === "microphone" ? page === 13 : page === 0 || page === 13;
 }

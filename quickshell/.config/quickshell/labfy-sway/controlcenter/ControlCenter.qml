@@ -6,7 +6,6 @@ import Quickshell.Networking
 import Quickshell.Bluetooth
 import "../components"
 import "../theme"
-import "../sessionui"
 import "../rgbkeyboard"
 
 PopupWindow {
@@ -14,12 +13,12 @@ PopupWindow {
 
     required property var barWindow
     required property var keepAwakeController
-    // CONTRACT: indices externes historiques conservés ; tout nouveau routage
-    // passe par ces noms afin de ne pas multiplier les indices StackLayout.
+    // CONTRACT: ces indices suivent l'ordre des enfants du StackLayout ; tout
+    // routage passe par ces noms.
     readonly property var pages: ({ main: 0, wifi: 1, bluetooth: 2, session: 3,
         confirmation: 4, battery: 5, appearance: 6, wallpaper: 7, theme: 8,
-        nightLight: 9, sunMode: 10, locationTime: 11, sessionManager: 12,
-        checkpointFailure: 13, avatar: 14, audio: 15, keepAwake: 16, RGB_KEYBOARD: 17 })
+        nightLight: 9, sunMode: 10, locationTime: 11, avatar: 12,
+        audio: 13, keepAwake: 14, RGB_KEYBOARD: 15 })
     property int currentPage: pages.main
     function openPage(name) { if (pages[name] !== undefined) currentPage = pages[name]; }
     signal thresholdApplied()
@@ -37,11 +36,8 @@ PopupWindow {
     function adjustVolume(steps) { volumeSlider.adjustBy(steps); }
     function adjustBrightness(steps) { brightnessSlider.adjustBy(steps); }
     readonly property var pendingAction: sessionExitGate.pendingAction
-    readonly property string checkpointError: sessionExitGate.errorMessage
     readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME")
         || ((Quickshell.env("HOME") || "") + "/.config")
-    readonly property string sessionBackend: configHome
-        + "/quickshell/labfy-sway/session-v2.py"
     // Une seule table associe les libellés, confirmations et commandes de session.
     readonly property var sessionActions: [
         { id: "lock", label: "Verrouiller", icon: "", accent: Theme.accent, command: ["/home/fy59/.local/bin/labfy-lock"] },
@@ -52,17 +48,14 @@ PopupWindow {
         { id: "logout", label: "Déconnexion", icon: "", accent: Theme.urgent,
             confirmTitle: "Se déconnecter ?",
             description: "La session SwayFX en cours sera fermée.",
-            checkpointReason: "logout",
             command: ["uwsm", "stop"] },
         { id: "reboot", label: "Redémarrer", icon: "", accent: Theme.warning,
             confirmTitle: "Redémarrer l'ordinateur ?",
             description: "La session en cours sera fermée.",
-            checkpointReason: "reboot",
             command: ["systemctl", "reboot"] },
         { id: "poweroff", label: "Éteindre", icon: "", accent: Theme.danger,
             confirmTitle: "Éteindre l'ordinateur ?",
             description: "La session en cours sera fermée.",
-            checkpointReason: "poweroff",
             command: ["systemctl", "poweroff"] }
     ]
     readonly property var wifiDevice: Networking.devices.values.find(device => device.type === DeviceType.Wifi) || null
@@ -71,7 +64,7 @@ PopupWindow {
     // Une nouvelle ouverture recommence sur MAIN ; les pages libèrent leurs scans à la fermeture.
     onVisibleChanged: if (!visible) {
         openPage("main");
-        if (!sessionExitGate.busy) sessionExitGate.cancel();
+        sessionExitGate.cancel();
     }
 
     function requestSessionAction(id) {
@@ -82,39 +75,15 @@ PopupWindow {
         sessionExitGate.confirmAction(id);
     }
 
-    function quitWithoutCheckpoint() {
-        sessionExitGate.quitWithoutCheckpoint();
-    }
-
     SessionExitGate {
         id: sessionExitGate
         actions: popup.sessionActions
-        checkpointSuccessStatus: "saved"
         onConfirmationRequested: popup.openPage("confirmation")
-        onCheckpointRequested: reason => {
-            // WHY: Sway IPC doit rester vivant jusqu'à la fin de la capture.
-            // CONTRACT: argv direct, puis aucune action système avant validation du résultat.
-            if (!SessionV2Service.run("checkpoint-last", "", reason, popup))
-                sessionExitGate.checkpointFinished(2, 0, "{}", "Une opération de session est déjà en cours.");
-        }
         onCommandRequested: command => {
             // CONTRACT: UWSM possède le cycle de vie de Sway ; lock/suspend et
             // les sorties utilisent toujours exactement l'argv de sessionActions.
             popup.visible = false;
             Quickshell.execDetached(command);
-        }
-        onCheckpointFailed: {
-            popup.openPage("checkpointFailure");
-            popup.visible = true;
-        }
-    }
-
-    Connections {
-        target: SessionV2Service
-        function onCompleted(owner, kind, value, okay) {
-            if (owner === popup && kind === "checkpoint-last")
-                sessionExitGate.checkpointFinished(okay ? 0 : 2, 0,
-                    JSON.stringify(value), okay ? "" : "Le checkpoint V2 a échoué.");
         }
     }
 
@@ -131,7 +100,7 @@ PopupWindow {
         : currentPage === 5 ? batteryPage.implicitHeight + 32
         : currentPage === pages.wallpaper ? 550
         : currentPage === pages.appearance ? 610
-        : currentPage === pages.locationTime || currentPage === pages.sessionManager ? 650
+        : currentPage === pages.locationTime ? 650
         : currentPage === pages.RGB_KEYBOARD ? 610
         : currentPage === pages.audio ? 620 : 440
     visible: false
@@ -277,7 +246,6 @@ PopupWindow {
                 id: sessionPage
                 actions: popup.sessionActions
                 onBackRequested: popup.openPage("main")
-                onManagerRequested: popup.openPage("sessionManager")
                 onActionRequested: id => popup.requestSessionAction(id)
             }
 
@@ -329,53 +297,6 @@ PopupWindow {
             LocationTimePage {
                 onBackRequested: popup.openPage("appearance")
             }
-            SessionManagerV2 {
-                activePage: popup.visible && popup.currentPage === popup.pages.sessionManager
-                onBackRequested: popup.openPage("session")
-            }
-
-            Column {
-                id: checkpointFailurePage
-                spacing: 16
-
-                Text {
-                    width: parent.width
-                    text: "La session n’a pas pu être sauvegardée."
-                    color: Theme.warningForeground
-                    font.pixelSize: 16
-                    font.bold: true
-                    wrapMode: Text.Wrap
-                }
-                Text {
-                    width: parent.width
-                    text: popup.checkpointError
-                    color: Theme.secondaryForeground
-                    font.pixelSize: 11
-                    wrapMode: Text.Wrap
-                }
-                Row {
-                    spacing: 8
-                    ActionButton {
-                        label: "Annuler"
-                        enabled: !sessionExitGate.busy
-                        onClicked: {
-                            sessionExitGate.cancel();
-                            popup.openPage("session");
-                        }
-                    }
-                    ActionButton {
-                        danger: true
-                        enabled: !sessionExitGate.busy
-                        label: popup.pendingAction && popup.pendingAction.id === "reboot"
-                            ? "Redémarrer sans sauvegarder"
-                            : popup.pendingAction && popup.pendingAction.id === "poweroff"
-                                ? "Éteindre sans sauvegarder"
-                                : "Quitter sans sauvegarder"
-                        onClicked: popup.quitWithoutCheckpoint()
-                    }
-                }
-            }
-            // Append-only: historical StackLayout indices remain unchanged.
             AvatarPage {
                 activePage: popup.visible && popup.currentPage === popup.pages.avatar
                 onBackRequested: popup.openPage("appearance")
@@ -385,12 +306,11 @@ PopupWindow {
                 volumeControl: volumeSlider
                 onBackRequested: popup.openPage("main")
             }
-            // Append-only: les indices publics des pages précédentes restent stables.
+            // Les pages suivantes sont aussi ouvertes par indice depuis la barre et l'OSD.
             KeepAwakePage {
                 controller: popup.keepAwakeController
                 onBackRequested: popup.openPage("main")
             }
-            // Append-only: existing navigation indices and controllers are intact.
             RgbKeyboardPage {
                 activePage: popup.visible && popup.currentPage === popup.pages.RGB_KEYBOARD
                 onBackRequested: popup.openPage("main")

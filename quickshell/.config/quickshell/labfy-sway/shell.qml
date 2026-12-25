@@ -275,7 +275,7 @@ ShellRoot {
             keepAwakeController: shell
             resizeMode: shell.resizeMode
             notificationService: rootNotificationService
-            // Une seule barre possède le chooser, même en configuration multi-écran.
+            // Une seule barre porte l'inhibiteur de veille et l'OSD, même en multi-écran.
             startupHost: Quickshell.screens.length > 0
                 && modelData === Quickshell.screens[0]
         }
