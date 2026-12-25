@@ -34,7 +34,7 @@
     }
 
 # Même curseur pour Sway et les applications GTK.
-set $cursor_theme Bibata-Modern-Classic
+set $cursor_theme catppuccin-mocha-lavender-cursors
 set $cursor_size 24
 exec_always gsettings set $gnome-schema cursor-theme $cursor_theme
 exec_always gsettings set $gnome-schema cursor-size $cursor_size

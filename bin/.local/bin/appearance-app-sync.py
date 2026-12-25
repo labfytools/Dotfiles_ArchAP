@@ -95,11 +95,15 @@ def gtk_adapter(state, colors):
     name = 'Catppuccin-Mocha' if flavor == 'mocha' else 'Adwaita'
     if name == 'Catppuccin-Mocha' and not (Path.home() / '.themes/Catppuccin-Mocha/gtk-3.0').is_dir():
         name = 'Adwaita'
+    # Variante officielle lavender, préférée quand elle est installée.
+    lavender = 'catppuccin-mocha-lavender-standard+default'
+    if flavor == 'mocha' and (Path.home() / '.themes' / lavender / 'gtk-3.0').is_dir():
+        name = lavender
     scheme = 'prefer-dark' if dark else 'prefer-light'
     run('gsettings', 'set', 'org.gnome.desktop.interface', 'gtk-theme', name)
     run('gsettings', 'set', 'org.gnome.desktop.interface', 'color-scheme', scheme)
     return {'status': 'ok', 'theme': name, 'colorScheme': scheme,
-            'accent': 'rosewater (installé)' if name == 'Catppuccin-Mocha' else 'default',
+            'accent': {'Catppuccin-Mocha': 'rosewater (installé)', 'Adwaita': 'default'}.get(name, 'lavender'),
             'highContrast': 'unsupported' if state['effectiveHighContrast'] else 'off'}
 
 
