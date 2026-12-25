@@ -17,10 +17,17 @@ exec python3 ~/.config/sway/scripts/inactive-windows-transparency.py --opacity $
 # =================================================
 
 assign [app_id="org.strawberrymusicplayer.strawberry"] workspace 10
+# VMware passe par XWayland : sa fenêtre porte une classe, pas d'app_id.
+assign [class="(?i)^vmware$"] workspace number 4
 
 # =================================================
 # Lancement des applications
 # =================================================
 
+# Workspaces 1, 2 et 3 : Carstio, Tryton et flo-meca.fr dans Firefox.
+exec ~/.config/sway/scripts/open-workspaces.py
+# Workspace 4 : VMware sans machine virtuelle démarrée.
+exec ~/.local/bin/vmware-on-demand
+# Workspace 10
 exec strawberry
 exec autotiling

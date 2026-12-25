@@ -22,7 +22,9 @@ l'origine logique. La configuration de barre native a été archivée dans
 QuickShell, lancé par `quickshell-labfy-sway.service`.
 
 `autostart` lance une fois le listener IPC
-`scripts/inactive-windows-transparency.py`, `limusic-app` et `autotiling`.
+`scripts/inactive-windows-transparency.py`, `autotiling` et les programmes du
+login : Carstio (workspace 1), Tryton (2) et flo-meca.fr (3) dans Firefox via
+`scripts/open-workspaces.py`, VMware sans machine démarrée (4), Strawberry (10).
 Ce listener réutilise les événements `window::floating` pour appliquer la
 bordure serveur de 2 px lors des bascules IPC, puis restaure la bordure
 antérieure au retour en mosaïque. Aucun second abonné permanent n'est lancé.
