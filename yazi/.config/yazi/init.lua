@@ -31,3 +31,6 @@ require("devices"):setup()
 
 -- WHY: espace réellement disponible sur le filesystem du répertoire courant.
 require("disk-space"):setup()
+
+-- État Git de chaque fichier, à droite dans la liste.
+require("git"):setup { order = 1500 }

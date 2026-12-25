@@ -41,6 +41,18 @@ disponible. `mount.yazi` est compatible avec Yazi 26.9.1 mais n'apporte ni
 panneau permanent filtré ni MTP. `gvfs.yazi` annonce ne plus être maintenu ;
 aucun de ces trois plugins n'est installé.
 
+## Raccourcis perso et aperçus
+
+`keymap.toml` ne contient que les ajouts ; les raccourcis par défaut viennent de
+Yazi (aide : `F1`). `C` crée une archive avec `make-archive.yazi` (`bsdtar`,
+format selon l'extension), `l` entre dans un dossier ou ouvre un fichier, `g r`
+va à la racine du dépôt Git, `g t` ouvre la corbeille intégrée, qui permet de
+restaurer. `compress.yazi` officiel exige Yazi nightly : non installé.
+
+Les aperçus SVG demandent le paquet `resvg` ; AVIF et HEIC passent par
+ImageMagick. La fonction `b` du `.zshrc` lance Yazi et garde le dossier affiché
+en quittant avec `q`.
+
 ## Vérification visuelle
 
 Lancer `yazi`, brancher ou débrancher un support et attendre au plus cinq

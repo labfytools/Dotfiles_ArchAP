@@ -137,7 +137,15 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 
 # Tools
-alias b='yazi'
+# Yazi : en quittant avec q, le terminal reste dans le dossier affiché (Q : non).
+function b {
+    local tmp cwd
+    tmp=$(mktemp -t yazi-cwd.XXXXXX) || return
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [[ -n "$cwd" && "$cwd" != "$PWD" && -d "$cwd" ]] && builtin cd -- "$cwd"
+    command rm -f -- "$tmp"
+}
 alias n='nvim'
 
 # Git
