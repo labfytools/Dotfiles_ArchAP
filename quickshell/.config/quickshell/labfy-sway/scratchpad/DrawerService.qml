@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.I3
 import Quickshell.I3._Ipc
 import Quickshell.Io
+import "../windows/WindowTitles.js" as WindowTitles
 
 Item {
     id: service
@@ -10,8 +11,8 @@ Item {
     property int focusedId: 0
     property string error: ""
     property bool authenticationActive: false
-    property bool reading: false
     property bool pending: false
+    property var snapshotTitles: new Map()
     property bool busy: actionProcess.running
     readonly property string backend: (Quickshell.env("XDG_CONFIG_HOME") ||
         (Quickshell.env("HOME") + "/.config")) + "/quickshell/labfy-sway/scratchpad/backend.py"
@@ -26,16 +27,27 @@ Item {
         actionProcess.running = true;
         return true;
     }
-    // WHY: un titre animé ne doit pas repousser indéfiniment le relevé ; la
-    // première notification ouvre une fenêtre de coalescence fixe.
+    function defaultTitle(entry) { return entry.app; }
+    function handleWindowEvent(event) {
+        let update = null;
+        if (event.type === "window") {
+            try { update = WindowTitles.fromEvent(JSON.parse(event.data)); }
+            catch (error) { console.warn("Événement fenêtre Sway illisible :", error); }
+        }
+        if (!update) { refresh(); return; }
+        if (listProcess.running && !WindowTitles.record(snapshotTitles, update)) pending = true;
+        entries = WindowTitles.apply(entries, new Map([[update.id, update.title]]), defaultTitle);
+    }
+    // WHY: regrouper les changements de structure sans prolonger le délai
+    // à chaque événement. Un changement de titre se traite directement.
     function refresh() { if (!refreshDelay.running) refreshDelay.start(); }
     Timer {
         id: refreshDelay
         interval: 90
         onTriggered: {
-            if (service.reading) service.pending = true;
+            if (listProcess.running) service.pending = true;
             else {
-                service.reading = true;
+                service.snapshotTitles.clear();
                 listProcess.running = true;
             }
         }
@@ -48,12 +60,13 @@ Item {
             if (code === 0) {
                 try {
                     const state = JSON.parse(listOutput.text);
-                    service.entries = state.entries;
+                    // Le résultat du processus ne doit pas écraser un titre arrivé pendant sa lecture.
+                    service.entries = WindowTitles.apply(state.entries, service.snapshotTitles, service.defaultTitle);
                     service.focusedId = state.focused;
                 }
                 catch (error) { console.warn("Tiroir Sway illisible :", error); }
             }
-            service.reading = false;
+            service.snapshotTitles.clear();
             if (service.pending) {
                 service.pending = false;
                 service.refresh();
@@ -73,7 +86,7 @@ Item {
     }
     I3IpcListener {
         subscriptions: ["window"]
-        onIpcEvent: event => service.refresh()
+        onIpcEvent: event => service.handleWindowEvent(event)
     }
     Connections {
         target: I3

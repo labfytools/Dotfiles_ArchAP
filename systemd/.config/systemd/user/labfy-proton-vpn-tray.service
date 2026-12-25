@@ -1,0 +1,13 @@
+[Unit]
+Description=Réinscription du tray Proton VPN après redémarrage QuickShell
+PartOf=wayland-session@sway.desktop.target
+After=wayland-session@sway.desktop.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/labfy-proton-vpn --watch
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=wayland-session@sway.desktop.target

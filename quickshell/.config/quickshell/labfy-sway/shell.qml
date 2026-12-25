@@ -1,4 +1,7 @@
 //@ pragma UseQApplication
+// Les menus D-Bus fournissent des noms d'icônes d'action que hicolor ne
+// contient pas. Qt les résout avec le thème Tela Circle choisi pour le dock.
+//@ pragma IconTheme Tela-circle-purple-dark
 import QtQuick
 import Quickshell
 import Quickshell.Io

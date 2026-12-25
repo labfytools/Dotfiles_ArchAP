@@ -40,3 +40,20 @@ function moveTarget(ids, id, direction) {
         return {id: id, before: ids[index + 2] || ""};
     return null;
 }
+
+// Reconcile identities, not changing window metadata. ListModel moves preserve
+// the existing QML delegates, including hover animations and pointer grabs.
+function syncIds(model, entries) {
+    const wanted = entries.map(entry => entry.id);
+    const keep = new Set(wanted);
+    for (let i = model.count - 1; i >= 0; --i)
+        if (!keep.has(model.get(i).entryId)) model.remove(i);
+    for (let i = 0; i < wanted.length; ++i) {
+        if (i < model.count && model.get(i).entryId === wanted[i]) continue;
+        let current = -1;
+        for (let k = i + 1; k < model.count; ++k)
+            if (model.get(k).entryId === wanted[i]) { current = k; break; }
+        if (current >= 0) model.move(current, i, 1);
+        else model.insert(i, {entryId: wanted[i]});
+    }
+}

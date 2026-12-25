@@ -352,6 +352,9 @@ name = "catppuccin-mocha-lavender"
 ##
 ## Default:
 columns = ["duration", "time", "command"]
+
+[ai]
+enabled = true
 ##
 ## Examples:
 ##

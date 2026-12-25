@@ -139,7 +139,6 @@ PopupWindow {
     // fermeture/réouverture ; le prendre dès MAIN garde le clavier disponible
     // pour le mot de passe Wi-Fi et l'alias Bluetooth après navigation interne.
     grabFocus: true
-    Keys.onEscapePressed: visible = false
     color: "transparent"
 
     Rectangle {
@@ -147,6 +146,14 @@ PopupWindow {
         radius: 4
         color: Theme.popupBackground
         border.color: Theme.outline
+
+        // Le raccourci appartient à la fenêtre du panneau, même quand un champ a le focus.
+        Shortcut {
+            sequence: "Escape"
+            context: Qt.WindowShortcut
+            enabled: popup.visible
+            onActivated: popup.visible = false
+        }
 
         StackLayout {
             anchors.fill: parent

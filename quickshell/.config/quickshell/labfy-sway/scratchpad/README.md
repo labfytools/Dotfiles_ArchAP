@@ -2,9 +2,11 @@
 
 Le tiroir utilise le scratchpad natif de SwayFX. `DrawerService.qml` conserve un
 modèle partagé entre les sorties : un relevé `get_tree` au démarrage et après les
-événements `window`, `workspace` ou `output` suffit. Aucun inventaire persistant
-n'est créé. Les fenêtres Wayland (`app_id`) et Xwayland (`window_properties.class`)
-sont identifiées par `con_id`. Le compteur inclut les membres masqués sous
+changements de structure ou de focus. Les événements de titre mettent à jour
+les membres par `con_id`, y compris lorsqu'un relevé est en cours. Aucun
+inventaire persistant n'est créé. Les fenêtres Wayland (`app_id`) et Xwayland
+(`window_properties.class`) sont identifiées par `con_id`. Le compteur inclut
+les membres masqués sous
 `__i3_scratch` et les membres affichés sur un workspace ordinaire, reconnus
 par `scratchpad_state`.
 

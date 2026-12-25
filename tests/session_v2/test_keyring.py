@@ -52,7 +52,8 @@ class KeyringTests(unittest.TestCase):
                  ('cancel', True, 'CANCELLED'), ('still-locked', True, 'LOCKED'),
                  ('wrong-password', True, 'UNAVAILABLE'), ('timeout', True, 'UNAVAILABLE'),
                  ('absent', False, 'UNAVAILABLE'), ('missing', False, 'UNAVAILABLE'),
-                 ('different', False, 'UNAVAILABLE'), ('login-different', False, 'UNAVAILABLE'),
+                 ('different', False, 'UNAVAILABLE'), ('login-different-ready', False, 'READY'),
+                 ('login-different', False, 'LOCKED'), ('login-different', True, 'READY'),
                  ('dbus-timeout', False, 'UNAVAILABLE'), ('error', False, 'UNAVAILABLE')]
         for mode, unlock, expected in cases:
             with self.subTest(mode=mode), self.service(mode):

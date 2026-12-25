@@ -1,0 +1,8 @@
+[Unit]
+Description=Relais vers SearXNG (192.168.1.37)
+Requires=searxng-serveur.socket
+After=searxng-serveur.socket
+
+[Service]
+Type=notify
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=10min 192.168.1.37:80

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQml.Models
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
@@ -34,6 +35,7 @@ PanelWindow {
     property string phase: "hidden"
     readonly property bool revealed: phase === "shown" || phase === "waiting" || phase === "held"
     property bool pressed: false
+    property string pressedEntryId: ""
     property string draggingId: ""
     property var contextEntry: null
     property real contextX: 0
@@ -54,6 +56,22 @@ PanelWindow {
     readonly property bool held: pressed || draggingId !== "" || contextEntry !== null || previewVisible
     readonly property var entries: DockModel.entries(FavoritesService.dockEntries, FavoritesService.separators)
     readonly property int pinnedCount: FavoritesService.ids.length
+    // Keep delegates alive when a window title/focus changes. Replacing the
+    // JS array as a Repeater model destroys mouse grabs and restarts images.
+    readonly property var entriesById: new Map(entries.map(entry => [entry.id, entry]))
+    readonly property var emptyEntry: ({id: "", name: "", windows: [], pinned: false, missing: true})
+    ListModel { id: entryModel }
+    property bool entryModelReady: false
+    Component.onCompleted: {
+        entryModelReady = true;
+        DockModel.syncIds(entryModel, entries);
+    }
+    function finishPress(id) {
+        if (pressedEntryId !== id) return;
+        draggingId = "";
+        pressed = false;
+        pressedEntryId = "";
+    }
     property alias contentItemRow: items
     property alias surfaceBody: body
     property alias contextCard: context
@@ -112,10 +130,13 @@ PanelWindow {
     }
     onHeldChanged: reconcile()
     onSuppressedChanged: {
-        contextEntry = null; draggingId = ""; pressed = false;
+        contextEntry = null; draggingId = ""; pressed = false; pressedEntryId = "";
         closePreview(); reconcile();
     }
     onEntriesChanged: {
+        if (pressedEntryId && !entries.some(entry => entry.id === pressedEntryId))
+            finishPress(pressedEntryId);
+        if (entryModelReady) DockModel.syncIds(entryModel, entries);
         if (contextEntry) {
             contextEntry = entries.find(entry => entry.id === contextEntry.id) || null;
         }
@@ -342,11 +363,12 @@ PanelWindow {
                 move: Transition { NumberAnimation { properties: "x"; duration: 110; easing.type: Easing.OutCubic } }
                 Repeater {
                     id: icons
-                    model: dock.entries
+                    model: entryModel
                     delegate: Item {
                         id: tile
-                        required property var modelData
+                        required property string entryId
                         required property int index
+                        readonly property var modelData: dock.entriesById.get(entryId) || dock.emptyEntry
                         readonly property bool customDivider: modelData.kind === "separator"
                         readonly property bool automaticDivider: modelData.kind === "automatic-separator"
                         readonly property bool divider: customDivider || automaticDivider
@@ -358,6 +380,28 @@ PanelWindow {
                             ? AutoHide.influence(baseCenter - dock.pointerX) : 0
                         width: customDivider ? 20 : automaticDivider ? 13 : 54
                         height: 105
+                        // Visual feedback only: keep slot geometry, hitbox and
+                        // icon sourceSize unchanged throughout activation.
+                        property real activationLift: 0
+                        SequentialAnimation {
+                            id: activationFeedback
+                            NumberAnimation {
+                                target: tile
+                                property: "activationLift"
+                                from: 0
+                                to: 8
+                                duration: 95
+                                easing.type: Easing.OutCubic
+                            }
+                            NumberAnimation {
+                                target: tile
+                                property: "activationLift"
+                                from: 8
+                                to: 0
+                                duration: 155
+                                easing.type: Easing.OutCubic
+                            }
+                        }
                         Rectangle {
                             visible: tile.divider
                             x: (parent.width - width) / 2; y: 45; width: 1; height: 32
@@ -370,7 +414,7 @@ PanelWindow {
                             visible: !tile.divider
                             width: 46; height: 46
                             x: (parent.width - width) / 2
-                            y: 37
+                            y: 37 - tile.activationLift
                             transformOrigin: Item.Bottom
                             scale: 1 + tile.growth * 0.39
                             Behavior on scale { NumberAnimation { duration: 80; easing.type: Easing.OutCubic } }
@@ -414,6 +458,7 @@ PanelWindow {
                             onExited: dock.leavePreviewTile(tile.modelData.id)
                             onPressed: mouse => {
                                 dock.closePreview();
+                                dock.pressedEntryId = tile.entryId;
                                 dock.pressed = true; startX = mouse.x; startY = mouse.y; moved = false;
                             }
                             onPositionChanged: mouse => {
@@ -424,6 +469,7 @@ PanelWindow {
                                 }
                             }
                             onReleased: mouse => {
+                                if (dock.pressedEntryId !== tile.entryId) return;
                                 if (moved) {
                                     const p = mapToItem(items, mouse.x, mouse.y);
                                     if (tile.customDivider) {
@@ -444,14 +490,19 @@ PanelWindow {
                                 } else if (tile.customDivider) {
                                     dock.openContext(tile.modelData, tile.center);
                                 } else if (mouse.button === Qt.MiddleButton) {
-                                    if (!tile.modelData.missing && tile.modelData.newInstance)
+                                    if (!tile.modelData.missing && tile.modelData.newInstance) {
+                                        activationFeedback.restart();
                                         FavoritesService.launch(tile.modelData.id);
+                                    }
                                 } else {
+                                    if (tile.modelData.windows.length === 1
+                                            || (tile.modelData.windows.length === 0 && !tile.modelData.missing))
+                                        activationFeedback.restart();
                                     dock.closeContext(); dock.activate(tile.modelData);
                                 }
-                                dock.draggingId = ""; dock.pressed = false;
+                                dock.finishPress(tile.entryId);
                             }
-                            onCanceled: { dock.draggingId = ""; dock.pressed = false; }
+                            onCanceled: dock.finishPress(tile.entryId)
                             ToolTip.visible: containsMouse && !dock.held && !dock.previewVisible
                             ToolTip.text: tile.customDivider ? "Séparateur — clic pour gérer" : tile.modelData.name
                             ToolTip.delay: 600

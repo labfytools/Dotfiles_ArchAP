@@ -14,7 +14,7 @@ from session_v2.recovery import Recovery, JOURNAL, observe
 from session_v2.snapshot import capture
 
 
-KEY = X11_CLASS_PREFIX + "Chatgpt"
+KEY = X11_CLASS_PREFIX + "Sampleapp"
 WEBAPP = "firefox.webapp-fcd72ebe-94c5-4209-b3f6-bbaa7784cded"
 IMMICH_WEBAPP = "firefox.webapp-40f22022-70af-4784-81ee-100e6a56dc50"
 
@@ -26,7 +26,7 @@ class Sway(BaseSway):
             ws.update(nodes=[], layout="splith", focused=False)
     def windows(self):
         return [n for n in walk(self.tree()) if n.get("app_id") or n.get("window")]
-    def x11(self, identity=7, wm_class="Chatgpt", where="1", focus=True):
+    def x11(self, identity=7, wm_class="Sampleapp", where="1", focus=True):
         node = self.add(None, identity, where, focus)
         node.update(window=0x10000 + identity, window_properties={"class": wm_class, "instance": "TEST_ONLY"})
         return node
@@ -48,7 +48,7 @@ class XwaylandTests(unittest.TestCase):
         for change in ({"window": None}, {"window": True}, {"window": 0},
                        {"window_properties": {}}, {"window_properties": {"class": ""}}):
             self.assertIsNone(surface_identity({**node, **change}))
-        self.assertEqual(surface_identity({**node, "app_id": "native-chatgpt"}), "native-chatgpt")
+        self.assertEqual(surface_identity({**node, "app_id": "native-sampleapp"}), "native-sampleapp")
         with self.assertRaisesRegex(Failure, "SURFACE_IDENTITY_RESERVED"):
             surface_identity({**node, "app_id": KEY, "window": None})
 
@@ -57,8 +57,8 @@ class XwaylandTests(unittest.TestCase):
         node = source().windows()[0]
         spec = catalog.classify(node)
         self.assertEqual((spec.application_id, spec.strategy, spec.argv),
-                         ("chatgpt", "single-window", ("/usr/bin/chatgpt",)))
-        for wm_class in ("OtherApp", "chatgpt", None):
+                         ("sampleapp", "single-window", ("/usr/bin/chatgpt",)))
+        for wm_class in ("OtherApp", "sampleapp", None):
             with self.subTest(wm_class=wm_class), self.assertRaisesRegex(Failure, "APPLICATION_UNSUPPORTED"):
                 catalog.classify({**node, "window_properties": {"class": wm_class}})
         with self.assertRaisesRegex(Failure, "SURFACE_IDENTITY_RESERVED"):
@@ -70,10 +70,10 @@ class XwaylandTests(unittest.TestCase):
         sway = source()
         original = sway.tree()
         data = capture(sway, Catalog(), None)
-        app = next(a for a in data["applications"] if a["application_id"] == "chatgpt")
-        slot = next(s for s in data["window_slots"] if s["application_id"] == "chatgpt")
+        app = next(a for a in data["applications"] if a["application_id"] == "sampleapp")
+        slot = next(s for s in data["window_slots"] if s["application_id"] == "sampleapp")
         self.assertEqual(app["desktop_entry"], "chatgpt.desktop")
-        self.assertEqual(slot["identity_evidence"], {"type": "application-singleton", "id": "chatgpt"})
+        self.assertEqual(slot["identity_evidence"], {"type": "application-singleton", "id": "sampleapp"})
         self.assertEqual(sway.tree(), original)
         for forbidden in (KEY, "window_properties", "con_id", "starttime"):
             self.assertNotIn(forbidden, json.dumps(data))
@@ -95,7 +95,7 @@ class XwaylandTests(unittest.TestCase):
 
     def test_preflight_and_prewarm_admit_present_x11_without_launch(self):
         sway = source(); data = capture(sway, Catalog(), None)
-        self.assertIn("chatgpt", preflight(data, sway, Catalog(), None))
+        self.assertIn("sampleapp", preflight(data, sway, Catalog(), None))
         with tempfile.TemporaryDirectory() as temporary:
             engine = Executor(sway, Catalog(), None, Path(temporary), "/forbidden", process_identity=lambda pid: 123)
             def admitted(data, timeout, lock_fd, proof, prepared):
@@ -117,7 +117,7 @@ class XwaylandTests(unittest.TestCase):
             def launch(spec, count, env):
                 calls.append((spec.application_id, count)); sway.x11(9); return [object()]
             def settled(baseline, spec, session, allowed, timeout):
-                self.assertEqual(spec.application_id, "chatgpt")
+                self.assertEqual(spec.application_id, "sampleapp")
                 self.assertEqual(session, sway.session)
                 self.assertNotIn(9, baseline)
                 self.assertIn(KEY, allowed)
@@ -127,7 +127,7 @@ class XwaylandTests(unittest.TestCase):
                  patch.object(engine, "_apply", return_value="admitted"):
                 self.assertEqual(engine.apply(data, True), "admitted")
                 gate.assert_called_once()
-            self.assertEqual(calls, [("chatgpt", 1)])
+            self.assertEqual(calls, [("sampleapp", 1)])
             self.assertFalse((Path(temporary) / JOURNAL).exists())
         self.assertEqual(sway.commands, [])
 

@@ -633,6 +633,25 @@ class RemovableMediaBackend:
         return self.mtp.operate_async(runtime_id, operation, callback)
 
 
+def active_display_session() -> bool:
+    """Le montage automatique appartient à la session au premier plan."""
+    try:
+        query = {"text": True, "stderr": subprocess.DEVNULL, "timeout": 2}
+        display = subprocess.check_output(
+            ["/usr/bin/loginctl", "show-user", str(os.getuid()), "-p", "Display", "--value"],
+            **query,
+        ).strip()
+        if not display:
+            return False
+        return subprocess.check_output(
+            ["/usr/bin/loginctl", "show-session", display, "-p", "Active", "--value"],
+            **query,
+        ).strip() == "yes"
+    except (OSError, subprocess.SubprocessError) as error:
+        LOGGER.warning("État de la session graphique indisponible : %s", error)
+        return False
+
+
 class MediaDaemon:
     """Modèle métier injectable et indépendant de Gio."""
 
@@ -641,10 +660,12 @@ class MediaDaemon:
         backend: Any,
         state_path: Path,
         launcher: Callable[[str], None] | None = None,
+        can_automount: Callable[[], bool] | None = None,
     ) -> None:
         self.backend = backend
         self.state_path = state_path
         self.launcher = launcher or self._launch_yazi
+        self._can_automount = can_automount or (lambda: True)
         self._records: list[FilesystemRecord] = []
         self._busy_drives: set[str] = set()
         self._errors: dict[str, str] = {}
@@ -711,6 +732,8 @@ class MediaDaemon:
             self._automount_seen.intersection_update(live)
             newcomers = [item for item in self._records if item.path not in self._automount_seen]
             self._automount_seen.update(item.path for item in newcomers)
+            if not newcomers or not self._can_automount():
+                return
 
             confirmed: dict[str, str] = {}
             for item in newcomers:
@@ -1104,7 +1127,8 @@ def main() -> int:
         backend = RemovableMediaBackend(
             UDisksBackend(Gio, GLib), MTPBackend(Gio, GLib)
         )
-        daemon = MediaDaemon(backend, base / STATE_NAME)
+        daemon = MediaDaemon(backend, base / STATE_NAME,
+                             can_automount=active_display_session)
         # CONTRACT: s'abonner avant le scan ferme la fenêtre où un objet ajouté
         # entre ces deux opérations aurait échappé à l'automount.
         backend.connect_changed(daemon.devices_changed)

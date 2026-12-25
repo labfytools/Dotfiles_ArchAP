@@ -1,5 +1,31 @@
 # QUICKSHELL_SWAY_HYPRWHSPR_INTEGRATION_V1
 
+## Bouton ON/OFF dans la barre
+
+Dans la session fy59, le bouton d’alimentation à côté du micro démarre ou arrête
+`hyprwhspr.service` via systemd utilisateur. Le micro commande l’enregistrement
+quand le service est actif. Les deux commandes sont bloquées pendant
+l’authentification et pendant une commande en cours. Les infobulles indiquent
+l’état observé, les transitions et les erreurs. Une vérification périodique
+reflète aussi les démarrages et arrêts externes.
+
+L’arrêt transmet SIGINT au processus principal pour que Hyprwhspr nettoie son
+backend et ses ressources. Systemd termine les éventuels processus restants
+dans le groupe de l’unité. Le raccourci `Super+Maj+F23` est écouté par
+Hyprwhspr, et la commande `hyprwhspr record` communique avec son FIFO. Le
+service arrêté, ces commandes de dictée ne lancent aucun processus de service.
+L’unité reste activée par `graphical-session.target` pour la prochaine session.
+
+Le 7 décembre 2026, le bouton a démarré puis arrêté le backend Vulkan avec
+`large-v3`, le modèle configuré. Le journal a confirmé la fin du nettoyage.
+Le PID et le groupe systemd ont disparu, et le raccourci testé en OFF n’a pas
+réactivé le service. La RAM disponible a augmenté de **3,56 Gio** (de 1,58 à
+5,14 Gio). Avant l’arrêt, le client Vulkan du service utilisait 3,51 Gio de
+mémoire partagée GTT et 8 Mio de VRAM. La même instance de QuickShell a
+reflété le cycle du bouton ainsi qu’un démarrage et un arrêt externes.
+
+## Intégration initiale du 7 novembre 2026
+
 Integration implemented on 2026-11-07. Real recording tests remain manual.
 
 ## Local audit

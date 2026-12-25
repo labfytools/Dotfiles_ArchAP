@@ -103,6 +103,7 @@ prepend_fetchers = [
 
 prepend_previewers = [
 	{ url = "*/", run = "folder" },
+	{ url = "*.arw", run = "sony-arw" },
 
 	# Code / texte
 	{ mime = "text/*", run = "code" },
@@ -141,6 +142,7 @@ prepend_previewers = [
 ]
 
 prepend_preloaders = [
+	{ url = "*.arw", run = "noop", prio = "normal" },
 	# Images
     { mime = "image/{avif,jxl}", run = "image", prio = "normal" },
     { mime = "image/heic", run = "heic", prio = "normal" },

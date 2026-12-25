@@ -1,8 +1,8 @@
 """Secret Service readiness, without ever opening a secret session or reading items.
 
 WHY: daemon existence and a vanished prompt do not prove collection readiness.
-CONTRACT: default must be the audited collection; an existing login alias must
-agree. Missing login is supported (manual unlock), never proof of PAM success.
+CONTRACT: only the audited default collection determines readiness.
+The login collection is independent of the collection used for restore.
 INVARIANT: no cached readiness, passwords, item metadata or free-form D-Bus errors
 are persisted/logged. A private connection owns and dismisses only its prompt.
 """
@@ -92,8 +92,6 @@ class Secrets:
         collection = self.alias('default')
         require(collection != '/', 'KEYRING_DEFAULT_MISSING')
         require(collection == EXPECTED, 'KEYRING_COLLECTION_MISMATCH')
-        login = self.alias('login')
-        require(login in ('/', collection), 'KEYRING_LOGIN_MISMATCH')
         value = self.call(self.owner, collection, 'org.freedesktop.DBus.Properties',
             'Get', '(ss)', (COLLECTION, 'Locked'), '(v)')[0]
         require(type(value) is bool, 'KEYRING_INVALID_LOCKED')

@@ -1,0 +1,16 @@
+#!/bin/bash
+# L’écran peut s’éteindre pendant qu’on écoute sur l’enceinte.
+speaker='bluez_output.1C_57_85_33_54_7F.1'
+if [[ "$(pactl get-default-sink 2>/dev/null)" == "$speaker" ]]; then
+    exit 0
+fi
+
+# Couvre aussi une lecture routée uniquement vers l’enceinte.
+if sink="$(pactl -f json list sinks 2>/dev/null |
+        jq -er --arg speaker "$speaker" '.[] | select(.name == $speaker) | .index' 2>/dev/null)" &&
+   pactl -f json list sink-inputs 2>/dev/null |
+        jq -e --argjson sink "$sink" 'any(.[]; .sink == $sink and .corked == false)' >/dev/null 2>&1; then
+    exit 0
+fi
+
+playerctl -a pause 2>/dev/null || true

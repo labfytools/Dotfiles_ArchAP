@@ -36,7 +36,6 @@ PopupWindow {
     color: "transparent"
     function requestOpen() { opening = false; visible = true; }
     function requestClose() { opening = false; visible = false; }
-    Keys.onEscapePressed: event => { requestClose(); event.accepted = true; }
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
     Connections {
@@ -48,6 +47,13 @@ PopupWindow {
         radius: 4
         color: Theme.popupBackground
         border.color: Theme.outline
+        // Limiter Échap à la fenêtre du panneau lorsqu'elle possède le clavier.
+        Shortcut {
+            sequence: "Escape"
+            context: Qt.WindowShortcut
+            enabled: popup.visible
+            onActivated: popup.requestClose()
+        }
         Column {
             id: content
             anchors.left: parent.left

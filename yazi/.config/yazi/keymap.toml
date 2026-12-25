@@ -4,6 +4,13 @@
 
 [mgr]
 
+prepend_keymap = [
+	{ on = "<F5>", run = "plugin trash-actions open", desc = "Ouvrir la corbeille" },
+	{ on = "<F6>", run = "plugin trash-actions empty", desc = "Vider la corbeille (confirmation)" },
+	{ on = "<F3>", run = "plugin preview-layout expand", desc = "Agrandir ou rétablir l’aperçu" },
+	{ on = "<F4>", run = "plugin preview-layout hide", desc = "Masquer ou réafficher l’aperçu" },
+]
+
 keymap = [
 	{ on = "M", run = "plugin devices", desc = "Périphériques amovibles" },
 	{ on = "<Esc>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },

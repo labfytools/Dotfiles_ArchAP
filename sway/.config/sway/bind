@@ -106,7 +106,8 @@ bindsym $mod+b splith
 bindsym $mod+v splitv
 
 # Switch the current container between different layout styles
-bindsym $mod+s layout stacking
+bindsym $mod+Shift+s layout stacking
+bindsym $mod+s exec ~/.local/bin/kara-tizen-tv
 # Super+W appartient à l'Overview ; conserver tabbed sur Super+Shift+W.
 bindsym $mod+Shift+w layout tabbed
 bindsym $mod+w exec ~/.config/sway/scripts/overview-quickshell
@@ -211,7 +212,6 @@ bindsym $mod+Ctrl+r Reload
 
 bindsym $mod+Alt+i exec ~/.local/bin/vmware-on-demand
 bindsym $mod+Alt+f exec firefox
-bindsym $mod+Alt+a exec AppFlowy
 bindsym $mod+Alt+g exec gimp
 bindsym $mod+m exec ~/.config/sway/scripts/applications-quickshell
 bindsym $mod+Alt+m exec limusic-app

@@ -18,11 +18,22 @@ Item {
     Rectangle { anchors.fill: parent; radius: 4; color: pointer.containsMouse ? Theme.border : "transparent" }
     IconImage {
         anchors.centerIn: parent
-        // CONTRACT: l'image fournie par l'application reste inchangée ; seul
-        // son emplacement dans le slot de 26 px est harmonisé.
+        // Conserver l'icône fournie par chaque application. EasyEffects
+        // annonce des SVG symboliques hicolor que le thème Qt ne résout pas.
+        // Charger ces deux SVG d'origine directement, sans perdre l'état off.
         width: 20
         height: 20
-        source: entry.item.icon
+        source: {
+            const icon = entry.item.icon;
+            if (entry.item.id === "easyeffects") {
+                const base = "file:///usr/share/icons/hicolor/scalable/apps/";
+                if (icon.indexOf("com.github.wwmm.easyeffects-off-symbolic") !== -1)
+                    return base + "com.github.wwmm.easyeffects-off-symbolic.svg";
+                if (icon.indexOf("com.github.wwmm.easyeffects-symbolic") !== -1)
+                    return base + "com.github.wwmm.easyeffects-symbolic.svg";
+            }
+            return icon;
+        }
         opacity: entry.item.status === Status.Passive ? 0.7 : 1
     }
     Rectangle {

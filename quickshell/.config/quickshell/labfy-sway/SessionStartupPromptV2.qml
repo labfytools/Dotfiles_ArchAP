@@ -25,6 +25,7 @@ PanelWindow {
     property int releaseClearTicks: 0
     property string failureMessage: "Impossible de restaurer complètement la session."
     property string technicalDetails: ""
+    property string failureReason: ""
     property int windowCount: 0
     property int workspaceCount: 0
     readonly property bool busy: SessionV2Service.busy || watchingBackend
@@ -105,7 +106,10 @@ PanelWindow {
                                                    || value.reason === "APPLICATION_WINDOWS_INCOMPLETE");
         const providerDeferred = retryAllowed && value.reason === "FIREFOX_IDENTITY_PROVIDER_UNAVAILABLE";
         const stagingDeferred = retryAllowed && value.reason === "RESTORE_FOCUS_STAGING_UNPROVEN";
-        failureMessage = stagingDeferred
+        const workspaceDeferred = retryAllowed && value.reason === "WORKSPACE_OCCUPIED";
+        failureMessage = workspaceDeferred
+            ? "Un espace de travail à restaurer est occupé. Masquez ou déplacez la fenêtre ouverte au démarrage, puis cliquez Réessayer."
+            : stagingDeferred
             ? "Restauration différée : une fenêtre qui doit rester en place empêche de préparer l’espace actif. Activez vous-même un autre espace de travail avec vos raccourcis Sway, puis cliquez Réessayer. Aucune fenêtre n’a été déplacée."
             : providerDeferred
             ? "La restauration attend le composant Firefox. Vérifiez que Firefox et l’extension Labfy sont prêts, puis cliquez Réessayer. Les fenêtres ouvertes sont conservées sans déplacement."
@@ -115,7 +119,8 @@ PanelWindow {
             ? "Restauration différée : aucun focus stable n’est prouvé. Ce dialogue ne capte plus le clavier. Activez vous-même une fenêtre ou un espace avec vos raccourcis Sway, puis cliquez Réessayer. Sinon, choisissez Nouvelle session."
             : "Impossible de restaurer complètement la session. Consultez les détails ou choisissez Nouvelle session.";
         visible = true;
-        // Détails provient uniquement de Restore Attempt V2, jamais d'un log.
+        // Une erreur de prévalidation peut arriver avant le rapport de transaction.
+        failureReason = value && typeof value.reason === "string" ? value.reason : "";
         technicalDetails = Protocol.details(value);
         if (!retryAllowed) SessionV2Service.run("restore-status", "", "", popup);
     }
@@ -174,6 +179,8 @@ PanelWindow {
                     popup.attempted = true;
                     popup.failed = true;
                     popup.failureMessage = "Une restauration précédente a été interrompue ou attend une décision. Consultez les détails ou choisissez Nouvelle session.";
+                    popup.failureReason = "";
+                    popup.technicalDetails = "";
                     SessionV2Service.run("restore-status", "", "", popup);
                 }
                 if (popup.visible) {
@@ -196,7 +203,14 @@ PanelWindow {
                 if (okay && value.status === "acknowledged") popup.visible = false;
                 else popup.fail(value);
             } else if (kind === "restore-status") {
-                popup.technicalDetails = okay ? Protocol.details(value) : "Rapport de restauration indisponible.";
+                // Le rapport doit correspondre à l’échec affiché. Un état
+                // idle (avant transaction) ne remplace jamais sa raison.
+                if (okay && value && value.status !== "idle"
+                        && (!popup.failureReason || popup.failureReason === value.reason)) {
+                    popup.technicalDetails = Protocol.details(value);
+                } else if (!popup.technicalDetails) {
+                    popup.technicalDetails = okay ? Protocol.details(value) : "Rapport de restauration indisponible.";
+                }
             }
         }
     }

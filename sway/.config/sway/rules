@@ -39,3 +39,6 @@ for_window [app_id="lardon-freecad-log"] border pixel 2
 # sans barre de titre ; client.* fournit Lavender au focus et Mocha hors focus.
 # Les transitions ultérieures sont traitées par l'abonné IPC d'opacité existant.
 for_window [floating] border pixel 2
+assign [app_id="^org[.]strawberrymusicplayer[.]strawberry$"] workspace number 10
+# Les fenêtres secondaires GTK de Parole utilisent l'identifiant du lanceur.
+assign [app_id="^(fr[.]labfy[.]ParolesStrawberry|paroles-strawberry)$"] workspace number 2

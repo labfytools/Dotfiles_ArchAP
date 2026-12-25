@@ -1,0 +1,8 @@
+[Unit]
+Description=Relais local 127.0.0.1:8888 vers SearXNG sur le serveur
+
+[Socket]
+ListenStream=127.0.0.1:8888
+
+[Install]
+WantedBy=sockets.target

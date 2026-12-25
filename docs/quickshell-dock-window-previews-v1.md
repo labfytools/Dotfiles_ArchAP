@@ -51,8 +51,9 @@ le titre et le workspace ; la sélection reste fonctionnelle.
 
 - Les favoris partagés, les séparateurs, le modèle d'applications et le menu
   QuickShell existant conservent leur format.
-- La récupération des fenêtres réutilise le snapshot IPC Sway existant,
-  sans nouvelle boucle de polling.
+- Un relevé IPC Sway réconcilie les fenêtres et leur focus au démarrage, à la
+  reconnexion et après les changements de structure. Les événements de titre
+  mettent à jour les fenêtres connues par `con_id`, même pendant un relevé.
 - La capture est limitée à la demande de l'utilisateur, et les noms des
   fenêtres ne sont pas utilisés pour décider de leur identité.
 - La couche du dock conserve `WlrKeyboardFocus.None`,

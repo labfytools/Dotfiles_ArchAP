@@ -101,17 +101,17 @@ D-Bus. La normalisation de cette unité avec une future intégration PAM doit
 1. Résoudre/activer Secret Service avec une attente bornée, puis fixer son
    propriétaire D-Bus unique pour toutes les opérations.
 2. ReadAlias(default) doit correspondre à la collection auditée ci-dessus.
-   Default absent/différent est un refus explicite. Si login existe, il doit
-   désigner la même collection. Login absent autorise le parcours manuel ; il
-   ne vaut jamais preuve de compatibilité PAM. Une installation utilisant une
-   autre collection doit faire réauditer cette constante avant intégration.
+   Default absent/différent est un refus explicite. L'alias login peut désigner
+   une collection distincte : la barrière observe et déverrouille la collection
+   default auditée. Une installation utilisant une autre collection default
+   doit faire réauditer cette constante avant intégration.
 3. Lire org.freedesktop.Secret.Collection.Locked par Properties.Get. READY
    exige un vrai booléen false, avec propriétaire inchangé.
 4. Un clic Déverrouiller appelle Service.Unlock. S'il retourne un Prompt,
    s'abonner à Completed **avant** Prompt(""). Le window-id vide présente un
    prompt non parenté, sans prétendre à un handle X11/Wayland inexistant.
 5. Garder la connexion vivante, attendre Completed non annulé, puis relire
-   alias/propriétaire/Locked. Une fin de prompt avec Locked=true refuse READY.
+   l'alias default, le propriétaire et Locked. Avec Locked=true, READY est refusé.
 6. Limites : connexion/auth D-Bus 2 s, appels individuels au plus 2 s, budget
    de lecture 8 s, opération interactive 90 s, nettoyage Dismiss au plus 1 s,
    puis relecture avec budget 8 s. Un timeout n'autorise rien. Un mot de passe

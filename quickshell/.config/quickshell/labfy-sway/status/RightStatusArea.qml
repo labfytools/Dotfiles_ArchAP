@@ -49,6 +49,10 @@ Row {
             service: area.hyprwhsprService
             authenticationActive: area.barWindow.authenticationActive
         }
+        HyprwhsprPowerButton {
+            service: area.hyprwhsprService
+            authenticationActive: area.barWindow.authenticationActive
+        }
         BluetoothIndicator { adapter: area.adapter; onActivated: area.openPageRequested(2) }
         BatteryIndicator { id: batteryIndicator; onActivated: area.openPageRequested(5) }
         ScrollIcon {

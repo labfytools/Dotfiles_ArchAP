@@ -68,3 +68,29 @@ assert.equal(dockModel.moveTarget(['a.desktop','b.desktop','c.desktop'],'b.deskt
 assert.equal(dockModel.moveTarget(['a.desktop','b.desktop','c.desktop'],'a.desktop',-1),null);
 assert.equal(dockModel.moveTarget(['a.desktop','b.desktop','c.desktop'],'c.desktop',1),null);
 console.log('Dock state, separators and window models: PASS');
+
+// Window-title storms must not mutate the identity model or invalidate clicks.
+const slots = [];
+const operations = [];
+const slotModel = {
+    get count() { return slots.length; },
+    get(i) { return slots[i]; },
+    remove(i) { operations.push('remove'); slots.splice(i,1); },
+    insert(i,row) { operations.push('insert'); slots.splice(i,0,row); },
+    move(from,to,count) { operations.push('move'); slots.splice(to,0,...slots.splice(from,count)); }
+};
+dockModel.syncIds(slotModel,[{id:'a'},{id:'b'}]);
+const [slotA,slotB]=slots;
+operations.length=0;
+for (let i=0;i<300;++i)
+    dockModel.syncIds(slotModel,[{id:'a',windows:[{title:String(i)}]},{id:'b'}]);
+assert.deepEqual(operations,[]);
+assert.equal(slots[0],slotA);
+assert.equal(slots[1],slotB);
+dockModel.syncIds(slotModel,[{id:'b'},{id:'a'},{id:'c'}]);
+assert.equal(slots[0],slotB);
+assert.equal(slots[1],slotA);
+dockModel.syncIds(slotModel,[{id:'a'},{id:'c'}]);
+assert.equal(slots[0],slotA);
+assert.equal(slots.length,2);
+console.log('Stable dock identities during title storms: PASS');

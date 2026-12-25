@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Proton VPN
+Exec=/home/fy59/.local/bin/labfy-proton-vpn
+TryExec=/home/fy59/.local/bin/labfy-proton-vpn
+Terminal=false
+Type=Application
+Icon=proton-vpn-logo
+StartupWMClass=protonvpn-app
+Comment=Proton VPN GUI client
+Categories=Network;

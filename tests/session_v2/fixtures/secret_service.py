@@ -7,7 +7,7 @@ mode = sys.argv[1]
 root = '/org/freedesktop/secrets'
 collection = root + '/collection/Default_5fkeyring'
 prompt = root + '/prompt/test'
-locked = mode != 'ready'
+locked = mode not in ('ready', 'login-different-ready')
 xml = '''<node>
 <interface name="org.freedesktop.Secret.Service">
  <method name="ReadAlias"><arg type="s" direction="in"/><arg type="o" direction="out"/></method>
@@ -34,9 +34,13 @@ def method(bus, sender, path, interface, name, args, invocation):
         value = collection if alias == 'default' else '/'
         if mode == 'missing': value = '/'
         if mode == 'different' and alias == 'default': value = root + '/collection/other'
-        if mode == 'login-different' and alias == 'login': value = root + '/collection/login'
+        if mode in ('login-different', 'login-different-ready') and alias == 'login':
+            value = root + '/collection/login'
         invocation.return_value(GLib.Variant('(o)', (value,)))
     elif name == 'Unlock':
+        if args.unpack()[0] != [collection]:
+            invocation.return_dbus_error('org.freedesktop.Secret.Error.Failed', 'Unexpected unlock target')
+            return
         print('UNLOCK', flush=True)
         if mode == 'immediate':
             locked = False

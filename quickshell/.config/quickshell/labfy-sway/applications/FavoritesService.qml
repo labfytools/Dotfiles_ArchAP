@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import "ApplicationsModel.js" as Model
 import "WindowModel.js" as Windows
+import "../windows/WindowTitles.js" as WindowTitles
 
 Singleton {
     id: service
@@ -73,15 +74,29 @@ Singleton {
             }
         }
     }
-    // CONTRACT: one native event subscription for all outputs. Reconcile on
-    // connect and after bursts; dirty preserves events received during a query.
+    // CONTRACT: one Sway event subscription for all outputs. Reconcile
+    // membership, order and focus after structural changes. Title events
+    // carry the full new value and do not require a process or a tree query.
     property bool dirty: false
-    function refreshWindows() { dirty = true; if (!snapshot.running) settle.restart(); }
+    property var snapshotTitles: new Map()
+    function defaultTitle() { return "Fenêtre"; }
+    function refreshWindows() {
+        dirty = true;
+        if (!snapshot.running && !settle.running) settle.start();
+    }
+    function handleWindowEvent(data) {
+        let update = null;
+        try { update = WindowTitles.fromEvent(JSON.parse(data)); }
+        catch (error) { console.warn("Événement fenêtre Sway illisible :", error); }
+        if (!update) { refreshWindows(); return; }
+        if (snapshot.running && !WindowTitles.record(snapshotTitles, update)) dirty = true;
+        windows = WindowTitles.apply(windows, new Map([[update.id, update.title]]), defaultTitle);
+    }
     Process {
         id: subscription
-        command: ["swaymsg", "-m", "-t", "subscribe", '["window","workspace","output"]']
+        command: ["swaymsg", "-r", "-m", "-t", "subscribe", '["window","workspace","output"]']
         running: true
-        stdout: SplitParser { onRead: data => service.refreshWindows() }
+        stdout: SplitParser { onRead: data => service.handleWindowEvent(data) }
         onStarted: service.refreshWindows()
         onExited: { service.windows = []; reconnectEvents.restart(); }
     }
@@ -89,7 +104,15 @@ Singleton {
     // socket loss in the private-compositor test. This one owned process has
     // a single restart deadline; there is no steady-state window polling.
     Timer { id: reconnectEvents; interval: 1500; onTriggered: subscription.running = true }
-    Timer { id: settle; interval: 60; onTriggered: { service.dirty = false; snapshot.running = true; } }
+    Timer {
+        id: settle
+        interval: 60
+        onTriggered: {
+            service.dirty = false;
+            service.snapshotTitles.clear();
+            snapshot.running = true;
+        }
+    }
     Timer { id: retrySnapshot; interval: 1500; onTriggered: service.refreshWindows() }
     Process {
         id: snapshot
@@ -97,10 +120,15 @@ Singleton {
         stdout: StdioCollector { id: snapshotReply; waitForEnd: true }
         onExited: (code, status) => {
             if (code === 0) {
-                try { service.windows = JSON.parse(snapshotReply.text).windows; }
+                try {
+                    const rows = JSON.parse(snapshotReply.text).windows;
+                    // Preserve titles received while the independent snapshot was in flight.
+                    service.windows = WindowTitles.apply(rows, service.snapshotTitles, service.defaultTitle);
+                }
                 catch (_) { service.windows = []; }
             } else { service.windows = []; retrySnapshot.restart(); }
-            if (service.dirty) settle.restart();
+            service.snapshotTitles.clear();
+            if (service.dirty) service.refreshWindows();
         }
     }
     Component.onCompleted: refreshWindows()
