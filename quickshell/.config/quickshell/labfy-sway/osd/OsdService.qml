@@ -73,7 +73,7 @@ Item {
         if (!screen || panelShows(kind)) return;
         // INVARIANT: une seule carte et une seule échéance courante ; un ancien
         // callback ne peut fermer une génération plus récente.
-        card = Observation.nextCard(card, kind, percent, muted, screen, now);
+        card = Observation.nextCard(card, kind, percent, muted, screen);
         expiry.restart();
     }
     onAuthenticationActiveChanged: if (authenticationActive) {
@@ -87,7 +87,7 @@ Item {
         repeat: false
         property int generation: 0
         onTriggered: {
-            if (Observation.expire(service.card, generation, Date.now())) service.card = null;
+            if (Observation.expire(service.card, generation)) service.card = null;
         }
         function restart() {
             generation = service.card.generation;

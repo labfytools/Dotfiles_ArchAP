@@ -15,13 +15,15 @@ function observe(previous, identity, available, raw, muted) {
         volumeChanged: volumeChanged, muteChanged: muteChanged };
 }
 
-function nextCard(card, kind, value, muted, screen, now) {
-    return { kind: kind, value: value, muted: muted, screen: screen, deadline: now + 1500,
+function nextCard(card, kind, value, muted, screen) {
+    return { kind: kind, value: value, muted: muted, screen: screen,
         generation: card ? card.generation + 1 : 1 };
 }
 
-function expire(card, generation, now) {
-    return !!card && card.generation === generation && now >= card.deadline;
+// WHY: seule la génération compte. Comparer aussi l'horloge murale laissait la
+// carte affichée quand la minuterie sonnait quelques millisecondes en avance.
+function expire(card, generation) {
+    return !!card && card.generation === generation;
 }
 
 function screenForEvent(screens, focusedName, origin, kind, now) {

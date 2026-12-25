@@ -33,15 +33,14 @@ result = model.observe(result.state, sink, true, 0.57, false);
 assert.equal(result.changed, false); // Reconnexion : nouvelle référence.
 
 const screen = { name: "sortie-test" };
-let card = model.nextCard(null, "volume", 57, false, screen, 0);
-card = model.nextCard(card, "volume", 58, false, screen, 500);
-assert.equal(card.deadline, 2000);
-assert.equal(model.expire(card, 1, 1500), false);
-card = model.nextCard(card, "brightness", 42, false, screen, 800);
+let card = model.nextCard(null, "volume", 57, false, screen);
+card = model.nextCard(card, "volume", 58, false, screen);
+assert.equal(model.expire(card, 1), false); // Ancien timer.
+card = model.nextCard(card, "brightness", 42, false, screen);
 assert.equal(card.kind, "brightness");
-assert.equal(model.expire(card, 2, 2000), false); // Ancien timer.
-assert.equal(model.expire(card, 3, 2299), false);
-assert.equal(model.expire(card, 3, 2300), true);
+assert.equal(model.expire(card, 2), false); // Ancien timer.
+assert.equal(model.expire(card, 3), true); // Même si la minuterie est en avance.
+assert.equal(model.expire(null, 3), false);
 const other = { name: "autre-sortie" };
 assert.equal(model.screenForEvent([screen, other], other.name, null, "volume", 0), other);
 assert.equal(model.screenForEvent([screen, other], other.name,
