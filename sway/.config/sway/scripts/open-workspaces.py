@@ -17,7 +17,7 @@ import urllib.request
 # (workspace, adresse, titre attendu de la fenêtre)
 PAGES = (
     (1, "http://carstio.local/", r"\bCarstio\b"),
-    (2, "http://compta.local/#flo_demo", r"^(.* - )?Flo Méca( [-—] Mozilla Firefox)?$"),
+    (2, "http://compta.local/#flo_demo", r"^(.* - )?Flo Méca( [-—] .*)?$"),
     (3, "https://flo-meca.fr/", r"Mécanicien à domicile"),
 )
 # Les conteneurs Podman et le réseau peuvent démarrer après Sway.
