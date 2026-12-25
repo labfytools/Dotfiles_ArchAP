@@ -5,7 +5,7 @@
   "keyboard_device_names": [
     "AT Translated Set 2 keyboard"
   ],
-  "model": "large-v3",
+  "model": "large-v3-turbo",
   "language": "fr",
   "transcription_backend": "vulkan",
   "start_sound_volume": 0.5,
