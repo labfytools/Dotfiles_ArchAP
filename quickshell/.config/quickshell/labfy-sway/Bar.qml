@@ -48,6 +48,24 @@ PanelWindow {
         }
     }
 
+    // CONTRACT: seule liste des panneaux transitoires de la barre. `except`
+    // nomme celui que l'appelant ouvre. Une bascule calcule son état avant
+    // l'appel, et tout nouveau panneau s'ajoute ici, pas chez les appelants.
+    function closeTransients(except) {
+        if (except !== "monitor") closeMonitor();
+        if (except !== "applications") closeApplications();
+        if (except !== "overview") closeOverview();
+        if (except !== "clipboard") closeClipboard();
+        if (except !== "controlCenter") controlCenter.visible = false;
+        if (except !== "dateCenter") dateCenter.requestClose();
+        if (except !== "windowMenu") windowStrip.closeMenu();
+        if (except !== "removableMedia") rightStatusArea.closeRemovableMedia();
+        if (except !== "printing") rightStatusArea.closePrinting();
+        if (except !== "photoBackup") rightStatusArea.closePhotoBackup();
+        if (except !== "updates") rightStatusArea.closeUpdates();
+        if (except !== "drawer") closeDrawer();
+    }
+
     // CONTRACT: one ShellRoot collector owns all outputs; this bar only owns
     // the transient popup on its own screen.
     function closeMonitor() {
@@ -56,10 +74,7 @@ PanelWindow {
     function toggleMonitor() {
         if (authenticationActive) return;
         if (monitorService.activeOutput === screen.name) { closeMonitor(); return; }
-        closeApplications(); closeOverview(); closeClipboard();
-        controlCenter.visible = false; dateCenter.requestClose();
-        windowStrip.closeMenu(); rightStatusArea.closeRemovableMedia();
-        rightStatusArea.closePrinting(); rightStatusArea.closePhotoBackup(); rightStatusArea.closeUpdates(); closeDrawer();
+        closeTransients("monitor");
         monitorService.open(screen.name);
     }
     Connections {
@@ -180,33 +195,12 @@ PanelWindow {
     Connections {
         target: bar.applicationCoordinator
         function onAuthenticationOpening() {
-            bar.closeMonitor();
-            bar.closeApplications();
             // INVARIANT: no Overview screenshot may contain the auth surface.
             if (overviewLoader.item) overviewLoader.item.cancelCaptures();
-            bar.closeOverview();
-            bar.closeClipboard();
-            controlCenter.visible = false;
-            dateCenter.requestClose();
-            windowStrip.closeMenu();
-            rightStatusArea.closeRemovableMedia();
-            rightStatusArea.closePrinting();
-            rightStatusArea.closePhotoBackup();
-            rightStatusArea.closeUpdates();
-            bar.closeDrawer();
+            bar.closeTransients("");
         }
         function onApplicationsOpening(output) {
-            bar.closeMonitor();
-            bar.closeOverview();
-            bar.closeClipboard();
-            controlCenter.visible = false;
-            dateCenter.requestClose();
-            windowStrip.closeMenu();
-            rightStatusArea.closeRemovableMedia();
-            rightStatusArea.closePrinting();
-            rightStatusArea.closePhotoBackup();
-            rightStatusArea.closeUpdates();
-            bar.closeDrawer();
+            bar.closeTransients("applications");
         }
     }
     IpcHandler {
@@ -245,21 +239,12 @@ PanelWindow {
     }
     // CONTRACT: clic et IPC suivent la même exclusion que les panneaux de barre.
     function toggleClipboard() {
-        closeMonitor();
         if (authenticationActive) return false;
         if (clipboardLoader.active) {
+            closeMonitor();
             closeClipboard();
         } else {
-            closeApplications();
-            closeOverview();
-            controlCenter.visible = false;
-            dateCenter.requestClose();
-            windowStrip.closeMenu();
-            rightStatusArea.closeRemovableMedia();
-            rightStatusArea.closePrinting();
-            rightStatusArea.closePhotoBackup();
-            rightStatusArea.closeUpdates();
-            bar.closeDrawer();
+            closeTransients("clipboard");
             clipboardLoader.active = true;
         }
         return true;
@@ -273,20 +258,10 @@ PanelWindow {
         return true;
     }
     function openOverview() {
-        closeMonitor();
         if (authenticationActive || lockCaptureGuard) return false;
         // INVARIANT: deux ouvertures ne créent ni une seconde capture ni une fermeture.
         if (overviewRequested || overviewLoader.active) return true;
-        closeApplications();
-        closeClipboard();
-        controlCenter.visible = false;
-        dateCenter.requestClose();
-        windowStrip.closeMenu();
-        rightStatusArea.closeRemovableMedia();
-        rightStatusArea.closePrinting();
-        rightStatusArea.closePhotoBackup();
-        rightStatusArea.closeUpdates();
-        bar.closeDrawer();
+        closeTransients("overview");
         overviewRequested = true;
         overviewLoader.active = true;
         return true;
@@ -343,16 +318,9 @@ PanelWindow {
     IpcHandler {
         target: "appearanceUi-" + bar.screen.name
         function openPage(page: string): bool {
-            bar.closeMonitor();
             if (bar.authenticationActive) return false;
             if (controlCenter.pages[page] === undefined) return false;
-            bar.closeApplications();
-            bar.closeClipboard();
-            dateCenter.requestClose();
-            windowStrip.closeMenu();
-            rightStatusArea.closePrinting();
-            rightStatusArea.closePhotoBackup();
-            rightStatusArea.closeUpdates();
+            bar.closeTransients("controlCenter");
             controlCenter.openPage(page);
             controlCenter.visible = true;
             return true;
@@ -363,15 +331,8 @@ PanelWindow {
             bar.toggleDateCenter(); return true;
         }
         function openWindowMenu(): bool {
-            bar.closeMonitor();
             if (bar.authenticationActive) return false;
-            bar.closeApplications();
-            bar.closeClipboard();
-            controlCenter.visible = false;
-            dateCenter.requestClose();
-            rightStatusArea.closePrinting();
-            rightStatusArea.closePhotoBackup();
-            rightStatusArea.closeUpdates();
+            bar.closeTransients("windowMenu");
             return windowStrip.openActiveMenu();
         }
     }
@@ -416,10 +377,7 @@ PanelWindow {
     function toggleUpdates() {
         if (authenticationActive) return false;
         const opening = !rightStatusArea.updatesOpen;
-        closeMonitor(); closeApplications(); closeOverview(); closeClipboard();
-        controlCenter.visible = false; dateCenter.requestClose(); windowStrip.closeMenu();
-        rightStatusArea.closeRemovableMedia(); rightStatusArea.closePrinting();
-        rightStatusArea.closePhotoBackup(); closeDrawer();
+        closeTransients("updates");
         rightStatusArea.setUpdatesOpen(opening);
         return true;
     }
@@ -435,19 +393,9 @@ PanelWindow {
 
     // Le bouton de sauvegarde utilise la même exclusion que les autres popups.
     function togglePhotoBackup() {
-        closeMonitor();
         if (authenticationActive || !rightStatusArea.photoBackupVisible) return false;
         const opening = !rightStatusArea.photoBackupOpen;
-        closeApplications();
-        closeOverview();
-        closeClipboard();
-        controlCenter.visible = false;
-        dateCenter.requestClose();
-        windowStrip.closeMenu();
-        rightStatusArea.closeRemovableMedia();
-        rightStatusArea.closePrinting();
-        bar.closeDrawer();
-        rightStatusArea.closeUpdates();
+        closeTransients("photoBackup");
         rightStatusArea.setPhotoBackupOpen(opening);
         return true;
     }
@@ -464,37 +412,11 @@ PanelWindow {
 
     // CONTRACT: toute la capsule centrale partage le même popup et la même exclusion XOR.
     function toggleDateCenter() {
-        closeMonitor();
         if (authenticationActive) return;
         const opening = !dateCenter.visible && !dateCenter.opening;
-        closeApplications();
-        closeOverview();
-        closeClipboard();
-        controlCenter.visible = false;
-        windowStrip.closeMenu();
-        rightStatusArea.closeRemovableMedia();
-        rightStatusArea.closePrinting();
-        rightStatusArea.closePhotoBackup();
-        rightStatusArea.closeUpdates();
-        bar.closeDrawer();
+        closeTransients("dateCenter");
         if (opening) dateCenter.requestOpen();
         else dateCenter.requestClose();
-    }
-
-    // CONTRACT: le tiroir prend le focus clavier sur une seule sortie et
-    // libère tous les autres panneaux transitoires avant son ouverture.
-    function prepareDrawer() {
-        closeMonitor();
-        closeApplications();
-        closeOverview();
-        closeClipboard();
-        controlCenter.visible = false;
-        dateCenter.requestClose();
-        windowStrip.closeMenu();
-        rightStatusArea.closeRemovableMedia();
-        rightStatusArea.closePrinting();
-        rightStatusArea.closePhotoBackup();
-        rightStatusArea.closeUpdates();
     }
 
     Item {
@@ -568,7 +490,9 @@ PanelWindow {
             barWindow: bar
             output: bar.screen.name
             authenticationActive: bar.authenticationActive
-            onOpened: bar.prepareDrawer()
+            // CONTRACT: le tiroir prend le focus clavier sur une seule sortie et
+            // libère tous les autres panneaux transitoires avant son ouverture.
+            onOpened: bar.closeTransients("drawer")
         }
 
         Workspaces {
@@ -598,19 +522,7 @@ PanelWindow {
             anchors.leftMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             maxWidth: Math.max(0, leftArea.width - x - 8)
-            onMenuOpened: {
-                bar.closeMonitor();
-                bar.closeApplications();
-                bar.closeOverview();
-                bar.closeClipboard();
-                controlCenter.visible = false;
-                dateCenter.requestClose();
-                rightStatusArea.closeRemovableMedia();
-                rightStatusArea.closePrinting();
-                rightStatusArea.closePhotoBackup();
-                rightStatusArea.closeUpdates();
-                bar.closeDrawer();
-            }
+            onMenuOpened: bar.closeTransients("windowMenu")
         }
     }
 
@@ -659,66 +571,26 @@ PanelWindow {
             keepAwakeController: bar.keepAwakeController
             clipboardOpen: clipboardLoader.active && !!clipboardLoader.item && !clipboardLoader.item.closing
             onOpenPageRequested: page => {
-                bar.closeMonitor();
-                bar.closeApplications();
-                bar.closeOverview();
-                bar.closeClipboard();
-                dateCenter.requestClose();
-                windowStrip.closeMenu();
-                rightStatusArea.closeRemovableMedia();
-                rightStatusArea.closePrinting();
-                rightStatusArea.closePhotoBackup();
-                rightStatusArea.closeUpdates();
-                bar.closeDrawer();
+                bar.closeTransients("controlCenter");
                 controlCenter.currentPage = page;
                 controlCenter.visible = true;
             }
             onToggleControlCenterRequested: {
-                bar.closeMonitor();
-                bar.closeApplications();
-                bar.closeOverview();
                 const opening = !controlCenter.visible;
-                bar.closeClipboard();
-                dateCenter.requestClose();
-                windowStrip.closeMenu();
-                rightStatusArea.closeRemovableMedia();
-                rightStatusArea.closePrinting();
-                rightStatusArea.closePhotoBackup();
-                rightStatusArea.closeUpdates();
-                bar.closeDrawer();
+                bar.closeTransients("controlCenter");
                 controlCenter.currentPage = 0;
                 controlCenter.visible = opening;
             }
             onToggleRemovableMediaRequested: {
-                bar.closeMonitor();
-                bar.closeApplications();
-                bar.closeOverview();
                 const opening = !rightStatusArea.removableMediaOpen;
-                bar.closeClipboard();
-                controlCenter.visible = false;
-                dateCenter.requestClose();
-                windowStrip.closeMenu();
-                rightStatusArea.closePrinting();
-                rightStatusArea.closePhotoBackup();
-                rightStatusArea.closeUpdates();
+                bar.closeTransients("removableMedia");
                 rightStatusArea.setRemovableMediaOpen(opening);
-                bar.closeDrawer();
             }
             onToggleUpdatesRequested: bar.toggleUpdates()
             onTogglePrintingRequested: {
-                bar.closeMonitor();
                 if (bar.authenticationActive) return;
                 const opening = !rightStatusArea.printingOpen;
-                bar.closeApplications();
-                bar.closeOverview();
-                bar.closeClipboard();
-                controlCenter.visible = false;
-                dateCenter.requestClose();
-                windowStrip.closeMenu();
-                rightStatusArea.closeRemovableMedia();
-                rightStatusArea.closePhotoBackup();
-                rightStatusArea.closeUpdates();
-                bar.closeDrawer();
+                bar.closeTransients("printing");
                 rightStatusArea.setPrintingOpen(opening);
             }
             onTogglePhotoBackupRequested: bar.togglePhotoBackup()
