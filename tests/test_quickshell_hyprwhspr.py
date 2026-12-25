@@ -69,7 +69,9 @@ ShellRoot {
     HyprwhsprService { id: backend }
     FileView { id: mode; path: "FOLDER/mode" }
     FileView { id: visual; path: "FOLDER/runtime/hyprwhspr/visualizer_state" }
+    FileView { id: marker; path: "FOLDER/runtime/hyprwhspr/recording_status" }
     property int step: 0
+    property int markedAt: 0
     property int ticks: 0
     function check(ok, message) {
         if (!ok) { console.error("FAIL " + message); Qt.exit(1); }
@@ -78,12 +80,15 @@ ShellRoot {
     Timer {
         interval: 100; running: true; repeat: true
         onTriggered: {
-            if (++ticks > 200) { console.error("FAIL deadline at step " + step); Qt.exit(1); }
+            if (++ticks > 300) { console.error("FAIL deadline at step " + step); Qt.exit(1); }
             if (backend.phase !== "" || backend.commandBusy) return;
             if (step === 0) {
                 check(backend.state === "INITIAL", "initial state");
-                setMode("recording"); backend.refresh();
+                check("INITIAL" !== "idle" || backend.pollInterval === 5000, "idle cadence");
+                // Keyboard start: only the runtime marker changes, no refresh call.
+                setMode("recording"); marker.setText("true"); markedAt = ticks;
             } else if (step === 1) {
+                if (backend.state !== "recording" && ticks - markedAt < 20) return;
                 check(backend.state === "recording", "external recording");
                 setMode("idle"); backend.refresh();
             } else if (step === 2) {
@@ -163,7 +168,7 @@ ShellRoot {
             env = dict(os.environ, PATH=f'{p}:/usr/bin', DICTATION_FIXTURE=str(p),
                        QT_QPA_PLATFORM='offscreen', XDG_RUNTIME_DIR=str(p/'runtime'))
             result = subprocess.run([QS, '-p', str(p), '--no-color'], env=env,
-                                    capture_output=True, text=True, timeout=25)
+                                    capture_output=True, text=True, timeout=35)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn('PASS backend transitions', result.stdout + result.stderr)
             self.assertEqual((p/'toggles').read_text().splitlines(), ['toggle', 'toggle'])

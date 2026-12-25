@@ -42,8 +42,10 @@ Scope {
     readonly property string tooltip: unitState !== "on" || state === "starting" || state === "stopping"
         ? powerTooltip : recordError || (state === "error" ? "Erreur de transcription Hyprwhspr" : state === "recording"
         ? "Dictée en cours" : state === "processing" ? "Transcription en cours" : "Dictée inactive")
+    // WHY: au repos, recording_status signale aussitôt une dictée lancée au
+    // clavier. La relecture lente ne couvre que les changements du service.
     readonly property int pollInterval: state === "recording" || state === "processing"
-        || state === "starting" || state === "stopping" ? 400 : 1000
+        || state === "starting" || state === "stopping" ? 400 : 5000
 
     // INVARIANT: every bar shares this single command queue. A click stays
     // locked through the confirming read; external changes are polled as well.
@@ -171,8 +173,9 @@ Scope {
         onExited: (code, status) => service.completed(code, output.text.trim())
     }
     FileView {
-        // Native change notification accelerates keyboard/automatic stops.
-        // Polling is still required for missing/recreated files and service loss.
+        id: recordingMarker
+        // Native change notification reports keyboard starts and stops, also
+        // when the file is recreated. Polling still covers service loss.
         path: Quickshell.env("XDG_RUNTIME_DIR") ? Quickshell.env("XDG_RUNTIME_DIR")
             + "/hyprwhspr/recording_status" : ""
         watchChanges: true
@@ -207,6 +210,10 @@ Scope {
         onTriggered: {
             if (visualizer.path !== "")
                 visualizer.reload();
+            // WHY: la surveillance ne prend pas si le dossier hyprwhspr
+            // n'existait pas encore ; une relecture la réarme.
+            if (!recordingMarker.loaded)
+                recordingMarker.reload();
             service.refresh();
         }
     }
