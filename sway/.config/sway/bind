@@ -27,7 +27,8 @@ bindsym $mod+q exec ~/.local/bin/sway-close
 floating_modifier $mod normal
 
 # Exit sway (logs you out of your Wayland session)
-bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+# CONTRACT: UWSM possède la session ; `uwsm stop` arrête aussi ses services.
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Quitter la session Sway ?' -B 'Oui, quitter' 'uwsm stop'
 
 
 ###############################################
@@ -190,7 +191,8 @@ bindsym $mod+r mode "resize"
 # Special keys to adjust volume via PulseAudio
 bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
 bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+# WHY: pactl n'a pas de plafond ; wpctl -l 1 arrête la touche à 100 %.
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 \@DEFAULT_AUDIO_SINK@ 5%+
 bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
     
 # Special keys to adjust brightness via brightnessctl
@@ -225,12 +227,9 @@ bindsym $mod+Alt+p exec proton-pass
 bindsym $mod+Alt+t exec ~/.local/bin/thunderbird-proton
 bindsym $mod+Alt+y exec kitty -- sh -c "yazi" 
 bindsym $mod+Alt+v exec ~/.config/sway/scripts/clipboard-quickshell
-bindsym $mod+Alt+c exec --no-startup-id kitty --app-id=lardon-freecad-log --title="Lardon · FreeCAD autopush" --directory=/home/fy59/Documents/Lardon /home/fy59/Documents/Lardon/tools/lardon-freecad-launcher
 bindsym $mod+Alt+s exec sqlitebrowser
-bindsym $mod+Alt+e exec sh -c 'cd /home/fy59/Documents/Investigations/Template/labfy-investigation && exec ./labfy-investigation'
 bindsym $mod+Alt+n exec ~/.local/bin/nextcloud-sync
 bindsym $mod+Alt+w exec "/usr/lib/firefox/firefox" "-taskbar-tab" "fcd72ebe-94c5-4209-b3f6-bbaa7784cded" "-new-window" "https://web.whatsapp.com/" "-container" "0"
-bindsym $mod+c exec codex-desktop
 
 ###############################################
 #

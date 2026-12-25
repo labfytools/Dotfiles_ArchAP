@@ -33,8 +33,11 @@
         gsettings set $gnome-schema icon-theme 'Tela-circle-blue'
     }
 
+# Même curseur pour Sway et les applications GTK.
 set $cursor_theme Bibata-Modern-Classic
 set $cursor_size 24
+exec_always gsettings set $gnome-schema cursor-theme $cursor_theme
+exec_always gsettings set $gnome-schema cursor-size $cursor_size
 
 seat seat0 xcursor_theme $cursor_theme $cursor_size
 

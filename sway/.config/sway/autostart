@@ -16,7 +16,6 @@ exec python3 ~/.config/sway/scripts/inactive-windows-transparency.py --opacity $
 # Règles d'assignation automatique
 # =================================================
 
-assign [app_id="org.strawberrymusicplayer.strawberry"] workspace 10
 # VMware passe par XWayland : sa fenêtre porte une classe, pas d'app_id.
 assign [class="(?i)^vmware$"] workspace number 4
 
