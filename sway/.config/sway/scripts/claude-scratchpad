@@ -5,11 +5,25 @@
 # WHY: une règle for_window rangerait aussi les fenêtres ouvertes plus tard à la
 # main. Le script ne vise que la première fenêtre du lancement qu'il a fait.
 
+readonly SIZE='75ppt 80ppt'
 readonly CRITERIA='app_id="^com[.]anthropic[.]Claude$"'
 
 first_window() {
     swaymsg -t get_tree -r |
         jq -r 'first(.. | objects | select(.app_id? == "com.anthropic.Claude") | .id) // empty'
+}
+
+# WHY: Claude mémorise sa taille et la réapplique après coup ; une fenêtre
+# flottante affichée est donc redimensionnée et centrée à chaque fois.
+fit() {
+    swaymsg -t get_tree -r |
+        jq -e 'any(.. | objects; .app_id? == "com.anthropic.Claude" and .type == "floating_con" and .visible)' >/dev/null &&
+        swaymsg -q "[$CRITERIA] resize set $SIZE, move position center"
+}
+
+show() {
+    swaymsg -q "[$CRITERIA] scratchpad show" 2>/dev/null || swaymsg -q "[$CRITERIA] focus"
+    fit || true
 }
 
 start() {
@@ -22,7 +36,9 @@ start() {
     for _ in {1..2400}; do
         id=$(first_window)
         if [[ -n $id ]]; then
-            swaymsg -q "[con_id=$id] floating enable, resize set 80ppt 85ppt, move position center, move scratchpad"
+            # Laisser Claude restaurer sa taille avant d'imposer la nôtre.
+            sleep 3
+            swaymsg -q "[con_id=$id] floating enable, resize set $SIZE, move position center, move scratchpad"
             return
         fi
         sleep 0.25
@@ -33,8 +49,8 @@ start() {
 if [[ ${1-} == --start ]]; then
     start
 elif [[ -z $(first_window) ]]; then
-    start && swaymsg -q "[$CRITERIA] scratchpad show"
+    start && show
 else
     # Ouverte à la main, la fenêtre n'est pas dans le scratchpad : la montrer suffit.
-    swaymsg -q "[$CRITERIA] scratchpad show" 2>/dev/null || swaymsg -q "[$CRITERIA] focus"
+    show
 fi
