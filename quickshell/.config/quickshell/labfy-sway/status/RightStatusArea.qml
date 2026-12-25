@@ -13,7 +13,7 @@ Row {
     required property bool clipboardOpen
     required property var audioBrightnessController
     required property var keepAwakeController
-    signal openPageRequested(int page)
+    signal openPageRequested(string page)
     signal toggleControlCenterRequested()
     signal toggleRemovableMediaRequested()
     signal toggleUpdatesRequested()
@@ -44,7 +44,7 @@ Row {
     Row {
         spacing: 6
         height: 26
-        NetworkIndicator { wifiDevice: area.wifiDevice; onActivated: area.openPageRequested(1) }
+        NetworkIndicator { wifiDevice: area.wifiDevice; onActivated: area.openPageRequested("wifi") }
         HyprwhsprIndicator {
             service: area.hyprwhsprService
             authenticationActive: area.barWindow.authenticationActive
@@ -53,8 +53,8 @@ Row {
             service: area.hyprwhsprService
             authenticationActive: area.barWindow.authenticationActive
         }
-        BluetoothIndicator { adapter: area.adapter; onActivated: area.openPageRequested(2) }
-        BatteryIndicator { id: batteryIndicator; onActivated: area.openPageRequested(5) }
+        BluetoothIndicator { adapter: area.adapter; onActivated: area.openPageRequested("bluetooth") }
+        BatteryIndicator { id: batteryIndicator; onActivated: area.openPageRequested("battery") }
         ScrollIcon {
             glyph: area.audioBrightnessController.volumeMuted ? "󰝟" : "󰕾"
             glyphColor: Theme[StatusColorRoles.volume(
@@ -65,7 +65,7 @@ Row {
             percent: area.audioBrightnessController.volumePercent
             available: area.audioBrightnessController.volumeAvailable
             clickable: true
-            onActivated: area.openPageRequested(13)
+            onActivated: area.openPageRequested("audio")
             onAdjusted: steps => {
                 area.adjustedFromBar("volume");
                 area.audioBrightnessController.adjustVolume(steps);
@@ -97,7 +97,7 @@ Row {
             automaticActive: area.keepAwakeController.applicationRequestCount > 0
             remainingSeconds: area.keepAwakeController.keepAwakeRemainingSeconds
             unlimited: area.keepAwakeController.keepAwakeMinutes === 0
-            onActivated: area.openPageRequested(14)
+            onActivated: area.openPageRequested("keepAwake")
         }
         UpdatesIndicator {
             id: updatesIndicator

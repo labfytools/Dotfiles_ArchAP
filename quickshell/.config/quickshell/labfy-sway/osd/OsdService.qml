@@ -49,7 +49,7 @@ Item {
     }
     function setPanel(screen, visible, page) {
         const next = Object.assign({}, panels);
-        if (screen) next[screen.name] = visible ? page : -1;
+        if (screen) next[screen.name] = visible ? page : "";
         panels = next;
     }
     function panelShows(kind) {

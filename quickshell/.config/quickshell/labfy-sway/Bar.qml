@@ -572,13 +572,13 @@ PanelWindow {
             clipboardOpen: clipboardLoader.active && !!clipboardLoader.item && !clipboardLoader.item.closing
             onOpenPageRequested: page => {
                 bar.closeTransients("controlCenter");
-                controlCenter.currentPage = page;
+                controlCenter.openPage(page);
                 controlCenter.visible = true;
             }
             onToggleControlCenterRequested: {
                 const opening = !controlCenter.visible;
                 bar.closeTransients("controlCenter");
-                controlCenter.currentPage = 0;
+                controlCenter.openPage("main");
                 controlCenter.visible = opening;
             }
             onToggleRemovableMediaRequested: {

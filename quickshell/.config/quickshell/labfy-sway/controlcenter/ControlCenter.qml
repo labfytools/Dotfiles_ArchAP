@@ -13,14 +13,14 @@ PopupWindow {
 
     required property var barWindow
     required property var keepAwakeController
-    // CONTRACT: ces indices suivent l'ordre des enfants du StackLayout ; tout
-    // routage passe par ces noms.
+    // CONTRACT: ces indices suivent l'ordre des enfants du StackLayout et ne
+    // servent qu'à lui ; partout ailleurs, une page est désignée par son nom.
     readonly property var pages: ({ main: 0, wifi: 1, bluetooth: 2, session: 3,
         confirmation: 4, battery: 5, appearance: 6, wallpaper: 7, theme: 8,
         nightLight: 9, sunMode: 10, locationTime: 11, avatar: 12,
         audio: 13, keepAwake: 14, RGB_KEYBOARD: 15 })
-    property int currentPage: pages.main
-    function openPage(name) { if (pages[name] !== undefined) currentPage = pages[name]; }
+    property string currentPage: "main"
+    function openPage(name) { if (pages[name] !== undefined) currentPage = name; }
     signal thresholdApplied()
     // CONTRACT: la barre appelle les mêmes instances que les curseurs du
     // panneau ; les valeurs affichées restent celles des backends observés.
@@ -94,15 +94,15 @@ PopupWindow {
     anchor.gravity: Edges.Bottom | Edges.Right
 
     implicitWidth: 400
-    implicitHeight: currentPage === 0 ? mainPage.implicitHeight + 32
-        : currentPage === 3 ? sessionPage.implicitHeight + 32
-        : currentPage === 4 ? confirmationPage.implicitHeight + 32
-        : currentPage === 5 ? batteryPage.implicitHeight + 32
-        : currentPage === pages.wallpaper ? 550
-        : currentPage === pages.appearance ? 610
-        : currentPage === pages.locationTime ? 650
-        : currentPage === pages.RGB_KEYBOARD ? 610
-        : currentPage === pages.audio ? 620 : 440
+    implicitHeight: currentPage === "main" ? mainPage.implicitHeight + 32
+        : currentPage === "session" ? sessionPage.implicitHeight + 32
+        : currentPage === "confirmation" ? confirmationPage.implicitHeight + 32
+        : currentPage === "battery" ? batteryPage.implicitHeight + 32
+        : currentPage === "wallpaper" ? 550
+        : currentPage === "appearance" ? 610
+        : currentPage === "locationTime" ? 650
+        : currentPage === "RGB_KEYBOARD" ? 610
+        : currentPage === "audio" ? 620 : 440
     visible: false
     // CONTRACT: PopupWindow n'applique un changement de grabFocus qu'après
     // fermeture/réouverture ; le prendre dès MAIN garde le clavier disponible
@@ -127,7 +127,7 @@ PopupWindow {
         StackLayout {
             anchors.fill: parent
             anchors.margins: 16
-            currentIndex: popup.currentPage
+            currentIndex: popup.pages[popup.currentPage]
 
             Column {
                 id: mainPage
@@ -230,7 +230,7 @@ PopupWindow {
             WifiPage {
                 id: wifiPage
                 wifiDevice: popup.wifiDevice
-                activePage: popup.visible && popup.currentPage === 1
+                activePage: popup.visible && popup.currentPage === "wifi"
                 onBackRequested: popup.openPage("main")
             }
 
@@ -238,7 +238,7 @@ PopupWindow {
                 id: bluetoothPage
                 onFileChooserRequested: popup.visible = false
                 adapter: popup.adapter
-                activePage: popup.visible && popup.currentPage === 2
+                activePage: popup.visible && popup.currentPage === "bluetooth"
                 onBackRequested: popup.openPage("main")
             }
 
@@ -265,7 +265,7 @@ PopupWindow {
 
             BatterySettings {
                 id: batteryPage
-                activePage: popup.visible && popup.currentPage === 5
+                activePage: popup.visible && popup.currentPage === "battery"
                 onBackRequested: popup.openPage("main")
                 onThresholdApplied: popup.thresholdApplied()
             }
@@ -281,7 +281,7 @@ PopupWindow {
             }
 
             WallpaperPage {
-                activePage: popup.visible && popup.currentPage === popup.pages.wallpaper
+                activePage: popup.visible && popup.currentPage === "wallpaper"
                 onBackRequested: popup.openPage("appearance")
             }
 
@@ -298,21 +298,21 @@ PopupWindow {
                 onBackRequested: popup.openPage("appearance")
             }
             AvatarPage {
-                activePage: popup.visible && popup.currentPage === popup.pages.avatar
+                activePage: popup.visible && popup.currentPage === "avatar"
                 onBackRequested: popup.openPage("appearance")
             }
             AudioMixerPage {
-                activePage: popup.visible && popup.currentPage === popup.pages.audio
+                activePage: popup.visible && popup.currentPage === "audio"
                 volumeControl: volumeSlider
                 onBackRequested: popup.openPage("main")
             }
-            // Les pages suivantes sont aussi ouvertes par indice depuis la barre et l'OSD.
+            // Les pages suivantes sont aussi ouvertes par leur nom depuis la barre.
             KeepAwakePage {
                 controller: popup.keepAwakeController
                 onBackRequested: popup.openPage("main")
             }
             RgbKeyboardPage {
-                activePage: popup.visible && popup.currentPage === popup.pages.RGB_KEYBOARD
+                activePage: popup.visible && popup.currentPage === "RGB_KEYBOARD"
                 onBackRequested: popup.openPage("main")
             }
         }

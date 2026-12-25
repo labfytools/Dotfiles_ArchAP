@@ -31,6 +31,6 @@ function screenForEvent(screens, focusedName, origin, kind, now) {
 }
 
 function pageShows(kind, page) {
-    return kind === "brightness" ? page === 0
-        : kind === "microphone" ? page === 13 : page === 0 || page === 13;
+    return kind === "brightness" ? page === "main"
+        : kind === "microphone" ? page === "audio" : page === "main" || page === "audio";
 }
