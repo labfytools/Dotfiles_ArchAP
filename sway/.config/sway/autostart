@@ -32,6 +32,8 @@ exec ~/.local/bin/vmware-on-demand
 exec kitty --app-id=scratchpad-terminal -o remember_window_size=no -o initial_window_width=1600 -o initial_window_height=1000
 # Scratchpad : Claude, Mod+Alt+a pour l'afficher.
 exec ~/.config/sway/scripts/claude-scratchpad --start
+# Workspace 9 : Thunderbird, via le lanceur qui gère Proton Bridge.
+exec ~/.local/bin/thunderbird-proton
 # Workspace 10
 exec strawberry
 exec autotiling

@@ -46,3 +46,6 @@ for_window [floating] border pixel 2
 assign [app_id="^org[.]strawberrymusicplayer[.]strawberry$"] workspace number 10
 # Les fenêtres secondaires GTK de Parole utilisent l'identifiant du lanceur.
 assign [app_id="^(fr[.]labfy[.]ParolesStrawberry|paroles-strawberry)$"] workspace number 2
+
+# Fenêtre principale de Thunderbird sur le workspace 9.
+for_window [app_id="^org[.]mozilla[.]Thunderbird$" title="Mozilla Thunderbird$"] move container to workspace number 9
