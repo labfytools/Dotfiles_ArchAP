@@ -1,5 +1,8 @@
 # QuickShell Dock — points de fenêtres et vignettes Wayland (11 novembre 2026)
 
+> Note du 26 décembre 2026 : la restauration de session a été retirée (commit 0040306a).
+> Les passages qui en parlent décrivent l'ancien état.
+
 ## Comportement
 
 Chaque application de la rangée du dock affiche autant de points sous son icône

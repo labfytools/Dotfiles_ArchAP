@@ -1,5 +1,8 @@
 # Labfy Greeter GTK4 V1
 
+> Note du 26 décembre 2026 : la restauration de session a été retirée (commit 0040306a).
+> Les passages qui en parlent décrivent l'ancien état.
+
 La récupération de connexion Mosaic + QuickShell V2 est préparée séparément,
 sans installation : voir [LOGIN_RECOVERY_V2.md](LOGIN_RECOVERY_V2.md). Le runtime
 du sélecteur V1 est conservé ; le greeter installé reste l'ancienne version.

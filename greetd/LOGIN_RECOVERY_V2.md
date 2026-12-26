@@ -1,5 +1,8 @@
 # Connexion Labfy / Mosaic / QuickShell — V2
 
+> Note du 26 décembre 2026 : la restauration de session a été retirée (commit 0040306a).
+> Les passages qui en parlent décrivent l'ancien état.
+
 État du lot : **READY_FOR_EXPLICIT_INSTALL_APPROVAL**. Aucune installation ni
 activation. Ce document complète la V1 de [SESSION_SELECTOR](SESSION_SELECTOR.md)
 et conserve sa recette historique. Le greeter installé utilise encore

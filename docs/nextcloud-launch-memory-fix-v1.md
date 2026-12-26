@@ -1,5 +1,8 @@
 # Nextcloud : lancement corrigé et consommation mémoire réduite
 
+> Note du 26 décembre 2026 : la restauration de session a été retirée (commit 0040306a).
+> Les passages qui en parlent décrivent l'ancien état.
+
 Date de validation : 27 octobre 2026, heure locale Europe/Paris.
 
 ## Résultat

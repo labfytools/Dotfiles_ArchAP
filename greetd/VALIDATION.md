@@ -1,5 +1,8 @@
 # Recette Labfy Greeter GTK4 V1
 
+> Note du 26 décembre 2026 : la restauration de session a été retirée (commit 0040306a).
+> Les passages qui en parlent décrivent l'ancien état.
+
 ## Complément V2 — 15 octobre 2026
 
 Voir [LOGIN_RECOVERY_V2.md](LOGIN_RECOVERY_V2.md) : 21 tests greeter avec GTK et

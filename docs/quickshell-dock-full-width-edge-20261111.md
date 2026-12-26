@@ -1,5 +1,8 @@
 # QuickShell Dock — full-width bottom edge activation (2026-11-11)
 
+> Note du 26 décembre 2026 : la restauration de session a été retirée (commit 0040306a).
+> Les passages qui en parlent décrivent l'ancien état.
+
 ## Report and root cause
 
 The centered QuickShell Dock used a layer-shell `PanelWindow` whose width
