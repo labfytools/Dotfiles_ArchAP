@@ -10,9 +10,9 @@ Singleton {
     readonly property var flavors: ["latte", "frappe", "macchiato", "mocha"]
     readonly property var accents: ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach", "yellow", "green", "teal", "sky", "sapphire", "blue", "lavender"]
     readonly property string defaultWallpaper: "/usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png"
-    readonly property string wallpaperBackend: (Quickshell.env("HOME") || "/home/fy59") + "/.local/bin/wallpaper-manager.py"
-    readonly property string nightLightBackend: (Quickshell.env("HOME") || "/home/fy59") + "/.local/bin/night-light-manager.py"
-    readonly property string locationBackend: (Quickshell.env("HOME") || "/home/fy59") + "/.local/bin/location-time-manager.py"
+    readonly property string wallpaperBackend: (Quickshell.env("HOME") || "") + "/.local/bin/wallpaper-manager.py"
+    readonly property string nightLightBackend: (Quickshell.env("HOME") || "") + "/.local/bin/night-light-manager.py"
+    readonly property string locationBackend: (Quickshell.env("HOME") || "") + "/.local/bin/location-time-manager.py"
     property string effectiveTimezone: ""
     property bool solarScheduleConfigured: false
     property string activeLocationName: ""
@@ -83,7 +83,7 @@ Singleton {
     // adopte exactement la révision persistée sans décision locale de thème.
     Process {
         id: startupReader
-        command: ["python", appearance.wallpaperBackend, "status"]
+        command: ["python3", appearance.wallpaperBackend, "status"]
         running: true
         stdout: StdioCollector { id: startupOutput; waitForEnd: true }
         stderr: StdioCollector { id: startupError; waitForEnd: true }
@@ -164,7 +164,7 @@ Singleton {
     }
     Process {
         id: nightStartup
-        command: ["python", appearance.nightLightBackend, "reconcile"]
+        command: ["python3", appearance.nightLightBackend, "reconcile"]
         running: false
         stdout: StdioCollector { id: nightStartupOutput; waitForEnd: true }
         stderr: StdioCollector { id: nightStartupError; waitForEnd: true }
@@ -197,7 +197,7 @@ Singleton {
         if (nightLightBusy || appearanceBusy || locationBusy) return false;
         nightLightBusy = true;
         nightLightError = "";
-        nightWriter.command = ["python", nightLightBackend].concat(args);
+        nightWriter.command = ["python3", nightLightBackend].concat(args);
         nightWriter.running = true;
         return true;
     }
@@ -214,7 +214,7 @@ Singleton {
     // solaires et les lieux enregistrés résident dans preferences.json.
     Process {
         id: locationReader
-        command: ["python", appearance.locationBackend, "status"]
+        command: ["python3", appearance.locationBackend, "status"]
         running: true
         stdout: StdioCollector { id: locationStatusOutput; waitForEnd: true }
         stderr: StdioCollector { id: locationStatusError; waitForEnd: true }
@@ -230,7 +230,7 @@ Singleton {
     }
     Process {
         id: locationListReader
-        command: ["python", appearance.locationBackend, "list"]
+        command: ["python3", appearance.locationBackend, "list"]
         running: true
         stdout: StdioCollector { id: locationListOutput; waitForEnd: true }
         onExited: (code, status) => {
@@ -274,7 +274,7 @@ Singleton {
         if (locationBusy || nightLightBusy || appearanceBusy || nightStartup.running) return false;
         locationBusy = true;
         locationError = "";
-        locationWriter.command = ["python", locationBackend].concat(args);
+        locationWriter.command = ["python3", locationBackend].concat(args);
         locationWriter.running = true;
         return true;
     }
@@ -317,7 +317,7 @@ Singleton {
         appearanceBusy = true;
         wallpaperApplying = applyingWallpaper;
         operationKind = applyingWallpaper ? "wallpaper" : "theme";
-        wallpaperWriter.command = ["python", wallpaperBackend].concat(args);
+        wallpaperWriter.command = ["python3", wallpaperBackend].concat(args);
         wallpaperWriter.running = true;
         return true;
     }

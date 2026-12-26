@@ -24,18 +24,18 @@ Item {
         selectionValid = false;
         if (validationProcess.running) validationProcess.running = false;
         if (selected) {
-            validationProcess.command = ["python", backend, "validate", selected.path];
+            validationProcess.command = ["python3", backend, "validate", selected.path];
             validationProcess.running = true;
         }
     }
 
     function start() {
-        currentProcess.command = ["python", backend, "current"];
+        currentProcess.command = ["python3", backend, "current"];
         currentProcess.running = true;
         refreshCurrent();
     }
     function refreshCurrent() {
-        currentImage.command = ["python", backend, "thumbnail", AppearanceController.effectiveWallpaper];
+        currentImage.command = ["python3", backend, "thumbnail", AppearanceController.effectiveWallpaper];
         currentImage.running = true;
     }
     function scan(reset) {
@@ -43,13 +43,13 @@ Item {
         if (reset) { items = []; selected = null; nextPage = 0; hasMore = false; }
         if (scanProcess.running) scanProcess.running = false;
         scanning = true;
-        scanProcess.command = ["python", backend, "scan", directory, "--page", String(nextPage)];
+        scanProcess.command = ["python3", backend, "scan", directory, "--page", String(nextPage)];
         scanProcess.running = true;
     }
     function changeDirectory(url) {
         // CONTRACT: le picker ne sélectionne ni n'applique de wallpaper.
         if (scanProcess.running) scanProcess.running = false;
-        directoryProcess.command = ["python", backend, "set-directory", url.toString()];
+        directoryProcess.command = ["python3", backend, "set-directory", url.toString()];
         directoryProcess.running = true;
     }
     function move(step) {
