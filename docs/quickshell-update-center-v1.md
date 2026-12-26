@@ -49,32 +49,21 @@ uniquement avant le premier chargement ou pendant l’ouverture du popup ; aucun
 nouveau timer ni démon n’est ajouté. Les processus de maintenance et d’actualités
 sont ponctuels et asynchrones, lancés à l’ouverture.
 
-## Installation interactive et aperçu
+## Fenêtre de mise à jour
 
-« Mettre à jour le système » demande une confirmation dans QuickShell, puis ouvre
-Kitty avec `bin/update-terminal.py`. L’app_id dédié `labfy-update-center` cible
-une règle dans `sway/.config/sway/rules` : fenêtre flottante, centrée, 65 % de la
-largeur et 60 % de la hauteur de la sortie active. Installation et aperçu partagent
-ce placement ; les autres fenêtres Kitty conservent leur comportement. Le terminal présente l’opération et exige la
-saisie exacte de `METTRE A JOUR`. L’opération complète est `yay -Syu --confirm`,
-avec les options de yay 13 suivantes :
+Depuis le 26 décembre 2026, « Tout mettre à jour » lance `bin/update-gui.py`
+(GTK 4 / libadwaita) dans une unité utilisateur transitoire, pour que pacman
+survive à un redémarrage de Quick Shell. La fenêtre demande le mot de passe,
+le vérifie avec sudo, puis montre la progression et la sortie de `yay -Syu`.
+`bin/update-askpass` le transmet uniquement aux sudo lancés par ce yay, par une
+socket privée ; il n'est ni écrit sur disque ni placé dans les arguments.
 
-- `--sudoloop=false` : aucune boucle de maintien de sudo ;
-- `--cleanafter=false` : pas de nettoyage automatique des sources par Labfy ;
-- `--useask=false` : pas d’acceptation automatique des conflits ;
-- `--askremovemake` : question avant suppression des dépendances de compilation ;
-- `--noanswerclean --noanswerdiff --noansweredit --noanswerupgrade` : pas de réponses
-  préenregistrées aux menus.
+Par défaut aucune question n'est posée (`--noconfirm`) : un conflit de paquets
+arrête l'opération, et **les PKGBUILD AUR ne sont pas relus**. L'interrupteur
+« Me poser les questions » rétablit les confirmations et les diffs, auxquels on
+répond dans la fenêtre. La fenêtre refuse de se fermer pendant l'opération.
 
-Les options sont limitées à cette invocation et ne sont pas sauvegardées. Le
-terminal affiche le code de sortie, demande au service existant de revérifier,
-puis attend Entrée. Après une erreur, il rappelle de terminer la mise à jour
-complète avant toute autre installation. Les décisions interactives de yay et la
-lecture des PKGBUILD restent à la charge de l’utilisateur.
-
-« Aperçu Kitty » utilise `--dry-run` : aucune commande de paquets ni actualisation
-n’est exécutée. Les tests de la branche affirmative interceptent tous les appels
-au gestionnaire de paquets. Aucune installation réelle ne fait partie des tests.
+`update-gui.py --simulate` montre la fenêtre sans sudo ni yay.
 
 ## Maintenance en lecture seule
 

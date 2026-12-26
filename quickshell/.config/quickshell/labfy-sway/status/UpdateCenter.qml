@@ -16,12 +16,11 @@ PopupWindow {
     // admission flags reject two clicks delivered in the same turn.
     property bool refreshPending: false
     property bool terminalPending: false
-    property bool confirming: false
     property string actionError: ""
     property var maintenance: ({history: [], files: [], failed: [], errors: [], reboot: ""})
     property var news: ({items: []})
     readonly property string backend: Qt.resolvedUrl("../bin/check-updates.py").toString().replace("file://", "")
-    readonly property string terminalBackend: Qt.resolvedUrl("../bin/update-terminal.py").toString().replace("file://", "")
+    readonly property string updater: Qt.resolvedUrl("../bin/update-gui.py").toString().replace("file://", "")
     property double tick: Date.now()
     readonly property bool staleCheck: Boolean(center.updateState.checking) && (!center.updateState.checkStarted || tick - new Date(center.updateState.checkStarted).getTime() > 270000)
     readonly property bool checking: refreshPending || refreshProcess.running || (Boolean(center.updateState.checking) && !staleCheck)
@@ -39,7 +38,6 @@ PopupWindow {
     // CONTRACT: grab is fixed before mapping; outside click and Escape close the popup.
     grabFocus: true
     onVisibleChanged: {
-        confirming = false;
         tick = Date.now();
         if (visible) {
             if (!maintenanceProcess.running) maintenanceProcess.running = true;
@@ -52,13 +50,12 @@ PopupWindow {
         refreshPending = true;
         refreshProcess.running = true;
     }
-    function terminal(preview) {
-        if (terminalPending || checking || (!preview && !confirming)) return;
-        confirming = false;
-        // CONTRACT: direct argv, never a shell, package name or remote command.
-        // The dedicated app_id selects only this terminal for the Sway floating rule.
-        terminalProcess.command = ["kitty", "--class", "labfy-update-center", "--title", "Labfy Update Center", "python3", "-B", terminalBackend];
-        if (preview) terminalProcess.command = terminalProcess.command.concat(["--dry-run"]);
+    function install(simulate) {
+        if (terminalPending || checking) return;
+        // CONTRACT: argv direct, sans shell ni nom de paquet. L'unité transitoire
+        // garde pacman en vie si Quick Shell redémarre pendant la mise à jour.
+        const argv = ["systemd-run", "--user", "--collect", "--quiet", "python3", "-B", updater];
+        terminalProcess.command = simulate ? argv.concat(["--simulate"]) : argv;
         terminalPending = true;
         terminalProcess.running = true;
         visible = false;
@@ -78,7 +75,7 @@ PopupWindow {
         onExited: (code, status) => {
             center.terminalPending = false;
             indicator.reload();
-            if (code !== 0) center.actionError = "Terminal terminé avec le code " + code;
+            if (code !== 0) center.actionError = "La fenêtre de mise à jour n’a pas démarré (code " + code + ").";
         }
     }
     Process {
@@ -197,27 +194,12 @@ PopupWindow {
             }
             UpdateNote { visible: !!center.actionError; color: Theme.red; text: center.actionError }
 
-            Row {
-                visible: !center.confirming
-                width: parent.width; spacing: 8
-                UpdateAction {
-                    width: parent.width - previewButton.width - 8
-                    primary: center.updateState.totalUpdates > 0
-                    icon: center.glyph(0xF01DA); text: "Tout mettre à jour"
-                    enabled: !center.checking && !center.terminalPending
-                    onClicked: center.confirming = true
-                }
-                UpdateAction { id: previewButton; icon: center.glyph(0xF0208); text: "Aperçu"; enabled: !center.checking && !center.terminalPending; onClicked: center.terminal(true) }
-            }
-            UpdateCard {
-                visible: center.confirming
-                border.color: Theme.yellow
-                UpdateNote { color: Theme.foreground; font.pixelSize: 12; text: "Mise à jour complète Arch + AUR dans Kitty, avec une seconde confirmation dans le terminal. Lisez d’abord les annonces Arch." }
-                Row {
-                    spacing: 8
-                    UpdateAction { primary: true; text: "Ouvrir le terminal"; onClicked: center.terminal(false) }
-                    UpdateAction { text: "Annuler"; color: Theme.surface1; onClicked: center.confirming = false }
-                }
+            UpdateAction {
+                width: parent.width
+                primary: center.updateState.totalUpdates > 0
+                icon: center.glyph(0xF01DA); text: "Tout mettre à jour"
+                enabled: !center.checking && !center.terminalPending
+                onClicked: center.install(false)
             }
 
             TabBar {

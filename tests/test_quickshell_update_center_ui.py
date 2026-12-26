@@ -31,7 +31,7 @@ if name=='python3':
     if sys.argv[-1]=='maintenance': print(json.dumps(dict(time='fixture',history=['transaction completed'],files=['/etc/test.pacnew'],failed=[],errors=[],reboot='Unknown')))
     elif sys.argv[-1]=='news': print(json.dumps(dict(items=[dict(title='Manual intervention required',date='today',link='https://archlinux.org/news/test/',manual=True)])))
 '''
-            for name in ('python3', 'kitty', 'systemctl'):
+            for name in ('python3', 'systemd-run', 'systemctl'):
                 (p/name).write_text(tool)
                 (p/name).chmod(0o755)
             qml = '''import QtQuick
@@ -83,7 +83,7 @@ ShellRoot {
                 check(center.staleCheck && !center.checking, 'interrupted check recoverable');
                 center.visible = false;
             } else if (step === 9) { check(!center.visible, 'popup closes'); center.visible = true; }
-            else if (step === 10) { check(center.visible, 'popup reopens'); center.terminal(true); }
+            else if (step === 10) { check(center.visible, 'popup reopens'); center.install(true); }
             else { console.info('PASS update popup states'); Qt.quit(); }
             step++;
         }
@@ -100,10 +100,10 @@ ShellRoot {
             self.assertNotIn('ReferenceError', logs)
             self.assertNotIn('TypeError', logs)
             commands = [json.loads(line) for line in (p/'commands').read_text().splitlines()]
-            terminals = [cmd for cmd in commands if cmd[0] == 'kitty']
-            self.assertEqual(len(terminals), 1, logs)
-            self.assertEqual(terminals[0][-1], '--dry-run')
-            self.assertEqual(terminals[0][1:3], ['--class', 'labfy-update-center'])
+            updaters = [cmd for cmd in commands if cmd[0] == 'systemd-run']
+            self.assertEqual(len(updaters), 1, logs)
+            self.assertEqual(updaters[0][-1], '--simulate')
+            self.assertTrue(updaters[0][-2].endswith('/bin/update-gui.py'))
             refreshes = [cmd for cmd in commands if cmd == ['systemctl', '--user', 'start', 'labfy-quickshell-updates.service']]
             self.assertEqual(len(refreshes), 1)
 

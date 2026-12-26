@@ -21,7 +21,6 @@ def load(name, path):
 
 
 updates = load("quickshell_updates", BASE / "bin/check-updates.py")
-terminal = load("quickshell_update_terminal", BASE / "bin/update-terminal.py")
 
 
 class CollectorTests(unittest.TestCase):
@@ -143,29 +142,6 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(result["errors"])
         self.assertTrue(result["history"])
         self.assertTrue(result["reboot"])
-
-
-class TerminalTests(unittest.TestCase):
-    def test_preview_never_installs(self):
-        with mock.patch.object(terminal.sys, "argv", ["terminal", "--dry-run"]), mock.patch("builtins.input", return_value=""), mock.patch.object(terminal.subprocess, "call") as call, mock.patch.object(terminal.subprocess, "run") as run, mock.patch("sys.stdout", new_callable=io.StringIO):
-            self.assertEqual(terminal.main(), 0)
-            call.assert_not_called()
-            run.assert_not_called()
-
-    def test_declined_confirmation_never_installs(self):
-        with mock.patch.object(terminal.sys, "argv", ["terminal"]), mock.patch.object(terminal.sys.stdin, "isatty", return_value=True), mock.patch.object(terminal.os, "geteuid", return_value=1000), mock.patch.object(terminal.shutil, "which", return_value="/usr/bin/yay"), mock.patch("builtins.input", return_value="non"), mock.patch.object(terminal.subprocess, "call") as call, mock.patch("sys.stdout", new_callable=io.StringIO):
-            self.assertEqual(terminal.main(), 0)
-            call.assert_not_called()
-
-    def test_confirmed_argv_with_fake_process_only(self):
-        # Even the affirmative branch is intercepted: no real package manager is run.
-        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(os.environ, XDG_RUNTIME_DIR=folder), mock.patch.object(terminal.sys, "argv", ["terminal"]), mock.patch.object(terminal.sys.stdin, "isatty", return_value=True), mock.patch.object(terminal.os, "geteuid", return_value=1000), mock.patch.object(terminal.shutil, "which", return_value="/usr/bin/yay"), mock.patch("builtins.input", side_effect=["METTRE A JOUR", ""]), mock.patch.object(terminal.subprocess, "call", return_value=0) as call, mock.patch.object(terminal.subprocess, "run") as run, mock.patch("sys.stdout", new_callable=io.StringIO):
-            self.assertEqual(terminal.main(), 0)
-            argv = call.call_args.args[0]
-            self.assertEqual(argv[:3], ["yay", "-Syu", "--confirm"])
-            self.assertIn("--sudoloop=false", argv)
-            self.assertNotIn("--noconfirm", argv)
-            run.assert_called_once()
 
 
 if __name__ == "__main__":
