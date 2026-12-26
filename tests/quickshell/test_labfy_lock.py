@@ -19,6 +19,8 @@ WRAPPER = ROOT / "bin/.local/bin/labfy-lock"
 class LockLifecycleTests(unittest.TestCase):
     def test_refuses_second_lock(self):
         with Lab() as lab:
+            # Le lockscreen testé est celui du dépôt, pas un dossier vide.
+            lab.env["XDG_CONFIG_HOME"] = str(ROOT / "quickshell/.config")
             # CONTRACT: un autre processus détient déjà WlSessionLock ; le
             # wrapper ne doit pas déclarer sa propre acquisition secure.
             lab.env["LABFY_LOCK_GENERATION"] = "foreign"
@@ -39,6 +41,8 @@ class LockLifecycleTests(unittest.TestCase):
 
     def test_concurrent_secure_and_crash_reacquisition(self):
         with Lab() as lab:
+            # Le lockscreen testé est celui du dépôt, pas un dossier vide.
+            lab.env["XDG_CONFIG_HOME"] = str(ROOT / "quickshell/.config")
             first = subprocess.Popen([str(WRAPPER)], env=lab.env,
                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             second = subprocess.Popen([str(WRAPPER)], env=lab.env,

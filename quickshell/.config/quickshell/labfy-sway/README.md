@@ -376,3 +376,8 @@ personnalisée, intensité HID et retour explicite au **Mode ASUS**, via le CLI 
 Labfy RGB sans privilège. Un clic sur une pastille applique la couleur ; les réglages personnalisés gardent leur validation explicite.
 La [documentation RGB](controlcenter/RGB_KEYBOARD.md) distingue l'historique
 commandé de l'état matériel et décrit l'option de restauration, désactivée par défaut.
+
+## Tous les tests
+
+Depuis la racine du dépôt : `tools/check.sh`, ou `tools/check.sh --headless`
+pour ajouter les tests qui démarrent un Sway privé.
