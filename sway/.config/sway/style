@@ -30,7 +30,7 @@
     exec_always {
         gsettings set $gnome-schema font-name 'jetbrains mono nerd font 12'
         gsettings set $gnome-schema color-scheme 'prefer-dark'
-        gsettings set $gnome-schema icon-theme 'Tela-circle-blue'
+        gsettings set $gnome-schema icon-theme 'Tela-circle-catppuccin-lavender'
     }
 
 # Même curseur pour Sway et les applications GTK.
