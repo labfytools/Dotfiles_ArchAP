@@ -60,6 +60,9 @@ PopupWindow {
     ]
     readonly property var wifiDevice: Networking.devices.values.find(device => device.type === DeviceType.Wifi) || null
     readonly property var adapter: Bluetooth.defaultAdapter
+    // WHY: ce singleton restaure la couleur au démarrage et publie l'IPC
+    // rgbKeyboard. Sa page n'étant plus créée d'office, c'est ici qu'il est chargé.
+    readonly property var rgbService: RgbKeyboardService
 
     // Une nouvelle ouverture recommence sur MAIN ; les pages libèrent leurs scans à la fermeture.
     onVisibleChanged: if (!visible) {
@@ -95,9 +98,9 @@ PopupWindow {
 
     implicitWidth: 400
     implicitHeight: currentPage === "main" ? mainPage.implicitHeight + 32
-        : currentPage === "session" ? sessionPage.implicitHeight + 32
-        : currentPage === "confirmation" ? confirmationPage.implicitHeight + 32
-        : currentPage === "battery" ? batteryPage.implicitHeight + 32
+        : currentPage === "session" ? sessionLoader.implicitHeight + 32
+        : currentPage === "confirmation" ? confirmationLoader.implicitHeight + 32
+        : currentPage === "battery" ? batteryLoader.implicitHeight + 32
         : currentPage === "wallpaper" ? 550
         : currentPage === "appearance" ? 610
         : currentPage === "locationTime" ? 650
@@ -227,93 +230,136 @@ PopupWindow {
                 }
             }
 
-            WifiPage {
-                id: wifiPage
-                wifiDevice: popup.wifiDevice
-                activePage: popup.visible && popup.currentPage === "wifi"
-                onBackRequested: popup.openPage("main")
-            }
-
-            BluetoothPage {
-                id: bluetoothPage
-                onFileChooserRequested: popup.visible = false
-                adapter: popup.adapter
-                activePage: popup.visible && popup.currentPage === "bluetooth"
-                onBackRequested: popup.openPage("main")
-            }
-
-            SessionPage {
-                id: sessionPage
-                actions: popup.sessionActions
-                onBackRequested: popup.openPage("main")
-                onActionRequested: id => popup.requestSessionAction(id)
-            }
-
-            ConfirmAction {
-                id: confirmationPage
-                actionInfo: popup.pendingAction || ({ id: "", label: "", confirmTitle: "",
-                    description: "", accent: Theme.foreground })
-                onCancelled: {
-                    sessionExitGate.cancel();
-                    popup.openPage("session");
-                }
-                onConfirmed: id => {
-                    if (popup.pendingAction && popup.pendingAction.id === id)
-                        popup.confirmSessionAction(id);
+            LazyPage {
+                wanted: popup.currentPage === "wifi"
+                sourceComponent: WifiPage {
+                    wifiDevice: popup.wifiDevice
+                    activePage: popup.visible && popup.currentPage === "wifi"
+                    onBackRequested: popup.openPage("main")
                 }
             }
 
-            BatterySettings {
-                id: batteryPage
-                activePage: popup.visible && popup.currentPage === "battery"
-                onBackRequested: popup.openPage("main")
-                onThresholdApplied: popup.thresholdApplied()
+            LazyPage {
+                wanted: popup.currentPage === "bluetooth"
+                sourceComponent: BluetoothPage {
+                    onFileChooserRequested: popup.visible = false
+                    adapter: popup.adapter
+                    activePage: popup.visible && popup.currentPage === "bluetooth"
+                    onBackRequested: popup.openPage("main")
+                }
             }
 
-            AppearancePage {
-                onBackRequested: popup.openPage("main")
-                onWallpaperRequested: popup.openPage("wallpaper")
-                onThemeRequested: popup.openPage("theme")
-                onNightLightRequested: popup.openPage("nightLight")
-                onSunModeRequested: popup.openPage("sunMode")
-                onLocationTimeRequested: popup.openPage("locationTime")
-                onAvatarRequested: popup.openPage("avatar")
+            LazyPage {
+                id: sessionLoader
+                wanted: popup.currentPage === "session"
+                sourceComponent: SessionPage {
+                    actions: popup.sessionActions
+                    onBackRequested: popup.openPage("main")
+                    onActionRequested: id => popup.requestSessionAction(id)
+                }
             }
 
-            WallpaperPage {
-                activePage: popup.visible && popup.currentPage === "wallpaper"
-                onBackRequested: popup.openPage("appearance")
+            LazyPage {
+                id: confirmationLoader
+                wanted: popup.currentPage === "confirmation"
+                sourceComponent: ConfirmAction {
+                    actionInfo: popup.pendingAction || ({ id: "", label: "", confirmTitle: "",
+                        description: "", accent: Theme.foreground })
+                    onCancelled: {
+                        sessionExitGate.cancel();
+                        popup.openPage("session");
+                    }
+                    onConfirmed: id => {
+                        if (popup.pendingAction && popup.pendingAction.id === id)
+                            popup.confirmSessionAction(id);
+                    }
+                }
             }
 
-            ThemePage {
-                onBackRequested: popup.openPage("appearance")
+            LazyPage {
+                id: batteryLoader
+                wanted: popup.currentPage === "battery"
+                sourceComponent: BatterySettings {
+                    activePage: popup.visible && popup.currentPage === "battery"
+                    onBackRequested: popup.openPage("main")
+                    onThresholdApplied: popup.thresholdApplied()
+                }
             }
-            NightLightPage {
-                onBackRequested: popup.openPage("appearance")
+
+            LazyPage {
+                wanted: popup.currentPage === "appearance"
+                sourceComponent: AppearancePage {
+                    onBackRequested: popup.openPage("main")
+                    onWallpaperRequested: popup.openPage("wallpaper")
+                    onThemeRequested: popup.openPage("theme")
+                    onNightLightRequested: popup.openPage("nightLight")
+                    onSunModeRequested: popup.openPage("sunMode")
+                    onLocationTimeRequested: popup.openPage("locationTime")
+                    onAvatarRequested: popup.openPage("avatar")
+                }
             }
-            SunModePage {
-                onBackRequested: popup.openPage("appearance")
+
+            LazyPage {
+                wanted: popup.currentPage === "wallpaper"
+                sourceComponent: WallpaperPage {
+                    activePage: popup.visible && popup.currentPage === "wallpaper"
+                    onBackRequested: popup.openPage("appearance")
+                }
             }
-            LocationTimePage {
-                onBackRequested: popup.openPage("appearance")
+
+            LazyPage {
+                wanted: popup.currentPage === "theme"
+                sourceComponent: ThemePage {
+                    onBackRequested: popup.openPage("appearance")
+                }
             }
-            AvatarPage {
-                activePage: popup.visible && popup.currentPage === "avatar"
-                onBackRequested: popup.openPage("appearance")
+            LazyPage {
+                wanted: popup.currentPage === "nightLight"
+                sourceComponent: NightLightPage {
+                    onBackRequested: popup.openPage("appearance")
+                }
             }
-            AudioMixerPage {
-                activePage: popup.visible && popup.currentPage === "audio"
-                volumeControl: volumeSlider
-                onBackRequested: popup.openPage("main")
+            LazyPage {
+                wanted: popup.currentPage === "sunMode"
+                sourceComponent: SunModePage {
+                    onBackRequested: popup.openPage("appearance")
+                }
+            }
+            LazyPage {
+                wanted: popup.currentPage === "locationTime"
+                sourceComponent: LocationTimePage {
+                    onBackRequested: popup.openPage("appearance")
+                }
+            }
+            LazyPage {
+                wanted: popup.currentPage === "avatar"
+                sourceComponent: AvatarPage {
+                    activePage: popup.visible && popup.currentPage === "avatar"
+                    onBackRequested: popup.openPage("appearance")
+                }
+            }
+            LazyPage {
+                wanted: popup.currentPage === "audio"
+                sourceComponent: AudioMixerPage {
+                    activePage: popup.visible && popup.currentPage === "audio"
+                    volumeControl: volumeSlider
+                    onBackRequested: popup.openPage("main")
+                }
             }
             // Les pages suivantes sont aussi ouvertes par leur nom depuis la barre.
-            KeepAwakePage {
-                controller: popup.keepAwakeController
-                onBackRequested: popup.openPage("main")
+            LazyPage {
+                wanted: popup.currentPage === "keepAwake"
+                sourceComponent: KeepAwakePage {
+                    controller: popup.keepAwakeController
+                    onBackRequested: popup.openPage("main")
+                }
             }
-            RgbKeyboardPage {
-                activePage: popup.visible && popup.currentPage === "RGB_KEYBOARD"
-                onBackRequested: popup.openPage("main")
+            LazyPage {
+                wanted: popup.currentPage === "RGB_KEYBOARD"
+                sourceComponent: RgbKeyboardPage {
+                    activePage: popup.visible && popup.currentPage === "RGB_KEYBOARD"
+                    onBackRequested: popup.openPage("main")
+                }
             }
         }
     }
