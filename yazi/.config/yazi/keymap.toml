@@ -9,6 +9,7 @@ prepend_keymap = [
 	{ on = "<F4>", run = "plugin preview-layout hide", desc = "Masquer ou réafficher l’aperçu" },
 	{ on = "<F5>", run = "plugin trash-actions open", desc = "Ouvrir la corbeille" },
 	{ on = "<F6>", run = "plugin trash-actions empty", desc = "Vider la corbeille (confirmation)" },
+	{ on = "<F7>", run = "plugin mts-mp4", desc = "Convertir la vidéo MTS en MP4" },
 	{ on = "M", run = "plugin devices", desc = "Périphériques amovibles" },
 	{ on = "l", run = "plugin smart-enter", desc = "Entrer dans le dossier ou ouvrir le fichier" },
 	{ on = "C", run = "plugin make-archive", desc = "Créer une archive avec la sélection" },

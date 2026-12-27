@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Convertit des vidéos AVCHD (.MTS, .M2TS) en MP4 : image copiée telle quelle,
+# son AC-3 converti en AAC. L'original n'est jamais modifié ni effacé.
+#
+# Le MP4 va à côté de l'original. Depuis la carte d'un appareil (dossier AVCHD),
+# il va dans Phototheque/Photos/AAAA/AAAA-MM-JJ/AAAAMMJJHHMMSS.mp4.
+# Sortie standard : un chemin de MP4 par ligne. Erreurs sur stderr, code 1.
+set -uo pipefail
+
+PHOTOS="${MTS_PHOTOS_DIR:-$HOME/Pictures/Phototheque/Photos}"
+travail=""
+trap '[[ -n $travail ]] && rm -f -- "$travail"' EXIT
+trap 'exit 130' INT TERM HUP
+
+duree() { ffprobe -v error -show_entries format=duration -of csv=p=0 -- "$1" 2>/dev/null; }
+
+convertir() {
+    local source=$1 nom dossier cible date="" utc="" avant apres
+    [[ -f $source ]] || { echo "Fichier absent : $source" >&2; return 1; }
+    source=$(realpath -- "$source")
+    nom=$(basename -- "${source%.*}")
+    dossier=$(dirname -- "$source")
+
+    # Heure affichée par l'appareil ; son décalage horaire est souvent faux.
+    date=$(exiftool -s3 -d '%Y-%m-%d %H:%M:%S' -DateTimeOriginal "$source" 2>/dev/null | cut -c1-19)
+    [[ $date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9:]{8}$ ]] || date=$(date -r "$source" '+%F %T')
+    utc=$(date -u -d "$(date -d "$date" --iso-8601=seconds)" '+%Y-%m-%dT%H:%M:%SZ') || return 1
+
+    # Ne rien écrire dans la structure AVCHD d'une carte : l'appareil la gère seul.
+    if [[ ${source^^} == */AVCHD/* ]]; then
+        dossier="$PHOTOS/${date:0:4}/${date:0:10}"
+        nom=${date//[-: ]/}
+        mkdir -p -- "$dossier" || return 1
+    fi
+    cible="$dossier/$nom.mp4"
+    [[ ! -e $cible ]] || { echo "Existe déjà : $cible" >&2; return 1; }
+
+    travail=$(mktemp -- "$dossier/.$nom.XXXXXX.mp4") || return 1
+    if ! ffmpeg -nostdin -v error -y -fflags +genpts -i "file:$source" \
+        -map 0:v:0 -map '0:a?' -c:v copy -c:a aac -b:a 256k \
+        -metadata creation_time="$utc" -movflags +faststart "file:$travail" >&2; then
+        echo "Échec de la conversion : $(basename -- "$source")" >&2
+        rm -f -- "$travail"; travail=""
+        return 1
+    fi
+
+    # Une vidéo tronquée ne doit pas passer pour réussie.
+    avant=$(duree "$source") apres=$(duree "$travail")
+    if ! awk -v a="$avant" -v b="$apres" 'BEGIN { d = a - b; exit !(a > 0 && b > 0 && d < 1 && d > -1) }'; then
+        echo "Durée différente ($avant s, $apres s) : $(basename -- "$source")" >&2
+        rm -f -- "$travail"; travail=""
+        return 1
+    fi
+
+    # Date locale pour trier-photos, appareil pour les logiciels photo.
+    exiftool -q -q -overwrite_original "-XMP:DateTimeOriginal=${date//-/:}" \
+        -tagsFromFile "$source" '-Keys:Make<Make' '-Keys:Model<Model' "$travail" >/dev/null 2>&1 || true
+    chmod 644 -- "$travail"
+    touch -r "$source" -- "$travail"
+    if ! ln -T -- "$travail" "$cible" 2>/dev/null; then
+        # exFAT n'a pas de liens durs ; -n évite d'écraser un fichier apparu entre-temps.
+        mv -nT -- "$travail" "$cible"
+        [[ ! -e $travail ]] || { echo "Existe déjà : $cible" >&2; rm -f -- "$travail"; travail=""; return 1; }
+    fi
+    rm -f -- "$travail"; travail=""
+    printf '%s\n' "$cible"
+}
+
+(( $# )) || { echo "Usage : mts-en-mp4 VIDEO.MTS…" >&2; exit 2; }
+code=0
+for video in "$@"; do convertir "$video" || code=1; done
+exit "$code"

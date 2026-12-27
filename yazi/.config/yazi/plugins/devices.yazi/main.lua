@@ -159,7 +159,7 @@ function M:setup()
 	ya.async(function() while true do refresh(); ya.sleep(5) end end)
 	local original_new, original_redraw, original_click = Parent.new, Parent.redraw, Parent.click
 	function Parent:new(area, tab)
-		local rows = area.w >= 17 and math.min(8, math.floor(area.h / 3)) or 0
+		local rows = area.w >= 17 and math.min(9, math.floor(area.h / 3) + 1) or 0
 		local body = ui.Rect { x = area.x, y = area.y + rows, w = area.w, h = area.h - rows }
 		local parent = original_new(self, body, tab)
 		parent._devices_header = rows > 0 and ui.Rect { x = area.x, y = area.y, w = area.w, h = rows } or nil

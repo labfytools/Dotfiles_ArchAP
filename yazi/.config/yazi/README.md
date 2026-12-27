@@ -23,7 +23,7 @@ volumes bloc montés est lu avec `df` au plus toutes les trente secondes. MTP es
 présenté comme MTP, sans capacité inventée.
 
 La colonne de gauche passe à 20 % de la largeur. Sous 17 colonnes, le résumé
-est masqué afin de préserver le panneau parent. Sa hauteur est bornée à huit
+est masqué afin de préserver le panneau parent. Sa hauteur est bornée à neuf
 lignes ; si beaucoup de supports sont connectés, `M` donne accès à la liste
 complète. Les clics dans le résumé n'activent aucun périphérique.
 
@@ -48,6 +48,10 @@ panneau permanent filtré ni MTP. `gvfs.yazi` annonce ne plus être maintenu ;
 aucun de ces trois plugins n'est installé.
 
 ## Raccourcis perso et aperçus
+
+`F7` convertit en MP4 les vidéos MTS sélectionnées ou survolées (`mts-en-mp4` :
+image copiée sans perte, son en AAC). Le MP4 va à côté de l'original, ou dans
+`Phototheque/Photos` par date depuis la carte d'un appareil.
 
 `keymap.toml` ne contient que les ajouts ; les raccourcis par défaut viennent de
 Yazi (aide : `F1`). `C` crée une archive avec `make-archive.yazi` (`bsdtar`,
