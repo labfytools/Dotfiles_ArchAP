@@ -203,6 +203,8 @@ cat <<'FIN'
       sudo install -m 644 ~/.dotfiles/system/pam.d/labfy-lock /etc/pam.d/labfy-lock
   - Écran de connexion et reste du système : dépôt arch-system.
   - Sélecteur de fichiers Yazi : portal/README.md.
+  - Clés USB et cartes SD sous /mnt/usb :
+      sudo ln -sfnT "/run/media/$USER" /mnt/usb
   - Menu de démarrage (facultatif) : sudo ~/.dotfiles/system/limine/installer.sh
   - Ce qui n'est jamais dans le dépôt : clés SSH et GPG, mots de passe,
     comptes (Firefox, Thunderbird, Nextcloud, gh), données dans ~/Garage.

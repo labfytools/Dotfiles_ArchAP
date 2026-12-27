@@ -4,6 +4,7 @@
 # complète masque les nouveaux raccourcis à chaque mise à jour. Aide : F1 ou ~.
 [mgr]
 prepend_keymap = [
+	{ on = "<F2>", run = "plugin devices open", desc = "Aller dans la clé USB ou la carte SD" },
 	{ on = "<F3>", run = "plugin preview-layout expand", desc = "Agrandir ou rétablir l’aperçu" },
 	{ on = "<F4>", run = "plugin preview-layout hide", desc = "Masquer ou réafficher l’aperçu" },
 	{ on = "<F5>", run = "plugin trash-actions open", desc = "Ouvrir la corbeille" },

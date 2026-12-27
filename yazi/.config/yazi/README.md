@@ -8,7 +8,8 @@ Configuration suivie par GNU Stow (`stow yazi`). Yazi 26.9.1 est requis.
 informative : l'API du panneau parent ne fournit pas une liste indépendante
 avec son propre curseur. Le menu `M` permet de choisir un support et une action :
 ouvrir, monter puis ouvrir, démonter ou retirer en sécurité. Le montage d'un
-support non monté demande confirmation. Les erreurs sont affichées par Yazi.
+support non monté demande confirmation. `F2` va directement dans le support, en le
+montant si besoin ; un choix s'affiche s'il y en a plusieurs. Les erreurs sont affichées par Yazi.
 
 La source de vérité est `labfy-removable-media.service`, déjà fourni par ces
 dotfiles avec `labfy-removable-mediactl`. Le service utilise UDisks2 pour les
@@ -25,6 +26,11 @@ La colonne de gauche passe à 20 % de la largeur. Sous 17 colonnes, le résumé
 est masqué afin de préserver le panneau parent. Sa hauteur est bornée à huit
 lignes ; si beaucoup de supports sont connectés, `M` donne accès à la liste
 complète. Les clics dans le résumé n'activent aucun périphérique.
+
+Les supports sont montés dès le branchement dans `/run/media/$USER`, avec les
+droits de l'utilisateur pour FAT, exFAT et NTFS. Un disque ext4 ou btrfs garde ses
+propres droits. Pour les retrouver aussi sous `/mnt/usb`, une seule fois :
+`sudo ln -sfnT "/run/media/$USER" /mnt/usb`.
 
 ## Espace disque
 

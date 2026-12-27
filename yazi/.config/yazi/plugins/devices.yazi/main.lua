@@ -62,7 +62,37 @@ local function operate(action, id)
 	local ok, state = pcall(ya.json_decode, output.stdout)
 	return ok and type(state) == "table" and state or nil
 end
-function M:entry()
+local function notify(content, level)
+	ya.notify { title = "Périphériques", content = content, level = level or "info", timeout = 4 }
+end
+-- Accès direct (F2) : va dans le support, en le montant si besoin.
+-- Le choix n'apparaît que si plusieurs supports sont branchés.
+local function open_direct(found)
+	local usable, cands = {}, {}
+	for _, d in ipairs(found) do
+		if #usable < 9 and (d.mounted or allows(d, "mount")) then
+			usable[#usable + 1] = d
+			cands[#cands + 1] = { on = tostring(#cands + 1), desc = name(d) .. " · " .. detail(d) }
+		end
+	end
+	if #usable == 0 then return notify("Aucun support utilisable", "warn") end
+	local selected = #usable == 1 and 1 or ya.which { cands = cands }
+	local d = selected and usable[selected]
+	if not d then return end
+	if not d.mounted then
+		local result = operate("mount", d.runtime_id)
+		if not result then return end
+		for _, item in ipairs(result.devices or {}) do
+			if item.runtime_id == d.runtime_id then d = item end
+		end
+		refresh()
+	end
+	if type(d.mount_point) ~= "string" or d.mount_point:sub(1, 1) ~= "/" then
+		return notify("Point de montage indisponible", "error")
+	end
+	ya.emit("cd", { d.mount_point })
+end
+function M:entry(job)
 	local found = list()
 	if not found then
 		ya.notify { title = "Périphériques", content = "Service indisponible", level = "error", timeout = 5 }
@@ -72,6 +102,7 @@ function M:entry()
 		ya.notify { title = "Périphériques", content = "Aucun périphérique amovible", timeout = 3 }
 		return
 	end
+	if job and job.args and job.args[1] == "open" then return open_direct(found) end
 	local keys, cands = "123456789abcdefghijklmnopqrstuvwxyz", {}
 	for i, d in ipairs(found) do
 		if i > #keys then break end
