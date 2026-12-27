@@ -175,11 +175,17 @@ function M:setup()
 			lines[#lines + 1] = ui.Line("  Aucun support")
 		else
 			for _, d in ipairs(devices) do
-				if #lines + 2 >= area.h then break end
+				if #lines + 3 >= area.h then break end
 				local icon = d.kind == "mtp" and "󰄜 " or (d.mounted and "󰋊 " or "󰐑 ")
 				lines[#lines + 1] = ui.Line(ui.truncate(icon .. name(d), { max = area.w }))
 				lines[#lines + 1] = ui.Line { ui.Span(ui.truncate("   " .. detail(d), { max = area.w })):fg("#a6adc8") }
 			end
+		end
+		if ready and #devices > 0 and #lines + 1 < area.h then
+			lines[#lines + 1] = ui.Line {
+				ui.Span("F2"):fg("#f9e2af"):bold(), ui.Span(" ouvrir  "):fg("#a6adc8"),
+				ui.Span("M"):fg("#f9e2af"):bold(), ui.Span(" retirer"):fg("#a6adc8"),
+			}
 		end
 		lines[#lines + 1] = ui.Line { ui.Span(string.rep("─", math.max(0, area.w - 1))):fg("#585b70") }
 		output[#output + 1] = ui.Text(lines):area(area)
