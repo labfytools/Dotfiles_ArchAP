@@ -30,7 +30,7 @@ rappels=()
 packages=()
 for dossier in */; do
     case ${dossier%/} in
-        build | docs | greetd | icons | swaylock | system | tests | tools) ;;
+        build | docs | greetd | icons | reglages | swaylock | system | tests | tools) ;;
         *) packages+=("${dossier%/}") ;;
     esac
 done
@@ -40,10 +40,10 @@ done
 # programmes écriraient leurs données dans le dépôt, qui est public.
 reels=(
     .config/darktable .config/easyeffects .config/GIMP/3.2/themes .config/gtk-4.0
-    .config/llama.cpp .config/mozilla/firefox .config/OpenSCAD
+    .config/llama.cpp .config/mozilla/firefox .config/OpenSCAD .config/OrcaSlicer
     .config/xdg-desktop-portal .config/xdg-desktop-portal-termfilechooser .config/yay
     .local/share/applications .local/share/color-schemes .local/share/dbus-1/services
-    .local/share/easyeffects .local/share/xdg-desktop-portal/portals
+    .local/share/easyeffects .local/share/FreeCAD/v1-1 .local/share/xdg-desktop-portal/portals
 )
 
 if $paquets; then
@@ -131,6 +131,22 @@ fi
 for dossier in "${reels[@]}"; do mkdir -p "$HOME/$dossier"; done
 stow --restow --dir="$repo" --target="$HOME" "${packages[@]}"
 echo "  Faits."
+
+titre "darktable et OrcaSlicer"
+# Copies faites par sauver-reglages : posées seulement si rien n'existe encore.
+poser() {
+    [[ ! -e $HOME/.config/$1 ]] || { echo "  ~/.config/$1 existe, laissé tel quel."; return 0; }
+    mkdir -p "$(dirname "$HOME/.config/$1")"
+    if [[ -f reglages/$1.zst ]]; then
+        zstd -dq "reglages/$1.zst" -o "$HOME/.config/$1"
+    else
+        cp "reglages/$1" "$HOME/.config/$1"
+    fi
+    echo "  ~/.config/$1"
+}
+for reglage in darktable/{darktablerc,darktablerc-common,shortcutsrc,data.db} OrcaSlicer/OrcaSlicer.conf; do
+    poser "$reglage"
+done
 
 titre "Icônes et curseurs"
 icones=$HOME/.local/share/icons

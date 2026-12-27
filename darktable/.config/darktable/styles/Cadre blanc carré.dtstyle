@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<darktable_style version="1.0"><info><name>Cadre blanc carré</name><description></description></info><style><plugin><num>9</num><module>4</module><operation>borders</operation><op_params>gz04eJxjYGiwZ0DB2MH6h5m2QAqXPE596HKMUBoAH4kF8Q==</op_params><enabled>1</enabled><blendop_params>gz11eJxjYIAACQYYOOHEgAZY0QWAgBGLGANDgz0Ej1Q+dcF/IADRAGpyHQU=</blendop_params><blendop_version>14</blendop_version><multi_priority>0</multi_priority><multi_name></multi_name><multi_name_hand_edited>0</multi_name_hand_edited></plugin></style></darktable_style>

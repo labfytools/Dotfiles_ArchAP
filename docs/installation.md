@@ -75,7 +75,10 @@ Le script :
 - crée comme vrais dossiers ceux qui mélangent réglages et données privées
   (`~/.config/mozilla`, `~/.config/easyeffects`...). Sans cela, Stow lierait le
   dossier entier et les programmes écriraient leurs données dans le dépôt ;
-- pose les liens, puis les icônes et les curseurs.
+- pose les liens, puis les icônes et les curseurs ;
+- remet les réglages de darktable et d'OrcaSlicer s'ils n'existent pas. Ce sont des
+  copies : après un changement, lancer `sauver-reglages`, puis commiter. La base
+  `library.db` de darktable, qui décrit les photos, n'est pas dans le dépôt.
 
 Certains programmes remplacent leur fichier au lieu de l'écrire, ce qui casse le
 lien (`mimeapps.list` par exemple). `stow --no` le montre comme un conflit : copier

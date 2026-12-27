@@ -42,3 +42,6 @@ labfy-appearance/.config/labfy-appearance/wallpapers/
 
 # Copies faites avant un changement de thème.
 *.avant-*
+
+# OrcaSlicer : astuces déjà vues.
+orcaslicer/.config/OrcaSlicer/user/hints.cereal

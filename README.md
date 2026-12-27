@@ -144,6 +144,7 @@ sauf ceux-ci :
 | --- | --- |
 | `docs/` | Documentation et captures |
 | `.assets/` | Inventaires des paquets et des services de la machine |
+| `reglages/` | Copies de darktable et OrcaSlicer, mises à jour par la commande `sauver-reglages` |
 | `system/` | Fichiers destinés à `/etc`, à installer à la main |
 | `greetd/`, `swaylock/` | Écran de connexion, et ancien verrouillage gardé pour mémoire |
 | `tests/`, `tools/` | Tests ; `tools/check.sh --headless` ajoute ceux qui ouvrent un Sway invisible |

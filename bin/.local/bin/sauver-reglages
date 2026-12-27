@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Copier dans les dotfiles les réglages de darktable et d'OrcaSlicer.
+
+Ces deux programmes remplacent leurs fichiers à chaque fermeture et y mêlent
+des données privées (mots-clés de photos, projets récents, identifiant de la
+machine). Un lien Stow ne tiendrait pas et publierait ces données : on garde
+donc une copie nettoyée dans reglages/, que install.sh remet en place.
+
+À relancer après avoir changé un réglage, puis commiter.
+"""
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+CONFIG = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config'))
+DEPOT = Path(__file__).resolve().parents[3]
+SORTIE = DEPOT / 'reglages'
+PRIVE = re.compile(r'uuid|token|access_code|password|passwd|secret|serial|user_id|account', re.I)
+
+
+def ecrire(chemin, contenu):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_bytes(contenu)
+    print(f'  {chemin.relative_to(DEPOT)}')
+
+
+def ouvert(nom):
+    return subprocess.run(['pgrep', '-x', nom], capture_output=True).returncode == 0
+
+
+def darktable():
+    source, cible = CONFIG / 'darktable', SORTIE / 'darktable'
+    # Mots-clés, collections récentes et comptes d'export ne sont pas des réglages.
+    exclus = re.compile(r'^(plugins/lighttable/(tagging/recent_tags|recentcollect/|collect/string|collect/history)'
+                        r'|plugins/imageio/storage/(gphoto|email|export)/|storage/piwigo/)')
+    for nom in ('darktablerc', 'darktablerc-common', 'shortcutsrc'):
+        lignes = (source / nom).read_text(encoding='utf-8').splitlines(keepends=True)
+        ecrire(cible / nom, ''.join(l for l in lignes if not exclus.match(l)).encode())
+    # data.db porte les préréglages et les styles ; library.db (les photos) reste privée.
+    with tempfile.TemporaryDirectory() as dossier:
+        copie = Path(dossier) / 'data.db'
+        origine = sqlite3.connect(f'file:{source / "data.db"}?mode=ro', uri=True)
+        base = sqlite3.connect(copie)
+        origine.backup(base)
+        origine.close()
+        base.execute("DELETE FROM tags WHERE name NOT LIKE 'darktable|%'")
+        base.execute('DELETE FROM locations')
+        base.commit()
+        base.execute('PRAGMA journal_mode=DELETE')
+        base.execute('VACUUM')
+        base.close()
+        archive = subprocess.run(['zstd', '-19', '-q', '-c', copie], check=True, capture_output=True).stdout
+        ecrire(cible / 'data.db.zst', archive)
+
+
+def nettoyer(valeur):
+    if isinstance(valeur, dict):
+        return {c: nettoyer(v) for c, v in valeur.items() if not PRIVE.search(c) or isinstance(v, bool)}
+    if isinstance(valeur, list):
+        return [nettoyer(v) for v in valeur]
+    return valeur
+
+
+def orcaslicer():
+    texte = (CONFIG / 'OrcaSlicer/OrcaSlicer.conf').read_text(encoding='utf-8')
+    # Le fichier finit par une somme de contrôle, qu'OrcaSlicer recrée.
+    donnees = nettoyer(json.loads(texte[:texte.rindex('}') + 1]))
+    for cle in ('recent', 'recent_projects'):
+        donnees.pop(cle, None)
+    donnees.get('app', {}).pop('last_backup_path', None)
+    ecrire(SORTIE / 'OrcaSlicer/OrcaSlicer.conf', (json.dumps(donnees, indent=4, ensure_ascii=False) + '\n').encode())
+
+
+if __name__ == '__main__':
+    echecs = 0
+    for nom, processus, action in (('darktable', 'darktable', darktable), ('OrcaSlicer', 'orca-slicer', orcaslicer)):
+        print(nom)
+        if ouvert(processus):
+            print('  ouvert : ferme-le, puis relance-moi.')
+            echecs += 1
+            continue
+        try:
+            action()
+        except FileNotFoundError as erreur:
+            print(f'  introuvable : {erreur.filename}')
+            echecs += 1
+    sys.exit(bool(echecs))
