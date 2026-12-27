@@ -75,7 +75,7 @@ command -v stow >/dev/null || { echo "Stow manque : sudo pacman -S stow, ou rela
 
 titre "Plugins Zsh et Tmux"
 if $simuler; then
-    git submodule status --recursive
+    git submodule status --recursive || true
 else
     git submodule update --init --recursive || alerte "Plugins non téléchargés : git submodule update --init --recursive"
 fi
