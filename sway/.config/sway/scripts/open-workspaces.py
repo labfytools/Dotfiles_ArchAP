@@ -20,7 +20,7 @@ from pathlib import Path
 PAGES = (
     (1, "http://carstio.local/", r"\bCarstio\b"),
     (2, "http://compta.local/#flo_demo", r"^(.* - )?Flo Méca( [-—] .*)?$"),
-    (3, "https://flo-meca.fr/", r"Mécanicien à domicile"),
+    (3, "https://flo-meca.fr/", r"(?i)mécanicien à domicile"),
 )
 # Les conteneurs Podman et le réseau peuvent démarrer après Sway.
 READY_TIMEOUT = 120
@@ -96,6 +96,12 @@ def open_page(workspace, url, title):
             if window not in before and re.search(title, name):
                 swaymsg(f"[con_id={window}] move container to workspace number {workspace}")
                 return
+    # Le titre d'un site peut changer : une seule fenêtre nouvelle, c'est la nôtre.
+    new = set(firefox_windows()) - before
+    if len(new) == 1:
+        print(f"Titre inattendu pour {url} : fenêtre déplacée quand même.")
+        swaymsg(f"[con_id={new.pop()}] move container to workspace number {workspace}")
+        return
     print(f"Fenêtre introuvable pour {url} : elle reste où Firefox l'a ouverte.")
 
 
