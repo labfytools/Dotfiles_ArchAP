@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sauvegarde vérifiée de la photothèque vers un volume exFAT identifié."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import ctypes
 import datetime as dt
@@ -25,6 +26,12 @@ SCHEMA = 'labfy.photo-backup'
 ACTIVE = {'planning', 'copying', 'verifying'}
 CANCELLED = False
 CHUNK = 8 * 1024 * 1024
+# Part de la photothèque déjà vérifiée relue à chaque sauvegarde, la plus
+# ancienne d'abord : tout le SSD finit par être relu, sans tout relire à chaque fois.
+RECHECK_BYTES = 4 * 1024 ** 3
+READERS = 4
+MTIME_SLACK = 2_000_000_000  # précision des dates exFAT
+LOG_LINES = 200
 
 
 def utcnow():
@@ -131,24 +138,29 @@ def process_token(pid):
         return None
 
 
-RSYNC_PROGRESS = re.compile(rb'^\s*([\d,]+)B\s+(\d+)%\s+([\d,]+)B/s')
+def human(size):
+    for unit in ('o', 'Ko', 'Mo'):
+        if size < 1000:
+            return f'{size:.0f} {unit}'
+        size /= 1000
+    return f'{size:.1f} Go'.replace('.', ',')
 
 
-def read_rsync_progress(path):
+def plural(count, word):
+    return f'{count} {word}' + ('s' if count > 1 else '')
+
+
+def read_activity(state_dir):
+    """Dernières lignes du journal affiché dans le popup."""
     try:
-        data = Path(path).read_bytes()
+        with (Path(state_dir) / 'activity.log').open('rb') as stream:
+            stream.seek(0, os.SEEK_END)
+            start = max(0, stream.tell() - 64 * 1024)
+            stream.seek(start)
+            lines = stream.read().decode('utf-8', 'replace').splitlines()
     except OSError:
-        return None
-    # Les lignes progress2 sont séparées par CR et peuvent être très nombreuses.
-    for line in reversed(re.split(rb'[\r\n]', data[-512 * 1024:])):
-        match = RSYNC_PROGRESS.match(line)
-        if match:
-            return {
-                'bytes': int(match.group(1).replace(b',', b'')),
-                'percent': int(match.group(2)),
-                'speed_bps': int(match.group(3).replace(b',', b'')),
-            }
-    return None
+        return []
+    return lines[1 if start else 0:][-LOG_LINES:]
 
 
 def get_status(config):
@@ -169,18 +181,7 @@ def get_status(config):
             value.get('process_token') is None):
         value.update(phase='error', error='La sauvegarde précédente a été interrompue.',
                      message='Sauvegarde incomplète ; relancer lorsque le SSD est disponible.')
-    elif value['phase'] == 'copying' and value.get('run_id'):
-        run_dir = state_dir / 'runs' / value['run_id']
-        # Le catalogue est minuscule par rapport à la photothèque. Tant que son
-        # log n'existe pas, afficher exactement le progress2 de la grosse copie.
-        progress = read_rsync_progress(run_dir / 'Phototheque.rsync.log')
-        if progress:
-            done = progress['bytes']
-            percent = progress['percent']
-            estimated = max(done, round(done * 100 / percent)) if percent else value['total_bytes']
-            value.update(progress_bytes=done, total_bytes=estimated,
-                         progress_percent=float(percent),
-                         speed_bps=progress['speed_bps'])
+    value['activity'] = read_activity(state_dir)
     return value
 
 
@@ -188,8 +189,14 @@ class State:
     def __init__(self, config):
         self.path = Path(config['state_dir']) / 'status.json'
         self.value = get_status(config)
+        self.value.pop('activity', None)
+        self.activity = (Path(config['state_dir']) / 'activity.log').open('w', encoding='utf-8', buffering=1)
         self.value.update(pid=os.getpid(), process_token=process_token(os.getpid()))
         self.last_write = 0.0
+
+    def log(self, text):
+        text = re.sub(r'[\x00-\x1f\x7f]', '?', text)
+        self.activity.write(time.strftime('%H:%M:%S  ') + text + '\n')
 
     def update(self, force=False, **values):
         self.value.update(values)
@@ -364,17 +371,17 @@ def snapshot_catalogues(target):
     return inventory(target, allow_empty=True)
 
 
-def rsync_copy(source, destination, files, run_dir, run_id, state, base, total):
-    filelist = run_dir / (destination + '.files0')
+def rsync_copy(source, destination, files, run_dir, run_id, state, base, total, attempt=''):
+    filelist = run_dir / (destination + attempt + '.files0')
     atomic_write(filelist, b''.join(os.fsencode(name) + b'\0' for name in sorted(files)))
     args = ['rsync', '-rt', '--checksum', '--modify-window=1', '--backup',
             '--backup-dir=../Historique/' + run_id + '/' + destination,
             '--partial-dir=.rsync-partial', '--fsync', '--info=progress2',
-            '--outbuf=L', '--from0', '--files-from=' + str(filelist), '--',
+            '--outbuf=L', '--8-bit-output', '--out-format=FICHIER:%n', '--from0', '--files-from=' + str(filelist), '--',
             str(source) + '/', './' + destination + '/']
     env = dict(os.environ, LC_ALL='C')
     pattern = re.compile(rb'^\s*([\d,]+)B\s+(\d+)%\s+')
-    with (run_dir / (destination + '.rsync.log')).open('wb') as log:
+    with (run_dir / (destination + attempt + '.rsync.log')).open('wb') as log:
         child = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=log,
                                  stdin=subprocess.DEVNULL, env=env, bufsize=0)
         pending = b''
@@ -395,6 +402,10 @@ def rsync_copy(source, destination, files, run_dir, run_id, state, base, total):
                         if match:
                             done = int(match.group(1).replace(b',', b''))
                             state.update(progress_bytes=min(base + total, base + done))
+                        elif b'FICHIER:' in line:
+                            name = line.split(b'FICHIER:', 1)[1].decode('utf-8', 'replace')
+                            if not name.endswith('/'):
+                                state.log('→ ' + name)
                 elif child.poll() is not None:
                     break
             code = child.wait()
@@ -414,7 +425,7 @@ def rsync_copy(source, destination, files, run_dir, run_id, state, base, total):
     state.update(force=True, progress_bytes=base + total)
 
 
-def digest(path, expected=None, reread=False, progress=None):
+def digest(path, expected=None, reread=False):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
     try:
         before = os.fstat(fd)
@@ -435,13 +446,102 @@ def digest(path, expected=None, reread=False, progress=None):
             if not block:
                 break
             result.update(block)
-            if progress:
-                progress(len(block))
         if file_identity(os.fstat(fd)) != file_identity(before):
             raise OSError('Un fichier a changé pendant sa lecture : ' + str(path))
         return result.hexdigest(), before.st_size
     finally:
         os.close(fd)
+
+
+def source_key(identity):
+    # st_dev est exclu : btrfs peut le renuméroter à chaque montage.
+    return list(identity[:4])
+
+
+class Ledger:
+    """Empreintes déjà vérifiées, liées à l'état exact des deux fichiers.
+
+    ctime_ns de la source change à toute écriture, même si la date affichée est
+    restaurée. Une entrée absente, illisible ou différente impose une relecture.
+    """
+    def __init__(self, config):
+        self.path = Path(config['state_dir']) / ('verified-' + config['uuid'] + '.json')
+        self.source = config['source']
+        self.files = {}
+        try:
+            saved = load_json(self.path, {})
+            if saved.get('version') == 1 and saved.get('source') == self.source:
+                self.files = dict(saved['files'])
+        except (OSError, ValueError, AttributeError, KeyError, TypeError):
+            pass
+
+    def save(self):
+        atomic_write(self.path, json.dumps({'version': 1, 'source': self.source,
+                                            'files': self.files}, ensure_ascii=False).encode())
+
+    def trusts(self, relative, identity, copy):
+        try:
+            known = self.files[relative]
+            return (known['source'] == source_key(identity) and copy is not None and
+                    known['copy'][0] == copy[0] == identity[0] and
+                    abs(known['copy'][1] - copy[1]) <= MTIME_SLACK and
+                    len(known['sha256']) == 64 and isinstance(known['verified_at'], str))
+        except (KeyError, TypeError, IndexError):
+            return False
+
+
+def plan_photos(photos, existing, ledger, full):
+    """Répartit les photos : à copier, à contrôler, à relire par roulement, déjà vérifiées."""
+    copy, check, trusted = [], [], []
+    for relative, info in photos.items():
+        previous = existing.get(relative)
+        if (previous is None or previous[0] != info[0] or
+                abs(previous[1] - info[1]) > 1_000_000_000):
+            copy.append(relative)
+        elif full or not ledger.trusts(relative, info, previous):
+            check.append(relative)
+        else:
+            trusted.append(relative)
+    trusted.sort(key=lambda name: (ledger.files[name]['verified_at'], name))
+    budget, rotated = RECHECK_BYTES, 0
+    for relative in trusted:
+        if budget <= 0:
+            break
+        budget -= photos[relative][0]
+        rotated += 1
+    return copy, check, trusted[:rotated], trusted[rotated:]
+
+
+def verify_files(directory, destination, entries, names, state):
+    """Relit PC et SSD en parallèle. Renvoie (vérifiés, différents)."""
+    names = sorted(names)
+    verified, different = {}, []
+    source_pool = ThreadPoolExecutor(READERS)
+    copy_pool = ThreadPoolExecutor(READERS)
+    try:
+        sources = [source_pool.submit(digest, directory / name, entries[name]) for name in names]
+        copies = [copy_pool.submit(digest, Path(destination) / name, None, True) for name in names]
+        for index, name in enumerate(names):
+            expected = sources[index].result()
+            actual = copies[index].result()
+            if actual == expected:
+                copied = (Path(destination) / name).lstat()
+                verified[name] = {'source': source_key(entries[name]),
+                                  'copy': [copied.st_size, copied.st_mtime_ns],
+                                  'sha256': expected[0], 'verified_at': utcnow()}
+                state.log('✓ ' + name)
+            else:
+                different.append(name)
+                state.log('✗ différent : ' + name)
+            state.update(progress_bytes=state.value['progress_bytes'] + expected[1],
+                         files_done=state.value['files_done'] + 1)
+    finally:
+        # Attendre les lecteurs : leurs chemins dépendent du répertoire courant.
+        for pool in (source_pool, copy_pool):
+            pool.shutdown(wait=False, cancel_futures=True)
+        for pool in (source_pool, copy_pool):
+            pool.shutdown(wait=True)
+    return verified, different
 
 
 def notify(title, message, critical=False):
@@ -455,7 +555,7 @@ def notify(title, message, critical=False):
         pass
 
 
-def run_backup(config):
+def run_backup(config, full=False):
     state_dir = Path(config['state_dir'])
     state_dir.mkdir(parents=True, exist_ok=True)
     lock = (state_dir / 'backup.lock').open('a+b')
@@ -471,32 +571,45 @@ def run_backup(config):
     try:
         state.update(force=True, phase='planning', progress_bytes=0, total_bytes=0,
                      error=None, message='Préparation et contrôle du SSD…')
+        state.log('Contrôle du SSD ' + config['label'])
         destination_fd, mounted = open_destination(config)
         # Tous les chemins SSD ci-dessous sont relatifs à ce montage épinglé.
         os.fchdir(destination_fd)
         source = Path(config['source'])
         if source.stat().st_dev == os.fstat(destination_fd).st_dev:
             raise ValueError('La source ne doit pas se trouver sur le SSD de sauvegarde.')
+        state.log('Inventaire de ' + str(source))
         photos = inventory(source)
+        state.log(f'{plural(len(photos), "fichier")}, {human(sum(i[0] for i in photos.values()))}')
         run_id = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + uuid.uuid4().hex[:8]
         run_dir = state_dir / 'runs' / run_id
         run_dir.mkdir(parents=True)
         catalogue_stage = run_dir / 'Catalogues'
         catalogue_stage.mkdir()
+        state.log('Copie des catalogues darktable et digiKam')
         catalogues = snapshot_catalogues(catalogue_stage)
         roots = [(source, 'Phototheque', photos), (catalogue_stage, 'Catalogues', catalogues)]
         total = sum(info[0] for _, _, entries in roots for info in entries.values())
         count = sum(len(entries) for _, _, entries in roots)
-        required = 0
-        largest = 0
+        ledger = Ledger(config)
+        existing = {}
         for _, destination, entries in roots:
             safe_directory(destination)
-            old = check_destination(destination, entries)
-            for relative, info in entries.items():
-                largest = max(largest, info[0])
-                previous = old.get(relative)
-                if previous is None or previous[0] != info[0] or abs(previous[1] - info[1]) > 1_000_000_000:
-                    required += info[0]
+            existing[destination] = check_destination(destination, entries)
+        copy, check, rotated, trusted = plan_photos(photos, existing['Phototheque'], ledger, full)
+        to_copy = {'Phototheque': copy, 'Catalogues': list(catalogues)}
+        to_verify = {'Phototheque': copy + check + rotated, 'Catalogues': list(catalogues)}
+        def size_of(selection):
+            return sum(entries[name][0] for _, destination, entries in roots
+                       for name in selection.get(destination, ()))
+        state.log(f'À copier : {len(copy)} · à contrôler : {len(check)} · '
+                  f'relus par roulement : {len(rotated)} · déjà vérifiés : {len(trusted)}')
+        # Un échec en cours de route ne doit laisser aucune confiance périmée.
+        ledger.files = {name: ledger.files[name] for name in trusted}
+        ledger.save()
+        required = size_of(to_copy)
+        largest = max((entries[name][0] for _, destination, entries in roots
+                       for name in to_copy[destination]), default=0)
         # Estimation de place ; un changement conservant date/taille peut aussi
         # consommer de l'espace et fera échouer proprement rsync si nécessaire.
         available = os.fstatvfs(destination_fd).f_bavail * os.fstatvfs(destination_fd).f_frsize
@@ -504,32 +617,56 @@ def run_backup(config):
             raise OSError('Espace disponible insuffisant pour la sauvegarde et ses anciennes versions.')
         safe_directory('Historique/' + run_id)
         safe_directory('Verifications')
-        state.update(force=True, phase='copying', total_bytes=total, files_total=count,
-                     files_done=0, run_id=run_id, message='Copie des photos et des catalogues…')
-        base = 0
-        for directory, destination, entries in roots:
-            size = sum(info[0] for info in entries.values())
-            if entries:
-                rsync_copy(directory, destination, entries, run_dir, run_id, state, base, size)
-            base += size
-        sync_filesystem(destination_fd)
-        state.update(force=True, phase='verifying', progress_bytes=0, files_done=0,
-                     message='Relecture et vérification SHA-256 du SSD…')
-        manifest = []
-        done = 0
-        for directory, destination, entries in roots:
-            for relative, identity in sorted(entries.items()):
-                expected_hash, size = digest(directory / relative, expected=identity)
-                def advance(amount):
-                    state.update(progress_bytes=state.value['progress_bytes'] + amount)
-                actual_hash, actual_size = digest(Path(destination) / relative,
-                                                  reread=True, progress=advance)
-                if actual_hash != expected_hash or actual_size != size:
-                    raise OSError('Vérification différente de la source : ' + destination + '/' + relative)
-                manifest.append({'path': destination + '/' + relative,
-                                 'size': size, 'sha256': expected_hash})
-                done += 1
-                state.update(files_done=done)
+        results = {'Phototheque': {name: ledger.files[name] for name in trusted}, 'Catalogues': {}}
+        def copy_files(selection, attempt=''):
+            size = size_of(selection)
+            state.log(f'Copie de {human(size)} vers le SSD')
+            state.update(force=True, phase='copying', progress_bytes=0, total_bytes=size,
+                         run_id=run_id, message='Copie des photos et des catalogues…')
+            base = 0
+            for directory, destination, entries in roots:
+                names = selection.get(destination)
+                if names:
+                    part = sum(entries[name][0] for name in names)
+                    rsync_copy(directory, destination, names, run_dir, run_id, state,
+                               base, part, attempt)
+                    base += part
+            state.log('Écriture physique sur le SSD')
+            sync_filesystem(destination_fd)
+        def verify(selection):
+            size = size_of(selection)
+            state.log(f'Relecture SHA-256 de {human(size)}, PC et SSD en parallèle')
+            state.update(force=True, phase='verifying', progress_bytes=0, total_bytes=size,
+                         files_done=0, files_total=sum(map(len, selection.values())),
+                         message='Relecture et vérification SHA-256 du SSD…')
+            different = {}
+            for directory, destination, entries in roots:
+                names = selection.get(destination)
+                if names:
+                    verified, bad = verify_files(directory, destination, entries, names, state)
+                    results[destination].update(verified)
+                    if bad:
+                        different[destination] = bad
+            return different
+        copy_files(to_copy)
+        different = verify(to_verify)
+        just_copied = set(copy)
+        repair = [name for name in different.get('Phototheque', ()) if name not in just_copied]
+        if repair and sum(map(len, different.values())) == len(repair):
+            # Même taille et même date, contenu différent : recopier (l'ancienne
+            # version part dans Historique), puis exiger une vérification parfaite.
+            state.log(f'{plural(len(repair), "fichier")} à recopier')
+            different = {'Phototheque': repair}
+            copy_files(different, '-reprise')
+            different = verify(different)
+        if different:
+            destination, names = next(iter(different.items()))
+            raise OSError('Vérification différente de la source : ' + destination + '/' + names[0])
+        manifest = [{'path': destination + '/' + name, 'size': entries[name][0],
+                     'sha256': results[destination][name]['sha256'],
+                     'verified_at': results[destination][name]['verified_at']}
+                    for _, destination, entries in roots for name in sorted(entries)]
+        state.log('Contrôle final')
         if inventory(source) != photos:
             raise OSError('La photothèque a changé pendant la sauvegarde. Relancer pour la compléter.')
         identity_now = probe(config)
@@ -543,7 +680,9 @@ def run_backup(config):
         report = {'schema': SCHEMA, 'version': 1, 'run_id': run_id, 'completed_at': finished,
                   'source': str(source), 'uuid': config['uuid'], 'files': count, 'bytes': total,
                   'manifest_sha256': hashlib.sha256(manifest_data).hexdigest(),
-                  'verification': 'SHA-256 source et destination après syncfs ; cache évincé au mieux',
+                  'files_reread': count - len(trusted), 'files_already_verified': len(trusted),
+                  'verification': 'SHA-256 source et destination après syncfs ; cache évincé au mieux ; '
+                                  'fichiers inchangés non relus, date de relecture dans le manifeste',
                   'policy': 'PC vers SSD ; fichiers retirés conservés ; anciennes versions dans Historique'}
         json_write(Path('Verifications') / (run_id + '.json'), report)
         json_write(Path('Verifications') / 'derniere-sauvegarde.json', report)
@@ -552,11 +691,17 @@ def run_backup(config):
         if not identity_now['mounted'] or identity_now.get('mount_id') != mounted['mount_id']:
             raise OSError('Le SSD a été débranché avant l’enregistrement du résultat.')
         json_write(run_dir / 'result.json', report)
-        state.update(force=True, phase='success', progress_bytes=total, files_done=count,
+        ledger.files = results['Phototheque']
+        ledger.save()
+        state.log(f'Terminé. Relus : {count - len(trusted)} · déjà vérifiés : {len(trusted)}')
+        state.update(force=True, phase='success', progress_bytes=total, total_bytes=total,
+                     files_done=count, files_total=count,
                      last_success=finished, error=None, message='Sauvegarde terminée et vérifiée.')
-        notify('Sauvegarde photos terminée', f'{count:,} fichiers vérifiés sur {config["label"]}.')
+        notify('Sauvegarde photos terminée', f'Relus sur {config["label"]} : {count - len(trusted)}. '
+               f'Inchangés, déjà vérifiés : {len(trusted)}.')
         return 0
     except Exception as exc:
+        state.log('ERREUR : ' + str(exc))
         state.update(force=True, phase='error', error=str(exc), message='Sauvegarde incomplète.')
         notify('Sauvegarde photos incomplète', str(exc), critical=True)
         print(str(exc), file=sys.stderr)
@@ -566,6 +711,7 @@ def run_backup(config):
         os.close(old_cwd)
         if destination_fd is not None:
             os.close(destination_fd)
+        state.activity.close()
         lock.close()
 
 
@@ -574,6 +720,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('status', 'run'))
     parser.add_argument('--config', type=Path, default=default)
+    parser.add_argument('--full', action='store_true',
+                        help='relire toute la photothèque, même les fichiers déjà vérifiés')
     args = parser.parse_args()
     def cancel(signum, frame):
         global CANCELLED
@@ -585,7 +733,7 @@ def main():
         if args.action == 'status':
             print(json.dumps(get_status(config), ensure_ascii=False))
             return 0
-        return run_backup(config)
+        return run_backup(config, args.full)
     except Exception as exc:
         if args.action == 'status':
             print(json.dumps({'schema': SCHEMA, 'version': 1, 'disk_present': False,

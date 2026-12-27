@@ -30,6 +30,8 @@ Item {
     readonly property real usbSpeed: typeof backupData.usb_speed_mbps === "number"
         && isFinite(backupData.usb_speed_mbps) && backupData.usb_speed_mbps > 0
         ? backupData.usb_speed_mbps : 0
+    readonly property string activityText: Array.isArray(backupData.activity)
+        ? backupData.activity.join("\n") : ""
     readonly property string statusLabel: !statusReadable ? "État indisponible"
         : !backupData.mounted ? "SSD présent, en attente du montage"
         : startPending ? "Démarrage…"
@@ -67,6 +69,11 @@ Item {
             value.error = "Le SSD a été déconnecté pendant la sauvegarde. Rebranche-le pour reprendre.";
         } else if (mode === "success") value.phase = "success";
         if (mode === "usb2") value.usb_speed_mbps = 480;
+        if (value.phase !== "idle") {
+            value.activity = ["12:04:31  À copier : 85 · à contrôler : 0 · relus par roulement : 312 · déjà vérifiés : 14167",
+                "12:04:31  Copie de 3,1 Go vers le SSD"];
+            for (let i = 10; i < 30; i++) value.activity.push("12:05:" + i + "  → 2026/12/25/DSCF43" + i + ".RAF");
+        }
         return value;
     }
 
@@ -297,6 +304,42 @@ Item {
                         + " · " + Math.floor(indicator.progress) + "%"
                     color: Theme.secondaryForeground
                     font.pixelSize: 11
+                }
+                // Même principe que la fenêtre des mises à jour : la sortie sous la barre.
+                Rectangle {
+                    visible: indicator.activityText.length > 0
+                    width: parent.width
+                    height: 170
+                    radius: 4
+                    color: Theme.crust
+                    border.color: Theme.border
+                    Flickable {
+                        id: activityView
+                        property bool follow: true
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        clip: true
+                        contentWidth: width
+                        contentHeight: activityOutput.implicitHeight
+                        boundsBehavior: Flickable.StopAtBounds
+                        // Suivre la fin, sauf si l'utilisateur est remonté lire.
+                        function toEnd() {
+                            if (follow) contentY = Math.max(0, contentHeight - height);
+                        }
+                        onContentHeightChanged: Qt.callLater(toEnd)
+                        onHeightChanged: Qt.callLater(toEnd)
+                        onMovementEnded: follow = atYEnd
+                        Text {
+                            id: activityOutput
+                            width: activityView.width
+                            text: indicator.activityText
+                            textFormat: Text.PlainText
+                            color: Theme.secondaryForeground
+                            font.family: "JetBrainsMono Nerd Font Mono"
+                            font.pixelSize: 10
+                            wrapMode: Text.WrapAnywhere
+                        }
+                    }
                 }
                 Text {
                     width: parent.width
