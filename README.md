@@ -55,12 +55,18 @@ flowchart LR
     S --> K[Kitty]
 ```
 
+Le thème est Catppuccin, avec Lavender comme couleur d'accent. Au login, Sway
+ouvre les programmes de travail sur leurs workspaces et range un terminal et
+Claude dans le scratchpad. Les mises à jour se lancent depuis l'Update Center de
+la barre, dans une fenêtre avec progression.
+
 Les responsabilités et dépendances sont détaillées dans
 [`docs/desktop.md`](docs/desktop.md) et [`docs/shell.md`](docs/shell.md).
 
 ## ✦ Preview
 
-Captures actuelles de QuickShell et SwayFX avec **Kitty** et un **Firefox de
+Captures d'octobre 2026, avant le passage à Catppuccin Lavender et la refonte de
+l'Update Center. On y voit QuickShell et SwayFX avec **Kitty** et un **Firefox de
 test sur ArchWiki**, sur le workspace 5. La vue d'ensemble a été prise dans
 une session de démonstration isolée, également sur le workspace 5, pour ne pas
 montrer les aperçus des autres workspaces personnels.
