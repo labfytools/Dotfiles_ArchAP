@@ -27,15 +27,6 @@ for_window [app_id="^com\.labfytools\.UpdateCenter"] floating enable, move posit
 # CONTRACT: seul cet app_id dédié est rangé ; les autres Kitty restent en place.
 for_window [app_id="^scratchpad-terminal$"] floating enable, move scratchpad
 
-#=================================================
-# Lardon
-#=================================================
-
-for_window [app_id="lardon-freecad-log"] floating enable
-for_window [app_id="lardon-freecad-log"] resize set width 850 px height 360 px
-for_window [app_id="lardon-freecad-log"] move position center
-for_window [app_id="lardon-freecad-log"] border pixel 2
-
 # WHY: les fenêtres CSD peuvent ignorer default_floating_border.
 # CONTRACT: toute fenêtre créée flottante utilise une bordure serveur de 2 px,
 # sans barre de titre ; client.* fournit Lavender au focus et Mocha hors focus.

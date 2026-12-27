@@ -24,7 +24,6 @@ mais il ne l'active pas. Les unités effectivement versionnées sous
 | maintenance | `clean-makepkg.service` | nettoyage du cache temporaire utilisateur |
 | Arch Sentinel | `arch-sentinel-sample.service/.timer` | collecte périodique légère |
 | Trainlog | `trainlog-btd.service`, `trainlog-syncd.service`, `trainlog-web.service` | intégrations locales facultatives, désactivées en décembre 2026 |
-| Lardon | `lardon-freecad.service`, `lardon3d-mobile.service` | reliquats : le projet Lardon 3D a été supprimé le 25 décembre 2026 |
 | autres | `hyprwhspr.service`, `protonmail-bridge.service` | intégrations déclenchées selon l'usage |
 
 Les unités Trainlog Bluetooth et synchronisation pointent désormais directement
