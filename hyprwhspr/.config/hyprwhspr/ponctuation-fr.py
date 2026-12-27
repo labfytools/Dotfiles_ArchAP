@@ -1,3 +1,4 @@
+import os
 import re
 import sys
 
@@ -46,13 +47,15 @@ FORMAT_FORMS = {
     "bullet": r"tir(?:et|er|é)(?:[- ]du[- ](?:6|six))?(?:[ \t]*[,.:]?[ \t]+)espace",
     "square_open": r"crochet ouvrant|ouvrir (?:le )?crochet",
     "square_close": r"crochet fermant|fermer (?:le )?crochet",
-    "paren_open": r"parenthèse ouvrante|ouvrir (?:la )?parenthèse",
-    "paren_close": r"parenthèse fermante|fermer (?:la )?parenthèse",
+    "paren_open": r"parenthèse ouvrante|ouv(?:rir|rez) (?:la )?parenth[eè]se",
+    "paren_close": r"parenthèse fermante|ferm(?:er|ez) (?:la )?parenth[eè]se",
     "dash": r"tiret(?:[- ]du[- ](?:6|six))?",
     "at": r"arr?obase",
     "vertical_bar": r"barre verticale|pipe",
     "space": r"espace",
     "tabulation": r"tabulation",
+    "quote_open": r"ouvrir les guillemets",
+    "quote_close": r"fermer les guillemets",
 }
 FORMAT_MARKERS = {name: chr(0xe180 + index) for index, name in enumerate(FORMAT_FORMS)}
 FORMAT_COMMAND = re.compile(
@@ -82,8 +85,9 @@ def apply_formatting(text):
     text = FORMAT_COMMAND.sub(replace_format, text)
     for command, symbol in (("square_open", "["), ("paren_open", "("), ("bullet", "- ")):
         text = re.sub(FORMAT_MARKERS[command] + HORIZONTAL + "*", lambda _: symbol, text)
-    for command, symbol in (("square_close", "]"), ("paren_close", ")")):
-        text = re.sub(HORIZONTAL + "*" + FORMAT_MARKERS[command], lambda _: symbol, text)
+    text = re.sub(HORIZONTAL + "*" + FORMAT_MARKERS["square_close"], "]", text)
+    text = re.sub("(?:" + HORIZONTAL + "*,)?" + HORIZONTAL + "*"
+                  + FORMAT_MARKERS["paren_close"], ")", text)
     text = text.replace(FORMAT_MARKERS["dash"], "-")
     text = text.replace(FORMAT_MARKERS["vertical_bar"], "|")
     text = re.sub(HORIZONTAL + "*" + FORMAT_MARKERS["at"] + HORIZONTAL + "*", "@", text)
@@ -134,11 +138,16 @@ def apply_inline_formatting(text):
     return text
 
 
-CODE_WORD = r"c[oô]te|backtick|accent (?:grave|`)"
+BACKTICK_WORD = r"back(?:tick|stick)s?|quotes?"
+CODE_WORD = rf"c[oô]te|{BACKTICK_WORD}|accent (?:grave|`)"
 CODE_DELIMITER = rf"(?<![\w'’\-])(?:{CODE_WORD})(?![\w'’\-])(?:[ \t]*[.,:;?!…]+)?"
-CODE_PAIR = re.compile(rf"{CODE_DELIMITER}(?P<inner>[^\r\n]+?){CODE_DELIMITER}", re.IGNORECASE)
+CODE_SPAN_OR_BACKTICK = re.compile(
+    rf"{CODE_DELIMITER}(?P<inner>[^\r\n]+?){CODE_DELIMITER}"
+    rf"|(?<![\w'’\-])(?:{BACKTICK_WORD})(?![\w'’\-])",
+    re.IGNORECASE,
+)
 CODE_FENCE = re.compile(
-    rf"[ \t]*(?<![\w'’\-])(?:triple|trois|3)[ \t]+(?:c[oô]tes?|backticks?|"
+    rf"[ \t]*(?<![\w'’\-])(?:triple|trois|3)[ \t]+(?:c[oô]tes?|back(?:tick|stick)s?|"
     r"""accents? (?:graves?|`)|quotes?|")(?![\w'’\-])(?:[ \t]*[.,:;?!…]+)?[ \t]*""",
     re.IGNORECASE,
 )
@@ -155,6 +164,8 @@ def apply_code_formatting(text):
     text = CODE_FENCE.sub(replace_fence, text)
 
     def replace_code(match):
+        if match["inner"] is None:
+            return "`"
         content = re.sub(r",[ \t]+$", "", match["inner"]).strip()
         if content.casefold() in {"à", "a"} and re.fullmatch(
             r"c[oô]te[ \t]+[àa][ \t]+c[oô]te[.,:;?!…]*", match[0], re.IGNORECASE,
@@ -164,7 +175,7 @@ def apply_code_formatting(text):
 
     if re.fullmatch(CODE_DELIMITER, text, re.IGNORECASE):
         return "`"
-    return CODE_PAIR.sub(replace_code, text)
+    return CODE_SPAN_OR_BACKTICK.sub(replace_code, text)
 
 
 UPPERCASE_MARKER = "\ue1b0"
@@ -234,11 +245,9 @@ def apply_commands(text):
     text = apply_inline_formatting(text)
     text = apply_code_formatting(text)
     text = MARK_COMMAND.sub(replace_mark, text)
+    text = re.sub(HORIZONTAL + "*" + FORMAT_MARKERS["quote_close"], "\u202f»", text)
+    text = re.sub(FORMAT_MARKERS["quote_open"] + HORIZONTAL + "*", "«\u202f", text)
     text = text.replace(FORMAT_MARKERS["tabulation"], "\t")
-    # Hyprwhspr retire les retours finaux du résultat de son hook.
-    # L'espace conserve le saut aussi quand la commande termine la dictée.
-    if text.endswith("\n"):
-        text += " "
     return text
 
 
@@ -258,9 +267,11 @@ def format_for_paste(text):
     )
     # Le service laisse le hook décider de l'espacement du collage.
     # Une commande terminée par un délimiteur ouvrant colle au texte suivant.
+    if text.endswith("\n"):
+        return text + ("\ue1b1" if os.environ.get("HYPRWHSPR_EXACT_NEWLINES") == "1" else " ")
     if text.rpartition("\n")[-1] in CALLOUT_HEADERS.values():
         return text
-    if not text or text in ("==", "**", "`") or text.endswith((" ", "\t", "[", "(", "-", "@")) or ends_with_no_space_script(text):
+    if not text or text in ("==", "**", "`") or text.endswith((" ", "\t", "«\u202f", "[", "(", "-", "@")) or ends_with_no_space_script(text):
         return text
     return text + " "
 

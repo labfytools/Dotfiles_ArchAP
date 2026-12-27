@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Strawberry
+GenericName=Music Player
+GenericName[fr]=Lecteur de musique
+Comment=Listen to your local music collection
+Comment[fr]=Écouter votre collection musicale locale
+Exec=/usr/bin/strawberry %U
+TryExec=/usr/bin/strawberry
+Icon=strawberry
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;audio;album;offline;
+Keywords[fr]=musique;audio;album;hors ligne;
+MimeType=audio/x-vorbis+ogg;audio/x-flac;audio/mpeg;audio/x-mp3;audio/x-m4a;audio/mp4;audio/x-wav;
+StartupWMClass=strawberry

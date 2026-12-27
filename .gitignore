@@ -36,3 +36,9 @@ bin/.local/bin/trainlog-bt-watch
 
 # Thèmes d’icônes fournis par les paquets Arch ; sources locales ignorées.
 icons/.icons/
+
+# Liens vers les fonds choisis, recréés par le réglage Apparence.
+labfy-appearance/.config/labfy-appearance/wallpapers/
+
+# Copies faites avant un changement de thème.
+*.avant-*

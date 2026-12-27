@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Immich
+Icon=/home/fy59/.mozilla/firefox/v9ybzf14.default-release/taskbartabs/icons/40f22022-70af-4784-81ee-100e6a56dc50.png
+Exec="/usr/lib/firefox/firefox" "-taskbar-tab" "40f22022-70af-4784-81ee-100e6a56dc50" "-new-window" "https://pic.labfytools.com/" "-profile" "/home/fy59/.mozilla/firefox/v9ybzf14.default-release" "-container" "0"
+

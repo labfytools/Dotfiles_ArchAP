@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Trainlog
+Icon=/home/fy59/.local/share/icons/hicolor/256x256/apps/trainlog.png
+Exec="/usr/lib/firefox/firefox" "-taskbar-tab" "fff5d4a7-84ff-4cbb-a023-bc16a379434b" "-new-window" "http://trainlog.perf" "-container" "0"
+

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Recrée les icônes Tela-circle-catppuccin-lavender : Tela Circle bleu, avec
+# son bleu remplacé par le Lavender de Catppuccin Mocha.
+set -euo pipefail
+
+source=${1:-/usr/share/icons/Tela-circle-blue}
+cible=${2:-${XDG_DATA_HOME:-$HOME/.local/share}/icons/Tela-circle-catppuccin-lavender}
+[[ -d $source ]] || { echo "Installe d'abord tela-circle-icon-theme-blue." >&2; exit 1; }
+[[ ! -e $cible ]] || { echo "$cible existe déjà, rien n'est modifié." >&2; exit 1; }
+
+mkdir -p "$(dirname "$cible")"
+cp -r --no-preserve=ownership "$source" "$cible"
+find "$cible" -name '*.svg' -type f -exec sed -i 's/#5677fc/#b4befe/gI' {} +
+sed -i 's/^Name=.*/Name=Tela circle Catppuccin Lavender/' "$cible/index.theme"
+rm -f "$cible/icon-theme.cache"
+gtk-update-icon-cache -q "$cible" 2>/dev/null || true
+echo "Icônes prêtes : $cible"

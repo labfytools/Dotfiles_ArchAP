@@ -1,0 +1,5 @@
+# Fichiers du dépôt qui ne se déploient pas dans $HOME.
+^/root
+__pycache__
+^/README.*
+\.bak.*

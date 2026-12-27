@@ -1,0 +1,24 @@
+[Default Applications]
+x-scheme-handler/dzr=deezer-desktop.desktop
+x-scheme-handler/deezer=deezer-desktop.desktop
+x-scheme-handler/mailto=userapp-Thunderbird-VEQPQ3.desktop
+message/rfc822=userapp-Thunderbird-VEQPQ3.desktop
+x-scheme-handler/mid=userapp-Thunderbird-VEQPQ3.desktop
+application/pdf=org.gnome.Evince.desktop
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-AHRHR3.desktop
+x-scheme-handler/codex=chatgpt.desktop
+text/html=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/about=firefox.desktop
+x-scheme-handler/unknown=firefox.desktop
+
+[Added Associations]
+x-scheme-handler/mailto=userapp-Thunderbird-VEQPQ3.desktop;userapp-Thunderbird-FDR3P3.desktop;
+x-scheme-handler/mid=userapp-Thunderbird-VEQPQ3.desktop;userapp-Thunderbird-FDR3P3.desktop;
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-AHRHR3.desktop;
+
+[Removed Associations]
+x-scheme-handler/http=chatgpt.desktop;
+x-scheme-handler/https=chatgpt.desktop;
+text/html=chatgpt.desktop;

@@ -1,0 +1,10 @@
+@import "WhiteSur/colors/light.css";
+@import "WhiteSur/colors/dark.css";
+
+@import "WhiteSur/pages/common.css";
+@import "WhiteSur/pages/newtab.css";
+@import "WhiteSur/pages/reader.css";
+@import "WhiteSur/pages/privatebrowsing.css";
+@import "catppuccin/pages-firefox.css";
+@import "catppuccin/whatsapp.css";
+@import "catppuccin/immich.css";

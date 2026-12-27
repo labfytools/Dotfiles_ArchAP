@@ -1,0 +1,9 @@
+[sie][EchoCanceller#0]
+echoCancellerMobileMode=true
+enableAGC=false
+noiseSuppressionLevel=3
+
+[soe][EchoCanceller#0]
+echoCancellerEnforceHighPass=false
+enableEchoCanceller=false
+enableNoiseSuppression=false

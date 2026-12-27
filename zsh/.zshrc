@@ -487,3 +487,49 @@ export PATH="$PATH:$ANDROID_HOME/platform-tools"
 
 # Dédupliquer réellement le tableau après toutes les initialisations (pyenv inclus).
 path=("${path[@]}")
+
+# Télécharger un album YouTube Music dans l'audiothèque
+_labfy_album_musique() {
+    local lien
+    local dossier="$HOME/Music/A_trier"
+    local -a auth_args=()
+
+    if [[ ${1-} == --firefox ]]; then
+        auth_args=(--cookies-from-browser firefox)
+        shift
+    fi
+
+    case $# in
+        0)
+            printf 'Colle le lien de l’album puis Entrée : '
+            IFS= read -r lien || return 1
+            ;;
+        1) lien=$1 ;;
+        *)
+            print -u2 'Utilisation : album-musique [--firefox] [lien]'
+            return 2
+            ;;
+    esac
+
+    if [[ -z "$lien" ]]; then
+        print -u2 'Le lien de l’album est vide.'
+        return 2
+    fi
+
+    mkdir -p -- "$dossier" || return 1
+    ( umask 0007; command flock -n "$HOME/Music/.labfy-music.lock" yt-dlp --yes-playlist --abort-on-error "${auth_args[@]}" \
+        -f bestaudio -x --audio-format best \
+        --embed-metadata \
+        --parse-metadata '%(album,playlist_title)s:%(meta_album)s' \
+        --parse-metadata '%(track_number,playlist_index)s:%(meta_track)s' \
+        -P "$dossier" \
+        -o '%(playlist_index)02d - %(title).150B [%(id)s].%(ext)s' \
+        -- "$lien" )
+}
+alias album-musique='noglob _labfy_album_musique'
+
+# Audiothèque partagée et import karaoké
+alias tri-musique='"$HOME/.local/bin/musique-tri"'
+alias pochettes-musique='"$HOME/.local/bin/musique-pochettes"'
+alias paroles-musique='"$HOME/.local/bin/paroles-musique"'
+alias kara='noglob "$HOME/.local/bin/kara"'

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=WhatsApp Web
+Icon=/home/fy59/.mozilla/firefox/v9ybzf14.default-release/taskbartabs/icons/fcd72ebe-94c5-4209-b3f6-bbaa7784cded.png
+Exec="/usr/lib/firefox/firefox" "-taskbar-tab" "fcd72ebe-94c5-4209-b3f6-bbaa7784cded" "-new-window" "https://web.whatsapp.com/" "-container" "0"
+

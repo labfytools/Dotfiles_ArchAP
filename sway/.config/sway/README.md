@@ -5,7 +5,7 @@ Les couleurs et variables d'apparence viennent du
 `theme-default.conf` assure le démarrage Mocha avant génération ;
 `generated/theme.conf` est l'état runtime créé atomiquement par
 `bin/.local/bin/generate-appearance.py` depuis la palette QuickShell.
-`wallpaper-default.conf` définit le repli bleu `fill` ;
+`wallpaper-default.conf` définit le fond de repli `fill` ;
 `generated/wallpaper.conf` redéfinit seulement `$wallpaper`. Une unique
 directive `output * bg $wallpaper fill` applique le résultat. Le glob
 `generated/*.conf` peut être vide et le repli reste valide. Les chemins

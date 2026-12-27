@@ -1,0 +1,11 @@
+[Unit]
+Description=Flo Méca – rapatrie les ordres signés et les efface du serveur
+After=carstio-local.service
+RequiresMountsFor=%h
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/podman container exists flo-carstio-app
+ExecStart=/usr/bin/podman exec flo-carstio-app php -d openssl.cafile=/var/www/html/var/flo/ca-bundle.pem bin/console app:signatures:sync --no-ansi
+TimeoutStartSec=180
+Nice=10

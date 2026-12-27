@@ -34,35 +34,21 @@ git submodule update --init --recursive
 
 La branche `0.1.0` fournit un snapshot historique stable avec son propre
 contrat de déploiement ; ne pas lui appliquer aveuglément la liste Stow actuelle.
-Pour l'état courant et ses 29 packages, utiliser `main` et ce guide.
+Pour l'état courant, utiliser `main` et ce guide.
 Pour l'ancien snapshot, basculer explicitement avec `git switch 0.1.0` et
 suivre la documentation livrée dans ce tag.
 
-## 4. Restaurer les paquets officiels
+## 4. Restaurer les paquets et la configuration
 
-Comparer `.assets/pkglist-pacman.txt` avec le socle déjà installé par
-`arch-system`. Installer uniquement les entrées encore pertinentes et éviter
-de transformer une capture historique en commande aveugle.
+```bash
+./install.sh --simuler
+./install.sh --paquets
+```
 
-## 5. Restaurer les paquets AUR/foreign
+Le détail est dans le [guide d'installation](installation.md). Les paquets AUR
+disparus sont signalés à la fin et demandent une décision au cas par cas.
 
-Examiner chaque entrée de `.assets/pkglist-aur.txt`, retrouver sa source et la
-reconstruire avec un processus AUR maîtrisé. Les paquets locaux ou disparus
-exigent une décision spécifique ; aucun helper AUR n'est supposé magique.
-
-## 6. Déployer Stow
-
-Suivre le [guide d'installation](installation.md) : définir explicitement les
-29 packages, exécuter le dry-run, résoudre les conflits, puis seulement lancer
-le déploiement réel. `docs/` et `.assets/` ne sont pas déployés.
-
-Installer les thèmes d’icônes utilisés via les paquets (cf. [icônes](icons.md)) :
-il n’est pas nécessaire de restaurer un dossier `~/.icons` versionné.
-**Exception pour l'apparence à l'identique :** la version locale de
-`Tela-circle-blue` diffère de celle de Pacman. Sauvegarder/restaurer l'archive
-`icons-active-local-20261101.tar.zst` hors Git si cette variante est souhaitée.
-
-## 7. Restaurer les services
+## 5. Restaurer les services
 
 - recharger et vérifier `systemd --user` ;
 - confirmer les liens d'activation versionnés ;
@@ -71,7 +57,7 @@ il n’est pas nécessaire de restaurer un dossier `~/.icons` versionné.
 - restaurer les services système à partir d'`arch-system`, en utilisant les
   snapshots `.assets/enabled-*.txt` comme contrôle croisé.
 
-## 8. Restaurer les projets externes
+## 6. Restaurer les projets externes
 
 Cloner ou reconstruire les projets et outils listés dans
 [`external-tools.md`](../.assets/external-tools.md), notamment Trainlog,
@@ -79,7 +65,7 @@ Arch Sentinel et les outils 3D locaux. Recréer leurs builds et liens
 utilisateur selon leurs propres instructions. Le dépôt de dotfiles ne contient
 pas leur code.
 
-## 9. Restaurer les secrets et données
+## 7. Restaurer les secrets et données
 
 Depuis une sauvegarde chiffrée et hors Git, restaurer selon le besoin :
 
@@ -92,7 +78,7 @@ Depuis une sauvegarde chiffrée et hors Git, restaurer selon le besoin :
 Ne copier aucun de ces éléments dans le dépôt. Vérifier leurs permissions
 avant de lancer les applications.
 
-## 10. Valider
+## 8. Valider
 
 ```bash
 git -C "$HOME/.dotfiles" status --short

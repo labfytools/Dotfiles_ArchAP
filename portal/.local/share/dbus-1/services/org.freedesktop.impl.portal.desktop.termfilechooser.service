@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.termfilechooser
+Exec=/home/fy59/.local/libexec/xdg-desktop-portal-termfilechooser
+

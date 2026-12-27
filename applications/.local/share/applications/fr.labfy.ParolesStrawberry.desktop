@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Parole
+Comment=Gérer la bibliothèque musicale et ses paroles
+Exec=/usr/bin/python3 -B "/home/fy59/Documents/Development/kara-classic-release-lrc-session/bin/paroles-strawberry"
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupNotify=true
+Actions=ImportAlbums;
+
+[Desktop Action ImportAlbums]
+Name=Importer des albums
+Exec=/usr/bin/python3 -B "/home/fy59/Documents/Development/kara-classic-release-lrc-session/bin/paroles-strawberry" --import

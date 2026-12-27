@@ -1,0 +1,842 @@
+/* WhatsApp Web en Catppuccin Mocha Lavender, clair ou sombre.
+   Compilé depuis catppuccin/userstyles (MIT), styles/whatsapp-web 2026.08.16. */
+@-moz-document domain("web.whatsapp.com") {
+  /* Note: Some variables appear to be applied on :root,
+  but without using :has there doesn't seem to be a good
+  way to target the root whenever a certain theme is applied.
+  */
+  :root:has( > :not(.dark)),
+  :root .color-refresh,
+  .color-refresh,
+  .app-wrapper-web.app-wrapper-web,
+  .app-wrapper-web.app-wrapper-web:root {
+    color-scheme: dark !important;
+    --WDS-accent: #b4befe !important;
+    --WDS-accent-RGB: 180, 190, 254 !important;
+    --WDS-accent-rgb: 180, 190, 254 !important;
+    --WDS-accent-deemphasized: rgba(180, 190, 254, 0.3) !important;
+    --WDS-accent-deemphasized-RGB: 180, 190, 254 !important;
+    --WDS-accent-deemphasized-rgb: 180, 190, 254 !important;
+    --WDS-accent-emphasized: #e6eaff !important;
+    --WDS-accent-emphasized-RGB: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-accent-emphasized-rgb: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-secondary-negative: #f38ba8 !important;
+    --WDS-secondary-negative-RGB: 243, 139, 168 !important;
+    --WDS-secondary-negative-rgb: 243, 139, 168 !important;
+    --WDS-secondary-negative-deemphasized: rgba(243, 139, 168, 0.3) !important;
+    --WDS-secondary-negative-deemphasized-RGB: 243, 139, 168 !important;
+    --WDS-secondary-negative-deemphasized-rgb: 243, 139, 168 !important;
+    --WDS-secondary-negative-emphasized: #f38ba8 !important;
+    --WDS-secondary-negative-emphasized-RGB: 243, 139, 168 !important;
+    --WDS-secondary-negative-emphasized-rgb: 243, 139, 168 !important;
+    --WDS-secondary-positive: #a6e3a1 !important;
+    --WDS-secondary-positive-RGB: 166, 227, 161 !important;
+    --WDS-secondary-positive-rgb: 166, 227, 161 !important;
+    --WDS-secondary-positive-deemphasized: rgba(166, 227, 161, 0.3) !important;
+    --WDS-secondary-positive-deemphasized-RGB: 166, 227, 161 !important;
+    --WDS-secondary-positive-deemphasized-rgb: 166, 227, 161 !important;
+    --WDS-secondary-warning: #f9e2af !important;
+    --WDS-secondary-warning-RGB: 249, 226, 175 !important;
+    --WDS-secondary-warning-rgb: 249, 226, 175 !important;
+    --WDS-secondary-warning-deemphasized: rgba(249, 226, 175, 0.3) !important;
+    --WDS-secondary-warning-deemphasized-RGB: 249, 226, 175 !important;
+    --WDS-secondary-warning-deemphasized-rgb: 249, 226, 175 !important;
+    --WDS-content-default: #cdd6f4 !important;
+    --WDS-content-default-RGB: 205, 214, 244 !important;
+    --WDS-content-default-rgb: 205, 214, 244 !important;
+    --WDS-content-deemphasized: #9399b2 !important;
+    --WDS-content-deemphasized-RGB: 147, 153, 178 !important;
+    --WDS-content-deemphasized-rgb: 147, 153, 178 !important;
+    --WDS-content-disabled: rgba(205, 214, 244, 0.5) !important;
+    --WDS-content-disabled-RGB: 205, 214, 244 !important;
+    --WDS-content-disabled-rgb: 205, 214, 244 !important;
+    --WDS-content-on-accent: #11111b !important;
+    --WDS-content-on-accent-RGB: 17, 17, 27 !important;
+    --WDS-content-on-accent-rgb: 17, 17, 27 !important;
+    --WDS-content-action-default: #b4befe !important;
+    --WDS-content-action-default-RGB: 180, 190, 254 !important;
+    --WDS-content-action-default-rgb: 180, 190, 254 !important;
+    --WDS-content-action-emphasized: #e6eaff !important;
+    --WDS-content-action-emphasized-RGB: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-content-action-emphasized-rgb: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-content-external-link: #89b4fa !important;
+    --WDS-content-external-link-RGB: 137, 180, 250 !important;
+    --WDS-content-external-link-rgb: 137, 180, 250 !important;
+    --WDS-content-inverse: #11111b !important;
+    --WDS-content-inverse-RGB: 17, 17, 27 !important;
+    --WDS-content-inverse-rgb: 17, 17, 27 !important;
+    --WDS-content-read: #89b4fa !important;
+    --WDS-content-read-RGB: 137, 180, 250 !important;
+    --WDS-content-read-rgb: 137, 180, 250 !important;
+    --WDS-background-wash-inset: #11111b !important;
+    --WDS-background-wash-inset-RGB: 17, 17, 27 !important;
+    --WDS-background-wash-inset-rgb: 17, 17, 27 !important;
+    --WDS-background-wash-plain: #11111b !important;
+    --WDS-background-wash-plain-RGB: 17, 17, 27 !important;
+    --WDS-background-wash-plain-rgb: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-plain: #11111b !important;
+    --WDS-background-elevated-wash-plain-RGB: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-plain-rgb: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-inset: #11111b !important;
+    --WDS-background-elevated-wash-inset-RGB: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-inset-rgb: 17, 17, 27 !important;
+    --WDS-background-dimmer: rgba(0, 0, 0, 0.3) !important;
+    --WDS-background-dimmer-RGB: 0, 0, 0 !important;
+    --WDS-background-dimmer-rgb: 0, 0, 0 !important;
+    --WDS-modal-backdrop-solid: #11111b !important;
+    --WDS-modal-backdrop-solid-RGB: 17, 17, 27 !important;
+    --WDS-modal-backdrop-solid-rgb: 17, 17, 27 !important;
+    --WDS-surface-default: #181825 !important;
+    --WDS-surface-default-RGB: 24, 24, 37 !important;
+    --WDS-surface-default-rgb: 24, 24, 37 !important;
+    --background-default: var(--WDS-surface-default) !important;
+    --search-container-background: var(--WDS-surface-default) !important;
+    --WDS-surface-emphasized: #1e1e2e !important;
+    --WDS-surface-emphasized-RGB: 30, 30, 46 !important;
+    --WDS-surface-emphasized-rgb: 30, 30, 46 !important;
+    --WDS-surface-elevated-default: #1e1e2e !important;
+    --WDS-surface-elevated-default-RGB: 30, 30, 46 !important;
+    --WDS-surface-elevated-default-rgb: 30, 30, 46 !important;
+    --WDS-surface-elevated-emphasized: #303042 !important;
+    --WDS-surface-elevated-emphasized-RGB: 47.5, 48.4, 65.8 !important;
+    --WDS-surface-elevated-emphasized-rgb: 47.5, 48.4, 65.8 !important;
+    --WDS-surface-highlight: rgba(205, 214, 244, 0.2) !important;
+    --WDS-surface-highlight-RGB: 205, 214, 244 !important;
+    --WDS-surface-highlight-rgb: 205, 214, 244 !important;
+    --WDS-surface-inverse: #cdd6f4 !important;
+    --WDS-surface-inverse-RGB: 205, 214, 244 !important;
+    --WDS-surface-inverse-rgb: 205, 214, 244 !important;
+    --WDS-surface-pressed: rgba(205, 214, 244, 0.2) !important;
+    --WDS-surface-pressed-RGB: 205, 214, 244 !important;
+    --WDS-surface-pressed-rgb: 205, 214, 244 !important;
+    --WDS-lines-divider: rgba(205, 214, 244, 0.1) !important;
+    --WDS-lines-divider-RGB: 205, 214, 244 !important;
+    --WDS-lines-divider-rgb: 205, 214, 244 !important;
+    --WDS-lines-outline-default: #6c7086 !important;
+    --WDS-lines-outline-default-RGB: 108, 112, 134 !important;
+    --WDS-lines-outline-default-rgb: 108, 112, 134 !important;
+    --WDS-lines-outline-deemphasized: rgba(205, 214, 244, 0.3) !important;
+    --WDS-lines-outline-deemphasized-RGB: 205, 214, 244 !important;
+    --WDS-lines-outline-deemphasized-rgb: 205, 214, 244 !important;
+    --WDS-persistent-activity-indicator: rgba(166, 227, 161, 0.9) !important;
+    --WDS-persistent-activity-indicator-RGB: 166, 227, 161 !important;
+    --WDS-persistent-activity-indicator-rgb: 166, 227, 161 !important;
+    --WDS-persistent-always-black: #000 !important;
+    --WDS-persistent-always-black-RGB: 0, 0, 0 !important;
+    --WDS-persistent-always-black-rgb: 0, 0, 0 !important;
+    --WDS-persistent-always-white: #fff !important;
+    --WDS-persistent-always-white-RGB: 255, 255, 255 !important;
+    --WDS-persistent-always-white-rgb: 255, 255, 255 !important;
+    --WDS-persistent-always-branded: #b4befe !important;
+    --WDS-persistent-always-branded-RGB: 180, 190, 254 !important;
+    --WDS-persistent-always-branded-rgb: 180, 190, 254 !important;
+    --WDS-systems-bubble-surface-incoming: #1e1e2e !important;
+    --WDS-systems-bubble-surface-incoming-RGB: 30, 30, 46 !important;
+    --WDS-systems-bubble-surface-incoming-rgb: 30, 30, 46 !important;
+    --WDS-systems-bubble-surface-outgoing: #3c3e58 !important;
+    --WDS-systems-bubble-surface-outgoing-RGB: 60, 62, 87.6 !important;
+    --WDS-systems-bubble-surface-outgoing-rgb: 60, 62, 87.6 !important;
+    --WDS-systems-bubble-content-deemphasized: rgba(205, 214, 244, 0.5) !important;
+    --WDS-systems-bubble-content-deemphasized-RGB: 205, 214, 244 !important;
+    --WDS-systems-bubble-content-deemphasized-rgb: 205, 214, 244 !important;
+    --WDS-systems-bubble-surface-overlay: #181825 !important;
+    --WDS-systems-bubble-surface-overlay-RGB: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-overlay-rgb: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-system: #181825 !important;
+    --WDS-systems-bubble-surface-system-RGB: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-system-rgb: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-e2e: #454041 !important;
+    --WDS-systems-bubble-surface-e2e-RGB: 69, 64.4, 64.6 !important;
+    --WDS-systems-bubble-surface-e2e-rgb: 69, 64.4, 64.6 !important;
+    --WDS-systems-bubble-content-e2e: #f9e2af !important;
+    --WDS-systems-bubble-content-e2e-RGB: 249, 226, 175 !important;
+    --WDS-systems-bubble-content-e2e-rgb: 249, 226, 175 !important;
+    --WDS-systems-bubble-surface-business: #314048 !important;
+    --WDS-systems-bubble-surface-business-RGB: 48.8, 64.4, 72.2 !important;
+    --WDS-systems-bubble-surface-business-rgb: 48.8, 64.4, 72.2 !important;
+    --WDS-systems-chat-surface-composer: #1e1e2e !important;
+    --WDS-systems-chat-surface-composer-RGB: 30, 30, 46 !important;
+    --WDS-systems-chat-surface-composer-rgb: 30, 30, 46 !important;
+    --WDS-systems-chat-background-wallpaper: #11111b !important;
+    --WDS-systems-chat-background-wallpaper-RGB: 17, 17, 27 !important;
+    --WDS-systems-chat-background-wallpaper-rgb: 17, 17, 27 !important;
+    --WDS-systems-chat-foreground-wallpaper: #181825 !important;
+    --WDS-systems-chat-foreground-wallpaper-RGB: 24, 24, 37 !important;
+    --WDS-systems-chat-foreground-wallpaper-rgb: 24, 24, 37 !important;
+    --WDS-systems-chat-surface-tray: #1e1e2e !important;
+    --WDS-systems-chat-surface-tray-RGB: 30, 30, 46 !important;
+    --WDS-systems-chat-surface-tray-rgb: 30, 30, 46 !important;
+    --WDS-systems-status-seen: rgba(205, 214, 244, 0.5) !important;
+    --WDS-systems-status-seen-RGB: 205, 214, 244 !important;
+    --WDS-systems-status-seen-rgb: 205, 214, 244 !important;
+    --WDS-components-platform-gesture-bar: rgba(17, 17, 27, 0.5) !important;
+    --WDS-components-platform-gesture-bar-RGB: 17, 17, 27 !important;
+    --WDS-components-platform-gesture-bar-rgb: 17, 17, 27 !important;
+    --WDS-components-platform-status-bar: rgba(17, 17, 27, 0.8) !important;
+    --WDS-components-platform-status-bar-RGB: 17, 17, 27 !important;
+    --WDS-components-platform-status-bar-rgb: 17, 17, 27 !important;
+    --WDS-components-surface-nav-bar: #1e1e2e !important;
+    --WDS-components-surface-nav-bar-RGB: 30, 30, 46 !important;
+    --WDS-components-surface-nav-bar-rgb: 30, 30, 46 !important;
+    --WDS-app-wash: #313244 !important;
+    --WDS-app-wash-RGB: 49, 50, 68 !important;
+    --WDS-app-wash-rgb: 49, 50, 68 !important;
+    --WDS-white: #11111b !important;
+    --WDS-white-RGB: 17, 17, 27 !important;
+    --WDS-white-rgb: 17, 17, 27 !important;
+    --white: #11111b !important;
+    --white-rgb: 17, 17, 27 !important;
+    --attachment-type-stickers-color: #a6e3a1 !important;
+    --attachment-type-stickers-color-rgb: 166, 227, 161 !important;
+    --attachment-type-polls-color: #f9e2af !important;
+    --attachment-type-polls-color-rgb: 249, 226, 175 !important;
+    --attachment-type-contacts-color: #89dceb !important;
+    --attachment-type-contacts-color-rgb: 137, 220, 235 !important;
+    --attachment-type-camera-color: #f5c2e7 !important;
+    --attachment-type-camera-color-rgb: 245, 194, 231 !important;
+    --attachment-type-photos-color: #89b4fa !important;
+    --attachment-type-photos-color-rgb: 137, 180, 250 !important;
+    --attachment-type-documents-color: #cba6f7 !important;
+    --attachment-type-documents-color-rgb: 203, 166, 247 !important;
+    --attachment-type-audio-color: #fab387 !important;
+    --attachment-type-audio-color-rgb: 250, 179, 135 !important;
+    /* \/ Note: Seems to be overwritten by a generated
+    CSS variable, so has no effect :( */
+    --attachment-type-event-color: #f5c2e7 !important;
+    --attachment-type-event-color-rgb: 245, 194, 231 !important;
+    --toast-background: #45475a !important;
+    --toast-background-rgb: 69, 71, 90 !important;
+    --toast-text: #cdd6f4 !important;
+    --toast-text-rgb: 205, 214, 244 !important;
+    --picker-background: #45475a !important;
+    --picker-background-rgb: 69, 71, 90 !important;
+    --butterbar-blue-nux-background: #89dceb !important;
+    --butterbar-blue-nux-background-rgb: 137, 220, 235 !important;
+    --butterbar-blue-nux-icon-background: #20a3bb !important;
+    --butterbar-blue-nux-icon-background-rgb: 31.73913043, 163.45652174, 187.26086957 !important;
+    --blue-light: #89b4fa !important;
+    --blue-light-rgb: 137, 180, 250 !important;
+    --gray-500: #9399b2 !important;
+    --gray-500-rgb: 147, 153, 178 !important;
+    --focus-animation: #5a5e81 !important;
+    --focus-animation-rgb: 90, 94, 129.2 !important;
+    --focus-animation-deeper: #4b4e6c !important;
+    --focus-animation-deeper-rgb: 75, 78, 108.4 !important;
+    --startup-icon: #45475a !important;
+    --startup-icon-rgb: 69, 71, 90 !important;
+    --startup-background: #11111b !important;
+    --startup-background-rgb: 17, 17, 27 !important;
+    --progress-background: #313244 !important;
+    --progress-background-rgb: 49, 50, 68 !important;
+    /* "About AI messages" icon */
+    /* TODO: Meta AI/other bot colours */
+    /* Toasts */
+    /* Date picker */
+    --date-picker-text-color: #cdd6f4 !important;
+    --date-picker-text-color-rgb: 205, 214, 244 !important;
+  }
+  :root:has( > :not(.dark)) ::selection,
+  :root .color-refresh ::selection,
+  .color-refresh ::selection,
+  .app-wrapper-web.app-wrapper-web ::selection,
+  .app-wrapper-web.app-wrapper-web:root ::selection {
+    background-color: rgba(180, 190, 254, 0.3);
+  }
+  :root:has( > :not(.dark)) input::placeholder,
+  :root .color-refresh input::placeholder,
+  .color-refresh input::placeholder,
+  .app-wrapper-web.app-wrapper-web input::placeholder,
+  .app-wrapper-web.app-wrapper-web:root input::placeholder,
+  :root:has( > :not(.dark)) textarea::placeholder,
+  :root .color-refresh textarea::placeholder,
+  .color-refresh textarea::placeholder,
+  .app-wrapper-web.app-wrapper-web textarea::placeholder,
+  .app-wrapper-web.app-wrapper-web:root textarea::placeholder {
+    color: #a6adc8 !important;
+  }
+  :root:has( > :not(.dark)) .st0,
+  :root .color-refresh .st0,
+  .color-refresh .st0,
+  .app-wrapper-web.app-wrapper-web .st0,
+  .app-wrapper-web.app-wrapper-web:root .st0 {
+    fill: #b4befe !important;
+    stroke: #313244;
+  }
+  :root:has( > :not(.dark)) input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  :root .color-refresh input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .color-refresh input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  :root:has( > :not(.dark)) input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  :root .color-refresh input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .color-refresh input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  :root:has( > :not(.dark)) input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  :root .color-refresh input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .color-refresh input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  :root:has( > :not(.dark)) input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  :root .color-refresh input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .color-refresh input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  :root:has( > :not(.dark)) input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  :root .color-refresh input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .color-refresh input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  :root:has( > :not(.dark)) input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  :root .color-refresh input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .color-refresh input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  :root:has( > :not(.dark)) input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  :root .color-refresh input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .color-refresh input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .app-wrapper-web.app-wrapper-web input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .app-wrapper-web.app-wrapper-web:root input[type="date"]::-webkit-datetime-edit-day-field:focus {
+    background-color: #b4befe;
+    color: #11111b;
+  }
+  :root:has( > :not(.dark)) [data-icon="wa-wordmark-refreshed"] path,
+  :root .color-refresh [data-icon="wa-wordmark-refreshed"] path,
+  .color-refresh [data-icon="wa-wordmark-refreshed"] path,
+  .app-wrapper-web.app-wrapper-web [data-icon="wa-wordmark-refreshed"] path,
+  .app-wrapper-web.app-wrapper-web:root [data-icon="wa-wordmark-refreshed"] path {
+    fill: currentcolor;
+  }
+  :root:has( > :not(.dark)) #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  :root .color-refresh #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .color-refresh #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .app-wrapper-web.app-wrapper-web #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .app-wrapper-web.app-wrapper-web:root #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])) {
+    color: var(--WDS-accent-emphasized);
+  }
+  :root:has( > :not(.dark)) .react-calendar__tile:disabled,
+  :root .color-refresh .react-calendar__tile:disabled,
+  .color-refresh .react-calendar__tile:disabled,
+  .app-wrapper-web.app-wrapper-web .react-calendar__tile:disabled,
+  .app-wrapper-web.app-wrapper-web:root .react-calendar__tile:disabled {
+    color: #a6adc8;
+  }
+  :root:has( > :not(.dark)) .react-calendar__month-view__days__day--neighboringMonth,
+  :root .color-refresh .react-calendar__month-view__days__day--neighboringMonth,
+  .color-refresh .react-calendar__month-view__days__day--neighboringMonth,
+  .app-wrapper-web.app-wrapper-web .react-calendar__month-view__days__day--neighboringMonth,
+  .app-wrapper-web.app-wrapper-web:root .react-calendar__month-view__days__day--neighboringMonth {
+    color: #9399b2;
+  }
+  :root:has(> .dark),
+  .dark.color-refresh,
+  .color-refresh.dark,
+  .dark .app-wrapper-web.app-wrapper-web,
+  .dark .app-wrapper-web.app-wrapper-web:root {
+    color-scheme: dark !important;
+    --WDS-accent: #b4befe !important;
+    --WDS-accent-RGB: 180, 190, 254 !important;
+    --WDS-accent-rgb: 180, 190, 254 !important;
+    --WDS-accent-deemphasized: rgba(180, 190, 254, 0.3) !important;
+    --WDS-accent-deemphasized-RGB: 180, 190, 254 !important;
+    --WDS-accent-deemphasized-rgb: 180, 190, 254 !important;
+    --WDS-accent-emphasized: #e6eaff !important;
+    --WDS-accent-emphasized-RGB: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-accent-emphasized-rgb: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-secondary-negative: #f38ba8 !important;
+    --WDS-secondary-negative-RGB: 243, 139, 168 !important;
+    --WDS-secondary-negative-rgb: 243, 139, 168 !important;
+    --WDS-secondary-negative-deemphasized: rgba(243, 139, 168, 0.3) !important;
+    --WDS-secondary-negative-deemphasized-RGB: 243, 139, 168 !important;
+    --WDS-secondary-negative-deemphasized-rgb: 243, 139, 168 !important;
+    --WDS-secondary-negative-emphasized: #f38ba8 !important;
+    --WDS-secondary-negative-emphasized-RGB: 243, 139, 168 !important;
+    --WDS-secondary-negative-emphasized-rgb: 243, 139, 168 !important;
+    --WDS-secondary-positive: #a6e3a1 !important;
+    --WDS-secondary-positive-RGB: 166, 227, 161 !important;
+    --WDS-secondary-positive-rgb: 166, 227, 161 !important;
+    --WDS-secondary-positive-deemphasized: rgba(166, 227, 161, 0.3) !important;
+    --WDS-secondary-positive-deemphasized-RGB: 166, 227, 161 !important;
+    --WDS-secondary-positive-deemphasized-rgb: 166, 227, 161 !important;
+    --WDS-secondary-warning: #f9e2af !important;
+    --WDS-secondary-warning-RGB: 249, 226, 175 !important;
+    --WDS-secondary-warning-rgb: 249, 226, 175 !important;
+    --WDS-secondary-warning-deemphasized: rgba(249, 226, 175, 0.3) !important;
+    --WDS-secondary-warning-deemphasized-RGB: 249, 226, 175 !important;
+    --WDS-secondary-warning-deemphasized-rgb: 249, 226, 175 !important;
+    --WDS-content-default: #cdd6f4 !important;
+    --WDS-content-default-RGB: 205, 214, 244 !important;
+    --WDS-content-default-rgb: 205, 214, 244 !important;
+    --WDS-content-deemphasized: #9399b2 !important;
+    --WDS-content-deemphasized-RGB: 147, 153, 178 !important;
+    --WDS-content-deemphasized-rgb: 147, 153, 178 !important;
+    --WDS-content-disabled: rgba(205, 214, 244, 0.5) !important;
+    --WDS-content-disabled-RGB: 205, 214, 244 !important;
+    --WDS-content-disabled-rgb: 205, 214, 244 !important;
+    --WDS-content-on-accent: #11111b !important;
+    --WDS-content-on-accent-RGB: 17, 17, 27 !important;
+    --WDS-content-on-accent-rgb: 17, 17, 27 !important;
+    --WDS-content-action-default: #b4befe !important;
+    --WDS-content-action-default-RGB: 180, 190, 254 !important;
+    --WDS-content-action-default-rgb: 180, 190, 254 !important;
+    --WDS-content-action-emphasized: #e6eaff !important;
+    --WDS-content-action-emphasized-RGB: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-content-action-emphasized-rgb: 230.32894737, 233.61842105, 254.67105263 !important;
+    --WDS-content-external-link: #89b4fa !important;
+    --WDS-content-external-link-RGB: 137, 180, 250 !important;
+    --WDS-content-external-link-rgb: 137, 180, 250 !important;
+    --WDS-content-inverse: #11111b !important;
+    --WDS-content-inverse-RGB: 17, 17, 27 !important;
+    --WDS-content-inverse-rgb: 17, 17, 27 !important;
+    --WDS-content-read: #89b4fa !important;
+    --WDS-content-read-RGB: 137, 180, 250 !important;
+    --WDS-content-read-rgb: 137, 180, 250 !important;
+    --WDS-background-wash-inset: #11111b !important;
+    --WDS-background-wash-inset-RGB: 17, 17, 27 !important;
+    --WDS-background-wash-inset-rgb: 17, 17, 27 !important;
+    --WDS-background-wash-plain: #11111b !important;
+    --WDS-background-wash-plain-RGB: 17, 17, 27 !important;
+    --WDS-background-wash-plain-rgb: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-plain: #11111b !important;
+    --WDS-background-elevated-wash-plain-RGB: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-plain-rgb: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-inset: #11111b !important;
+    --WDS-background-elevated-wash-inset-RGB: 17, 17, 27 !important;
+    --WDS-background-elevated-wash-inset-rgb: 17, 17, 27 !important;
+    --WDS-background-dimmer: rgba(0, 0, 0, 0.3) !important;
+    --WDS-background-dimmer-RGB: 0, 0, 0 !important;
+    --WDS-background-dimmer-rgb: 0, 0, 0 !important;
+    --WDS-modal-backdrop-solid: #11111b !important;
+    --WDS-modal-backdrop-solid-RGB: 17, 17, 27 !important;
+    --WDS-modal-backdrop-solid-rgb: 17, 17, 27 !important;
+    --WDS-surface-default: #181825 !important;
+    --WDS-surface-default-RGB: 24, 24, 37 !important;
+    --WDS-surface-default-rgb: 24, 24, 37 !important;
+    --background-default: var(--WDS-surface-default) !important;
+    --search-container-background: var(--WDS-surface-default) !important;
+    --WDS-surface-emphasized: #1e1e2e !important;
+    --WDS-surface-emphasized-RGB: 30, 30, 46 !important;
+    --WDS-surface-emphasized-rgb: 30, 30, 46 !important;
+    --WDS-surface-elevated-default: #1e1e2e !important;
+    --WDS-surface-elevated-default-RGB: 30, 30, 46 !important;
+    --WDS-surface-elevated-default-rgb: 30, 30, 46 !important;
+    --WDS-surface-elevated-emphasized: #303042 !important;
+    --WDS-surface-elevated-emphasized-RGB: 47.5, 48.4, 65.8 !important;
+    --WDS-surface-elevated-emphasized-rgb: 47.5, 48.4, 65.8 !important;
+    --WDS-surface-highlight: rgba(205, 214, 244, 0.2) !important;
+    --WDS-surface-highlight-RGB: 205, 214, 244 !important;
+    --WDS-surface-highlight-rgb: 205, 214, 244 !important;
+    --WDS-surface-inverse: #cdd6f4 !important;
+    --WDS-surface-inverse-RGB: 205, 214, 244 !important;
+    --WDS-surface-inverse-rgb: 205, 214, 244 !important;
+    --WDS-surface-pressed: rgba(205, 214, 244, 0.2) !important;
+    --WDS-surface-pressed-RGB: 205, 214, 244 !important;
+    --WDS-surface-pressed-rgb: 205, 214, 244 !important;
+    --WDS-lines-divider: rgba(205, 214, 244, 0.1) !important;
+    --WDS-lines-divider-RGB: 205, 214, 244 !important;
+    --WDS-lines-divider-rgb: 205, 214, 244 !important;
+    --WDS-lines-outline-default: #6c7086 !important;
+    --WDS-lines-outline-default-RGB: 108, 112, 134 !important;
+    --WDS-lines-outline-default-rgb: 108, 112, 134 !important;
+    --WDS-lines-outline-deemphasized: rgba(205, 214, 244, 0.3) !important;
+    --WDS-lines-outline-deemphasized-RGB: 205, 214, 244 !important;
+    --WDS-lines-outline-deemphasized-rgb: 205, 214, 244 !important;
+    --WDS-persistent-activity-indicator: rgba(166, 227, 161, 0.9) !important;
+    --WDS-persistent-activity-indicator-RGB: 166, 227, 161 !important;
+    --WDS-persistent-activity-indicator-rgb: 166, 227, 161 !important;
+    --WDS-persistent-always-black: #000 !important;
+    --WDS-persistent-always-black-RGB: 0, 0, 0 !important;
+    --WDS-persistent-always-black-rgb: 0, 0, 0 !important;
+    --WDS-persistent-always-white: #fff !important;
+    --WDS-persistent-always-white-RGB: 255, 255, 255 !important;
+    --WDS-persistent-always-white-rgb: 255, 255, 255 !important;
+    --WDS-persistent-always-branded: #b4befe !important;
+    --WDS-persistent-always-branded-RGB: 180, 190, 254 !important;
+    --WDS-persistent-always-branded-rgb: 180, 190, 254 !important;
+    --WDS-systems-bubble-surface-incoming: #1e1e2e !important;
+    --WDS-systems-bubble-surface-incoming-RGB: 30, 30, 46 !important;
+    --WDS-systems-bubble-surface-incoming-rgb: 30, 30, 46 !important;
+    --WDS-systems-bubble-surface-outgoing: #3c3e58 !important;
+    --WDS-systems-bubble-surface-outgoing-RGB: 60, 62, 87.6 !important;
+    --WDS-systems-bubble-surface-outgoing-rgb: 60, 62, 87.6 !important;
+    --WDS-systems-bubble-content-deemphasized: rgba(205, 214, 244, 0.5) !important;
+    --WDS-systems-bubble-content-deemphasized-RGB: 205, 214, 244 !important;
+    --WDS-systems-bubble-content-deemphasized-rgb: 205, 214, 244 !important;
+    --WDS-systems-bubble-surface-overlay: #181825 !important;
+    --WDS-systems-bubble-surface-overlay-RGB: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-overlay-rgb: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-system: #181825 !important;
+    --WDS-systems-bubble-surface-system-RGB: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-system-rgb: 24, 24, 37 !important;
+    --WDS-systems-bubble-surface-e2e: #454041 !important;
+    --WDS-systems-bubble-surface-e2e-RGB: 69, 64.4, 64.6 !important;
+    --WDS-systems-bubble-surface-e2e-rgb: 69, 64.4, 64.6 !important;
+    --WDS-systems-bubble-content-e2e: #f9e2af !important;
+    --WDS-systems-bubble-content-e2e-RGB: 249, 226, 175 !important;
+    --WDS-systems-bubble-content-e2e-rgb: 249, 226, 175 !important;
+    --WDS-systems-bubble-surface-business: #314048 !important;
+    --WDS-systems-bubble-surface-business-RGB: 48.8, 64.4, 72.2 !important;
+    --WDS-systems-bubble-surface-business-rgb: 48.8, 64.4, 72.2 !important;
+    --WDS-systems-chat-surface-composer: #1e1e2e !important;
+    --WDS-systems-chat-surface-composer-RGB: 30, 30, 46 !important;
+    --WDS-systems-chat-surface-composer-rgb: 30, 30, 46 !important;
+    --WDS-systems-chat-background-wallpaper: #11111b !important;
+    --WDS-systems-chat-background-wallpaper-RGB: 17, 17, 27 !important;
+    --WDS-systems-chat-background-wallpaper-rgb: 17, 17, 27 !important;
+    --WDS-systems-chat-foreground-wallpaper: #181825 !important;
+    --WDS-systems-chat-foreground-wallpaper-RGB: 24, 24, 37 !important;
+    --WDS-systems-chat-foreground-wallpaper-rgb: 24, 24, 37 !important;
+    --WDS-systems-chat-surface-tray: #1e1e2e !important;
+    --WDS-systems-chat-surface-tray-RGB: 30, 30, 46 !important;
+    --WDS-systems-chat-surface-tray-rgb: 30, 30, 46 !important;
+    --WDS-systems-status-seen: rgba(205, 214, 244, 0.5) !important;
+    --WDS-systems-status-seen-RGB: 205, 214, 244 !important;
+    --WDS-systems-status-seen-rgb: 205, 214, 244 !important;
+    --WDS-components-platform-gesture-bar: rgba(17, 17, 27, 0.5) !important;
+    --WDS-components-platform-gesture-bar-RGB: 17, 17, 27 !important;
+    --WDS-components-platform-gesture-bar-rgb: 17, 17, 27 !important;
+    --WDS-components-platform-status-bar: rgba(17, 17, 27, 0.8) !important;
+    --WDS-components-platform-status-bar-RGB: 17, 17, 27 !important;
+    --WDS-components-platform-status-bar-rgb: 17, 17, 27 !important;
+    --WDS-components-surface-nav-bar: #1e1e2e !important;
+    --WDS-components-surface-nav-bar-RGB: 30, 30, 46 !important;
+    --WDS-components-surface-nav-bar-rgb: 30, 30, 46 !important;
+    --WDS-app-wash: #313244 !important;
+    --WDS-app-wash-RGB: 49, 50, 68 !important;
+    --WDS-app-wash-rgb: 49, 50, 68 !important;
+    --WDS-white: #11111b !important;
+    --WDS-white-RGB: 17, 17, 27 !important;
+    --WDS-white-rgb: 17, 17, 27 !important;
+    --white: #11111b !important;
+    --white-rgb: 17, 17, 27 !important;
+    --attachment-type-stickers-color: #a6e3a1 !important;
+    --attachment-type-stickers-color-rgb: 166, 227, 161 !important;
+    --attachment-type-polls-color: #f9e2af !important;
+    --attachment-type-polls-color-rgb: 249, 226, 175 !important;
+    --attachment-type-contacts-color: #89dceb !important;
+    --attachment-type-contacts-color-rgb: 137, 220, 235 !important;
+    --attachment-type-camera-color: #f5c2e7 !important;
+    --attachment-type-camera-color-rgb: 245, 194, 231 !important;
+    --attachment-type-photos-color: #89b4fa !important;
+    --attachment-type-photos-color-rgb: 137, 180, 250 !important;
+    --attachment-type-documents-color: #cba6f7 !important;
+    --attachment-type-documents-color-rgb: 203, 166, 247 !important;
+    --attachment-type-audio-color: #fab387 !important;
+    --attachment-type-audio-color-rgb: 250, 179, 135 !important;
+    /* \/ Note: Seems to be overwritten by a generated
+    CSS variable, so has no effect :( */
+    --attachment-type-event-color: #f5c2e7 !important;
+    --attachment-type-event-color-rgb: 245, 194, 231 !important;
+    --toast-background: #45475a !important;
+    --toast-background-rgb: 69, 71, 90 !important;
+    --toast-text: #cdd6f4 !important;
+    --toast-text-rgb: 205, 214, 244 !important;
+    --picker-background: #45475a !important;
+    --picker-background-rgb: 69, 71, 90 !important;
+    --butterbar-blue-nux-background: #89dceb !important;
+    --butterbar-blue-nux-background-rgb: 137, 220, 235 !important;
+    --butterbar-blue-nux-icon-background: #20a3bb !important;
+    --butterbar-blue-nux-icon-background-rgb: 31.73913043, 163.45652174, 187.26086957 !important;
+    --blue-light: #89b4fa !important;
+    --blue-light-rgb: 137, 180, 250 !important;
+    --gray-500: #9399b2 !important;
+    --gray-500-rgb: 147, 153, 178 !important;
+    --focus-animation: #5a5e81 !important;
+    --focus-animation-rgb: 90, 94, 129.2 !important;
+    --focus-animation-deeper: #4b4e6c !important;
+    --focus-animation-deeper-rgb: 75, 78, 108.4 !important;
+    --startup-icon: #45475a !important;
+    --startup-icon-rgb: 69, 71, 90 !important;
+    --startup-background: #11111b !important;
+    --startup-background-rgb: 17, 17, 27 !important;
+    --progress-background: #313244 !important;
+    --progress-background-rgb: 49, 50, 68 !important;
+    /* "About AI messages" icon */
+    /* TODO: Meta AI/other bot colours */
+    /* Toasts */
+    /* Date picker */
+    --date-picker-text-color: #cdd6f4 !important;
+    --date-picker-text-color-rgb: 205, 214, 244 !important;
+  }
+  :root:has(> .dark) ::selection,
+  .dark.color-refresh ::selection,
+  .color-refresh.dark ::selection,
+  .dark .app-wrapper-web.app-wrapper-web ::selection,
+  .dark .app-wrapper-web.app-wrapper-web:root ::selection {
+    background-color: rgba(180, 190, 254, 0.3);
+  }
+  :root:has(> .dark) input::placeholder,
+  .dark.color-refresh input::placeholder,
+  .color-refresh.dark input::placeholder,
+  .dark .app-wrapper-web.app-wrapper-web input::placeholder,
+  .dark .app-wrapper-web.app-wrapper-web:root input::placeholder,
+  :root:has(> .dark) textarea::placeholder,
+  .dark.color-refresh textarea::placeholder,
+  .color-refresh.dark textarea::placeholder,
+  .dark .app-wrapper-web.app-wrapper-web textarea::placeholder,
+  .dark .app-wrapper-web.app-wrapper-web:root textarea::placeholder {
+    color: #a6adc8 !important;
+  }
+  :root:has(> .dark) .st0,
+  .dark.color-refresh .st0,
+  .color-refresh.dark .st0,
+  .dark .app-wrapper-web.app-wrapper-web .st0,
+  .dark .app-wrapper-web.app-wrapper-web:root .st0 {
+    fill: #b4befe !important;
+    stroke: #313244;
+  }
+  :root:has(> .dark) input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .dark.color-refresh input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .color-refresh.dark input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+  :root:has(> .dark) input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .dark.color-refresh input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .color-refresh.dark input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+  :root:has(> .dark) input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .dark.color-refresh input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .color-refresh.dark input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-second-field:focus,
+  :root:has(> .dark) input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .dark.color-refresh input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .color-refresh.dark input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+  :root:has(> .dark) input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .dark.color-refresh input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .color-refresh.dark input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="date"]::-webkit-datetime-edit-year-field:focus,
+  :root:has(> .dark) input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .dark.color-refresh input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .color-refresh.dark input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  :root:has(> .dark) input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .dark.color-refresh input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .color-refresh.dark input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .dark .app-wrapper-web.app-wrapper-web:root input[type="date"]::-webkit-datetime-edit-day-field:focus {
+    background-color: #b4befe;
+    color: #11111b;
+  }
+  :root:has(> .dark) [data-icon="wa-wordmark-refreshed"] path,
+  .dark.color-refresh [data-icon="wa-wordmark-refreshed"] path,
+  .color-refresh.dark [data-icon="wa-wordmark-refreshed"] path,
+  .dark .app-wrapper-web.app-wrapper-web [data-icon="wa-wordmark-refreshed"] path,
+  .dark .app-wrapper-web.app-wrapper-web:root [data-icon="wa-wordmark-refreshed"] path {
+    fill: currentcolor;
+  }
+  :root:has(> .dark) #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .dark.color-refresh #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .color-refresh.dark #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .dark .app-wrapper-web.app-wrapper-web #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])),
+  .dark .app-wrapper-web.app-wrapper-web:root #wa-popovers-bucket + span > div button:nth-of-type(1):not(:has(> [data-icon="x-alt"])) {
+    color: var(--WDS-accent-emphasized);
+  }
+  :root:has(> .dark) .react-calendar__tile:disabled,
+  .dark.color-refresh .react-calendar__tile:disabled,
+  .color-refresh.dark .react-calendar__tile:disabled,
+  .dark .app-wrapper-web.app-wrapper-web .react-calendar__tile:disabled,
+  .dark .app-wrapper-web.app-wrapper-web:root .react-calendar__tile:disabled {
+    color: #a6adc8;
+  }
+  :root:has(> .dark) .react-calendar__month-view__days__day--neighboringMonth,
+  .dark.color-refresh .react-calendar__month-view__days__day--neighboringMonth,
+  .color-refresh.dark .react-calendar__month-view__days__day--neighboringMonth,
+  .dark .app-wrapper-web.app-wrapper-web .react-calendar__month-view__days__day--neighboringMonth,
+  .dark .app-wrapper-web.app-wrapper-web:root .react-calendar__month-view__days__day--neighboringMonth {
+    color: #9399b2;
+  }
+  [style^="--splashscreen-startup-background: #F7F5F3;"] {
+    --splashscreen-startup-background: #11111b !important;
+    --splashscreen-startup-background-rgb: 17, 17, 27 !important;
+    --splashscreen-startup-icon: #313244 !important;
+    --splashscreen-startup-icon-rgb: 49, 50, 68 !important;
+    --splashscreen-primary-title: #cdd6f4 !important;
+    --splashscreen-primary-title-rgb: 205, 214, 244 !important;
+    --splashscreen-progress-primary: #b4befe !important;
+    --splashscreen-progress-primary-rgb: 180, 190, 254 !important;
+    --splashscreen-progress-background: #45475a !important;
+    --splashscreen-progress-background-rgb: 69, 71, 90 !important;
+    --splashscreen-secondary-lighter: #9399b2 !important;
+    --splashscreen-secondary-lighter-rgb: 147, 153, 178 !important;
+    --startup-icon: #45475a !important;
+    --startup-icon-rgb: 69, 71, 90 !important;
+    --startup-background: #11111b !important;
+    --startup-background-rgb: 17, 17, 27 !important;
+    --progress-background: #6c7086 !important;
+    --progress-background-rgb: 108, 112, 134 !important;
+  }
+  [style^="--splashscreen-startup-background: #0A1014;"] {
+    --splashscreen-startup-background: #11111b !important;
+    --splashscreen-startup-background-rgb: 17, 17, 27 !important;
+    --splashscreen-startup-icon: #313244 !important;
+    --splashscreen-startup-icon-rgb: 49, 50, 68 !important;
+    --splashscreen-primary-title: #cdd6f4 !important;
+    --splashscreen-primary-title-rgb: 205, 214, 244 !important;
+    --splashscreen-progress-primary: #b4befe !important;
+    --splashscreen-progress-primary-rgb: 180, 190, 254 !important;
+    --splashscreen-progress-background: #45475a !important;
+    --splashscreen-progress-background-rgb: 69, 71, 90 !important;
+    --splashscreen-secondary-lighter: #9399b2 !important;
+    --splashscreen-secondary-lighter-rgb: 147, 153, 178 !important;
+    --startup-icon: #45475a !important;
+    --startup-icon-rgb: 69, 71, 90 !important;
+    --startup-background: #11111b !important;
+    --startup-background-rgb: 17, 17, 27 !important;
+    --progress-background: #6c7086 !important;
+    --progress-background-rgb: 108, 112, 134 !important;
+  }
+}
+/* Complément maison : pseudos, avatars et filtre choisi, absents du thème officiel. */
+@-moz-document domain("web.whatsapp.com") {
+  :root, .dark, .color-refresh, .app-wrapper-web {
+    --WDS-components-member-label-content-brown: #f2cdcd !important;
+    --WDS-components-member-label-content-brown-RGB: 242, 205, 205 !important;
+    --WDS-components-member-label-surface-brown: #443e4b !important;
+    --WDS-components-member-label-surface-brown-RGB: 68, 62, 75 !important;
+    --WDS-components-member-label-outline-brown: #685b66 !important;
+    --WDS-components-member-label-outline-brown-RGB: 104, 91, 102 !important;
+    --WDS-components-profile-photo-content-brown: #f2cdcd !important;
+    --WDS-components-profile-photo-content-brown-RGB: 242, 205, 205 !important;
+    --WDS-components-profile-photo-surface-brown: #443e4b !important;
+    --WDS-components-profile-photo-surface-brown-RGB: 68, 62, 75 !important;
+    --WDS-components-profile-photo-outline-brown: #685b66 !important;
+    --WDS-components-profile-photo-outline-brown-RGB: 104, 91, 102 !important;
+    --WDS-components-member-label-content-cobalt: #89b4fa !important;
+    --WDS-components-member-label-content-cobalt-RGB: 137, 180, 250 !important;
+    --WDS-components-member-label-surface-cobalt: #313953 !important;
+    --WDS-components-member-label-surface-cobalt-RGB: 49, 57, 83 !important;
+    --WDS-components-member-label-outline-cobalt: #435275 !important;
+    --WDS-components-member-label-outline-cobalt-RGB: 67, 82, 117 !important;
+    --WDS-components-profile-photo-content-cobalt: #89b4fa !important;
+    --WDS-components-profile-photo-content-cobalt-RGB: 137, 180, 250 !important;
+    --WDS-components-profile-photo-surface-cobalt: #313953 !important;
+    --WDS-components-profile-photo-surface-cobalt-RGB: 49, 57, 83 !important;
+    --WDS-components-profile-photo-outline-cobalt: #435275 !important;
+    --WDS-components-profile-photo-outline-cobalt-RGB: 67, 82, 117 !important;
+    --WDS-components-member-label-content-gray: #9399b2 !important;
+    --WDS-components-member-label-content-gray-RGB: 147, 153, 178 !important;
+    --WDS-components-member-label-surface-gray: #333446 !important;
+    --WDS-components-member-label-surface-gray-RGB: 51, 52, 70 !important;
+    --WDS-components-member-label-outline-gray: #47495c !important;
+    --WDS-components-member-label-outline-gray-RGB: 71, 73, 92 !important;
+    --WDS-components-profile-photo-content-gray: #9399b2 !important;
+    --WDS-components-profile-photo-content-gray-RGB: 147, 153, 178 !important;
+    --WDS-components-profile-photo-surface-gray: #333446 !important;
+    --WDS-components-profile-photo-surface-gray-RGB: 51, 52, 70 !important;
+    --WDS-components-profile-photo-outline-gray: #47495c !important;
+    --WDS-components-profile-photo-outline-gray-RGB: 71, 73, 92 !important;
+    --WDS-components-member-label-content-green: #a6e3a1 !important;
+    --WDS-components-member-label-content-green-RGB: 166, 227, 161 !important;
+    --WDS-components-member-label-surface-green: #364143 !important;
+    --WDS-components-member-label-surface-green-RGB: 54, 65, 67 !important;
+    --WDS-components-member-label-outline-green: #4e6356 !important;
+    --WDS-components-member-label-outline-green-RGB: 78, 99, 86 !important;
+    --WDS-components-profile-photo-content-green: #a6e3a1 !important;
+    --WDS-components-profile-photo-content-green-RGB: 166, 227, 161 !important;
+    --WDS-components-profile-photo-surface-green: #364143 !important;
+    --WDS-components-profile-photo-surface-green-RGB: 54, 65, 67 !important;
+    --WDS-components-profile-photo-outline-green: #4e6356 !important;
+    --WDS-components-profile-photo-outline-green-RGB: 78, 99, 86 !important;
+    --WDS-components-member-label-content-orange: #fab387 !important;
+    --WDS-components-member-label-content-orange-RGB: 250, 179, 135 !important;
+    --WDS-components-member-label-surface-orange: #46393e !important;
+    --WDS-components-member-label-surface-orange-RGB: 70, 57, 62 !important;
+    --WDS-components-member-label-outline-orange: #6b524d !important;
+    --WDS-components-member-label-outline-orange-RGB: 107, 82, 77 !important;
+    --WDS-components-profile-photo-content-orange: #fab387 !important;
+    --WDS-components-profile-photo-content-orange-RGB: 250, 179, 135 !important;
+    --WDS-components-profile-photo-surface-orange: #46393e !important;
+    --WDS-components-profile-photo-surface-orange-RGB: 70, 57, 62 !important;
+    --WDS-components-profile-photo-outline-orange: #6b524d !important;
+    --WDS-components-profile-photo-outline-orange-RGB: 107, 82, 77 !important;
+    --WDS-components-member-label-content-pink: #f5c2e7 !important;
+    --WDS-components-member-label-content-pink-RGB: 245, 194, 231 !important;
+    --WDS-components-member-label-surface-pink: #453c4f !important;
+    --WDS-components-member-label-surface-pink-RGB: 69, 60, 79 !important;
+    --WDS-components-member-label-outline-pink: #69576f !important;
+    --WDS-components-member-label-outline-pink-RGB: 105, 87, 111 !important;
+    --WDS-components-profile-photo-content-pink: #f5c2e7 !important;
+    --WDS-components-profile-photo-content-pink-RGB: 245, 194, 231 !important;
+    --WDS-components-profile-photo-surface-pink: #453c4f !important;
+    --WDS-components-profile-photo-surface-pink-RGB: 69, 60, 79 !important;
+    --WDS-components-profile-photo-outline-pink: #69576f !important;
+    --WDS-components-profile-photo-outline-pink-RGB: 105, 87, 111 !important;
+    --WDS-components-member-label-content-purple: #cba6f7 !important;
+    --WDS-components-member-label-content-purple-RGB: 203, 166, 247 !important;
+    --WDS-components-member-label-surface-purple: #3d3652 !important;
+    --WDS-components-member-label-surface-purple-RGB: 61, 54, 82 !important;
+    --WDS-components-member-label-outline-purple: #5b4e74 !important;
+    --WDS-components-member-label-outline-purple-RGB: 91, 78, 116 !important;
+    --WDS-components-profile-photo-content-purple: #cba6f7 !important;
+    --WDS-components-profile-photo-content-purple-RGB: 203, 166, 247 !important;
+    --WDS-components-profile-photo-surface-purple: #3d3652 !important;
+    --WDS-components-profile-photo-surface-purple-RGB: 61, 54, 82 !important;
+    --WDS-components-profile-photo-outline-purple: #5b4e74 !important;
+    --WDS-components-profile-photo-outline-purple-RGB: 91, 78, 116 !important;
+    --WDS-components-member-label-content-red: #f38ba8 !important;
+    --WDS-components-member-label-content-red-RGB: 243, 139, 168 !important;
+    --WDS-components-member-label-surface-red: #443244 !important;
+    --WDS-components-member-label-surface-red-RGB: 68, 50, 68 !important;
+    --WDS-components-member-label-outline-red: #694459 !important;
+    --WDS-components-member-label-outline-red-RGB: 105, 68, 89 !important;
+    --WDS-components-profile-photo-content-red: #f38ba8 !important;
+    --WDS-components-profile-photo-content-red-RGB: 243, 139, 168 !important;
+    --WDS-components-profile-photo-surface-red: #443244 !important;
+    --WDS-components-profile-photo-surface-red-RGB: 68, 50, 68 !important;
+    --WDS-components-profile-photo-outline-red: #694459 !important;
+    --WDS-components-profile-photo-outline-red-RGB: 105, 68, 89 !important;
+    --WDS-components-member-label-content-teal: #94e2d5 !important;
+    --WDS-components-member-label-content-teal-RGB: 148, 226, 213 !important;
+    --WDS-components-member-label-surface-teal: #33414c !important;
+    --WDS-components-member-label-surface-teal-RGB: 51, 65, 76 !important;
+    --WDS-components-member-label-outline-teal: #476368 !important;
+    --WDS-components-member-label-outline-teal-RGB: 71, 99, 104 !important;
+    --WDS-components-profile-photo-content-teal: #94e2d5 !important;
+    --WDS-components-profile-photo-content-teal-RGB: 148, 226, 213 !important;
+    --WDS-components-profile-photo-surface-teal: #33414c !important;
+    --WDS-components-profile-photo-surface-teal-RGB: 51, 65, 76 !important;
+    --WDS-components-profile-photo-outline-teal: #476368 !important;
+    --WDS-components-profile-photo-outline-teal-RGB: 71, 99, 104 !important;
+    --WDS-components-member-label-content-yellow: #f9e2af !important;
+    --WDS-components-member-label-content-yellow-RGB: 249, 226, 175 !important;
+    --WDS-components-member-label-surface-yellow: #454145 !important;
+    --WDS-components-member-label-surface-yellow-RGB: 69, 65, 69 !important;
+    --WDS-components-member-label-outline-yellow: #6b635b !important;
+    --WDS-components-member-label-outline-yellow-RGB: 107, 99, 91 !important;
+    --WDS-components-profile-photo-content-yellow: #f9e2af !important;
+    --WDS-components-profile-photo-content-yellow-RGB: 249, 226, 175 !important;
+    --WDS-components-profile-photo-surface-yellow: #454145 !important;
+    --WDS-components-profile-photo-surface-yellow-RGB: 69, 65, 69 !important;
+    --WDS-components-profile-photo-outline-yellow: #6b635b !important;
+    --WDS-components-profile-photo-outline-yellow-RGB: 107, 99, 91 !important;
+    --WDS-components-member-label-content-sky-blue: #89dceb !important;
+    --WDS-components-member-label-content-sky-blue-RGB: 137, 220, 235 !important;
+    --WDS-components-member-label-surface-sky-blue: #314050 !important;
+    --WDS-components-member-label-surface-sky-blue-RGB: 49, 64, 80 !important;
+    --WDS-components-member-label-outline-sky-blue: #436070 !important;
+    --WDS-components-member-label-outline-sky-blue-RGB: 67, 96, 112 !important;
+    --WDS-components-profile-photo-content-sky-blue: #89dceb !important;
+    --WDS-components-profile-photo-content-sky-blue-RGB: 137, 220, 235 !important;
+    --WDS-components-profile-photo-surface-sky-blue: #314050 !important;
+    --WDS-components-profile-photo-surface-sky-blue-RGB: 49, 64, 80 !important;
+    --WDS-components-profile-photo-outline-sky-blue: #436070 !important;
+    --WDS-components-profile-photo-outline-sky-blue-RGB: 67, 96, 112 !important;
+    --WDS-components-filter-surface-selected: #3f415c !important;
+    --WDS-components-filter-surface-selected-RGB: 63, 65, 92 !important;
+    --WDS-components-message-bubble-microphone: #b4befe !important;
+    --WDS-components-message-bubble-microphone-RGB: 180, 190, 254 !important;
+    --WDS-components-message-bubble-typing: #a6adc8 !important;
+    --WDS-components-message-bubble-typing-RGB: 166, 173, 200 !important;
+    --WDS-components-message-card-stack-ring: #585b70 !important;
+    --WDS-components-message-card-stack-ring-RGB: 88, 91, 112 !important;
+    --WDS-components-profile-photo-status-ring-close-friends: #cba6f7 !important;
+    --WDS-components-profile-photo-status-ring-close-friends-RGB: 203, 166, 247 !important;
+    --buttonSendBackgroundColor: #b4befe !important;
+  }
+}

@@ -1,0 +1,37 @@
+/* Entrer ici les modifications CSS du thème */
+
+/* Catppuccin Mocha Lavender. Le fond autour des photos reste gris neutre
+   exprès, pour ne pas fausser l'œil sur les couleurs. */
+@define-color bg_color #1e1e2e;
+@define-color fg_color #cdd6f4;
+@define-color border_color #11111b;
+@define-color selected_bg_color #585b70;
+@define-color text_color #11111b;
+@define-color placeholder_text_color #7f849c;
+@define-color disabled_fg_color #6c7086;
+@define-color scroll_bar_inactive #585b70;
+@define-color scroll_bar_active #b4befe;
+@define-color scroll_bar_bg #181825;
+@define-color plugin_bg_color #181825;
+@define-color plugin_label_color #b4befe;
+@define-color collapsible_bg_color #313244;
+@define-color bauhaus_fg_hover #cdd6f4;
+@define-color bauhaus_bg_hover #585b70;
+@define-color bauhaus_fg_selected #b4befe;
+@define-color button_bg #313244;
+@define-color button_hover_bg #b4befe;
+@define-color button_hover_fg #11111b;
+@define-color field_bg #313244;
+@define-color field_active_bg #45475a;
+@define-color field_active_fg #cdd6f4;
+@define-color field_selected_bg #b4befe;
+@define-color field_selected_fg #11111b;
+@define-color field_hover_bg #45475a;
+@define-color field_hover_fg #cdd6f4;
+@define-color tooltip_bg_color #11111b;
+@define-color tooltip_fg_color #cdd6f4;
+@define-color really_dark_bg_color #11111b;
+@define-color log_fg_color #cdd6f4;
+@define-color graph_bg #181825;
+@define-color graph_border #11111b;
+@define-color bauhaus_fill #585b70;

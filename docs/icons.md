@@ -9,8 +9,8 @@ sans être des configurations personnelles.
 
 - GTK sélectionne `Tela-circle-catppuccin-lavender` (à contrôler par
   `gsettings get org.gnome.desktop.interface icon-theme`). C'est une copie de
-  Tela Circle bleu recolorée en Lavender, installée hors dépôt dans
-  `~/.local/share/icons`.
+  Tela Circle bleu recolorée en Lavender dans `~/.local/share/icons`, que la commande
+  `tela-catppuccin` recrée.
 - Le dock et le menu QuickShell utilisent `Tela-circle-purple-dark`
   (défini par `quickshell/.config/quickshell/labfy-sway/applications/shared.py`).
 - Les thèmes Tela d'origine sont présents sous `/usr/share/icons` et possédés par les
@@ -18,7 +18,7 @@ sans être des configurations personnelles.
   `tela-circle-icon-theme-purple`. Le paquet
   `tela-circle-icon-theme-all` est également installé sur ArchASP.
 - Le curseur est `catppuccin-mocha-lavender-cursors`, réglé dans
-  `sway/.config/sway/style` et installé hors dépôt. Bibata
+  `sway/.config/sway/style` et téléchargé par `install.sh`. Bibata
   (`bibata-cursor-theme`) reste installé en secours.
 
 ## Réinstallation

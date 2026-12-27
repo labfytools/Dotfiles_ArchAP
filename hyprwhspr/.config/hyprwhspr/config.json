@@ -7,13 +7,37 @@
   ],
   "model": "large-v3-turbo",
   "language": "fr",
+  "word_overrides": {
+    "hyper whisper": "hyprwhspr",
+    "faille 59": "fy59"
+  },
+  "append_trailing_space": false,
+  "hallucination_markers": [
+    "blank audio",
+    "blank",
+    "silence",
+    "no speech",
+    "you",
+    "thank you",
+    "thanks for watching",
+    "thank you for watching",
+    "video playback",
+    "music",
+    "music playing",
+    "keyboard clicking",
+    "Merci d'avoir regard\u00e9 cette vid\u00e9o",
+    "Merci d\u2019avoir regard\u00e9 cette vid\u00e9o",
+    "Sous-titrage Soci\u00e9t\u00e9 Radio-Canada",
+    "Sous-titrage : Soci\u00e9t\u00e9 Radio-Canada",
+    "Sous-titrage: Soci\u00e9t\u00e9 Radio-Canada",
+    "Sous-titrage Soci\u00e9t\u00e9 Radio Canada"
+  ],
+  "post_transcription_hook": "PYTHONPATH=/usr/lib/hyprwhspr/lib /usr/bin/python3 /home/fy59/.config/hyprwhspr/ponctuation-fr.py",
   "transcription_backend": "vulkan",
   "start_sound_volume": 0.5,
   "stop_sound_volume": 0.5,
   "start_sound_path": "ping-up.ogg",
   "stop_sound_path": "ping-down.ogg",
   "audio_ducking": true,
-  "whisper_prompt_fr": "Transcrire en français avec des phrases complètes, une ponctuation claire et des majuscules correctes au début des phrases, pour les noms propres et les titres, comme dans un texte rédigé",
-  "append_trailing_space": false,
-  "post_transcription_hook": "PYTHONPATH=/usr/lib/hyprwhspr/lib /usr/bin/python3 /home/fy59/.config/hyprwhspr/ponctuation-fr.py"
+  "whisper_prompt_fr": "Transcrire en fran\u00e7ais avec des phrases compl\u00e8tes, une ponctuation claire et des majuscules correctes au d\u00e9but des phrases, pour les noms propres et les titres, comme dans un texte r\u00e9dig\u00e9"
 }

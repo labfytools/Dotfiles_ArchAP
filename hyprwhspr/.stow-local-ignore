@@ -1,0 +1,4 @@
+# Fichiers du dépôt qui ne se déploient pas dans $HOME.
+^/integration
+__pycache__
+^/README.*

@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Passer LibreOffice en Catppuccin Mocha Lavender (--annuler pour revenir en arrière).
+
+LibreOffice réécrit ses réglages en se fermant : il doit donc être fermé.
+Seuls l'affichage et l'interface changent, jamais les documents ni l'impression.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+PROFIL = Path(os.environ.get('LO_PROFIL', Path.home() / '.config/libreoffice/4/user'))
+REGLAGES = PROFIL / 'registrymodifications.xcu'
+COPIE = REGLAGES.with_name(REGLAGES.name + '.avant-catppuccin')
+NOM = 'Catppuccin Mocha Lavender'
+P = dict(rosewater='f5e0dc', flamingo='f2cdcd', pink='f5c2e7', mauve='cba6f7', red='f38ba8',
+         maroon='eba0ac', peach='fab387', yellow='f9e2af', green='a6e3a1', teal='94e2d5',
+         sky='89dceb', sapphire='74c7ec', blue='89b4fa', lavender='b4befe', text='cdd6f4',
+         subtext1='bac2de', subtext0='a6adc8', overlay2='9399b2', overlay1='7f849c',
+         overlay0='6c7086', surface2='585b70', surface1='45475a', surface0='313244',
+         base='1e1e2e', mantle='181825', crust='11111b')
+ROLES = '''DocColor base|DocBoundaries surface1|AppBackground crust|TableBoundaries surface1|FontColor text
+Links blue|LinksVisited mauve|Spell red|Grammar blue|SmartTags pink|Shadow crust
+WriterTextGrid surface1|WriterBaselineGrid surface1|WriterFieldShadings surface0|WriterIdxShadings surface0
+WriterDirectCursor lavender|WriterSectionBoundaries surface1|WriterHeaderFooterMark lavender
+WriterPageBreaks lavender|WriterNonPrintChars overlay1
+HTMLSGML blue|HTMLComment overlay0|HTMLKeyword mauve|HTMLUnknown overlay1
+CalcGrid surface0|CalcCellFocus lavender|CalcDBFocus lavender|CalcPageBreak overlay0
+CalcPageBreakManual blue|CalcPageBreakAutomatic overlay1|CalcTextOverflow red|CalcComments pink
+CalcDetective blue|CalcDetectiveError red|CalcReference red|CalcNotesBackground surface0|CalcValue blue
+CalcFormula green|CalcText text|CalcProtectedBackground mantle|DrawGrid surface1
+Author1 yellow|Author2 blue|Author3 green|Author4 mauve|Author5 peach|Author6 teal|Author7 pink|Author8 sky|Author9 maroon
+BASICEditor base|BASICIdentifier text|BASICComment overlay0|BASICNumber peach|BASICString green
+BASICOperator sky|BASICKeyword mauve|BASICError red
+SQLIdentifier text|SQLNumber peach|SQLString green|SQLOperator sky|SQLKeyword mauve|SQLParameter yellow|SQLComment overlay0
+WindowColor base|WindowTextColor text|BaseColor base|ButtonColor surface0|ButtonTextColor text|AccentColor lavender
+DisabledColor mantle|DisabledTextColor overlay0|ShadowColor crust|SeparatorColor surface0|FaceColor base
+ActiveColor surface1|ActiveTextColor text|ActiveBorderColor lavender|FieldColor surface0
+MenuBarColor mantle|MenuBarTextColor text|MenuBarHighlightColor surface1|MenuBarHighlightTextColor text
+MenuColor mantle|MenuTextColor text|MenuHighlightColor surface1|MenuHighlightTextColor text|MenuBorderColor surface0
+InactiveColor mantle|InactiveTextColor overlay1|InactiveBorderColor surface0'''
+
+
+def main():
+    if 'LO_PROFIL' not in os.environ and subprocess.run(
+            ['pgrep', '-x', 'soffice.bin'], capture_output=True).returncode == 0:
+        sys.exit('LibreOffice est ouvert : enregistre, ferme-le, puis relance-moi.')
+    if '--annuler' in sys.argv:
+        if not COPIE.exists():
+            sys.exit('Aucune sauvegarde à remettre.')
+        shutil.copy2(COPIE, REGLAGES)
+        print('LibreOffice est revenu à ses couleurs d’avant.')
+        return
+    texte = REGLAGES.read_text(encoding='utf-8')
+    if not COPIE.exists():
+        shutil.copy2(REGLAGES, COPIE)
+    chemin = '/org.openoffice.Office.UI/ColorScheme'
+    texte = re.sub(r'<item oor:path="' + re.escape(chemin) + r'"><prop oor:name="CurrentColorScheme".*?</item>\n?', '', texte)
+    texte = re.sub(r'<item oor:path="' + re.escape(chemin) + r'/ColorSchemes"><node oor:name="' + NOM + r'".*?</item>\n?', '', texte)
+    noeuds = ''.join(
+        f'<node oor:name="{role}"><prop oor:name="Color" oor:op="fuse"><value>{int(P[c], 16)}</value></prop></node>'
+        for role, c in (r.split() for r in re.split(r'[|\n]', ROLES)))
+    ajout = (f'<item oor:path="{chemin}/ColorSchemes"><node oor:name="{NOM}" oor:op="replace">{noeuds}</node></item>\n'
+             f'<item oor:path="{chemin}"><prop oor:name="CurrentColorScheme" oor:op="fuse"><value>{NOM}</value></prop></item>\n')
+    assert texte.count('</oor:items>') == 1
+    provisoire = REGLAGES.with_name(REGLAGES.name + '.tmp')
+    provisoire.write_text(texte.replace('</oor:items>', ajout + '</oor:items>'), encoding='utf-8')
+    os.replace(provisoire, REGLAGES)
+    print('LibreOffice est en Catppuccin Mocha Lavender. Retour arrière : catppuccin-libreoffice --annuler')
+
+
+if __name__ == '__main__':
+    main()

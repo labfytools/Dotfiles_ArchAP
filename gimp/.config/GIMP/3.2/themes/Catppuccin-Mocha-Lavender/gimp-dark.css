@@ -1,0 +1,21 @@
+/* Catppuccin Mocha Lavender pour GIMP 3 */
+@define-color fg-color #cdd6f4;
+@define-color bg-color #1e1e2e;
+@define-color border-color #11111b;
+@define-color dimmed-fg-color #a6adc8;
+@define-color disabled-fg-color #7f849c;
+@define-color disabled-button-color #6c7086;
+@define-color hover-color #45475a;
+@define-color widget-bg-color #313244;
+@define-color selected-color #585b70;
+@define-color extreme-bg-color #181825;
+@define-color extreme-selected-color #45475a;
+@define-color strong-border-color #181825;
+@define-color stronger-border-color #45475a;
+@define-color edge-border-color #11111b;
+@define-color scrollbar-slider-color #7f849c;
+@define-color scrollbar-trough-color #1e1e2e;
+@define-color ruler-color #181825;
+@import url("file:///usr/share/gimp/3.0/themes/Default/common-dark.css");
+GimpSpinScale entry progress { background-color: #585b78; }
+selection, *:selected { background-color: #525677; color: #cdd6f4; }

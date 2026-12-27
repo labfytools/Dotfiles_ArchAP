@@ -1,0 +1,18 @@
+{
+  "name": "Catppuccin Mocha",
+  "index": 1901,
+  "show-in-gui": true,
+  "colors": {
+    "background": "#1e1e2e",
+    "axes-color": "#7f849c",
+    "opencsg-face-front": "#b4befe",
+    "opencsg-face-back": "#fab387",
+    "cgal-face-front": "#b4befe",
+    "cgal-face-back": "#fab387",
+    "cgal-face-2d": "#a6e3a1",
+    "cgal-edge-front": "#cdd6f4",
+    "cgal-edge-back": "#cdd6f4",
+    "cgal-edge-2d": "#f38ba8",
+    "crosshair": "#cba6f7"
+  }
+}

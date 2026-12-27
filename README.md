@@ -110,44 +110,42 @@ La liste complète est dans [`sway/.config/sway/bind`](sway/.config/sway/bind).
 
 ## Installation
 
-> [!WARNING]
-> Ces dotfiles décrivent **ma** machine : certains chemins, unités et services
-> n'ont de sens que chez moi. Pour t'en inspirer, prends un package à la fois et
-> lis-le avant de le déployer.
-
-Il faut Git et GNU Stow. Le tableau de packages utilise Bash.
+Après une réinstallation d'Arch, avec Git installé et un compte utilisateur :
 
 ```bash
 git clone --recurse-submodules \
   https://github.com/labfytools/Dotfiles_ArchAP.git "$HOME/.dotfiles"
 cd "$HOME/.dotfiles"
 
-packages=(atuin bat bin btop cliphist eza fastfetch fzf gtk-3.0 gtklock \
-  hyprwhspr kitty mako nvim portal qt5ct qt6ct \
-  quickshell starship sway systemd themes tmux uwsm wallpapers wofi yazi \
-  ytmusic-tui zsh)
-
-# 1. Simulation : lire les conflits avant d'aller plus loin
-stow --no --verbose=2 --target="$HOME" "${packages[@]}"
-
-# 2. Déploiement
-stow --verbose=2 --target="$HOME" "${packages[@]}"
+./install.sh --simuler    # montre ce qui serait fait
+./install.sh --paquets    # installe les paquets, puis la configuration
 ```
 
-Les paquets, les conflits et les vérifications sont expliqués dans le
-[guide d'installation](docs/installation.md). Les icônes et les curseurs
-s'installent à part : voir [Icônes](docs/icons.md).
+Sans `--paquets`, le script ne pose que les liens Stow, les icônes et les curseurs.
+Il se relance sans risque, et déplace les fichiers gênants dans
+`~/.dotfiles-remplaces` au lieu de les effacer. À la fin, il affiche ce qui reste
+à faire à la main.
+
+Le dépôt remet la **configuration**, pas les données : clés SSH et GPG, mots de
+passe, comptes et documents viennent d'une sauvegarde. Voir
+[Reconstruction](docs/recovery.md).
+
+> [!WARNING]
+> Ces dotfiles décrivent **ma** machine : certains chemins, unités et services
+> n'ont de sens que chez moi. Pour t'en inspirer, prends un package à la fois et
+> lis-le avant de le déployer.
 
 ## Organisation
 
-Chaque dossier du tableau ci-dessus est un package Stow qui reproduit son
-emplacement sous `$HOME`. Les autres dossiers ont un rôle à part :
+Chaque dossier est un package Stow qui reproduit son emplacement sous `$HOME`,
+sauf ceux-ci :
 
 | Dossier | Contenu |
 | --- | --- |
 | `docs/` | Documentation et captures |
 | `.assets/` | Inventaires des paquets et des services de la machine |
 | `system/` | Fichiers destinés à `/etc`, à installer à la main |
+| `greetd/`, `swaylock/` | Écran de connexion, et ancien verrouillage gardé pour mémoire |
 | `tests/`, `tools/` | Tests ; `tools/check.sh --headless` ajoute ceux qui ouvrent un Sway invisible |
 
 Le reste du système (installation, boot, stockage, réseau, services root) vit dans

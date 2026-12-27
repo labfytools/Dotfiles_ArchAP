@@ -1,7 +1,7 @@
 # Installation
 
 Ce guide déploie la couche utilisateur depuis un clone neuf. Il n'installe pas
-Arch Linux, ne modifie pas `/etc` et n'automatise pas les dépendances externes.
+Arch Linux, ne modifie pas `/etc` et ne restaure pas les données.
 Pour une reconstruction complète, commencer par [Recovery](recovery.md).
 
 ## 1. Prérequis
@@ -56,74 +56,43 @@ git submodule status --recursive
 Une ligne commençant par `-` indique un sous-module non initialisé ; une ligne
 commençant par `+` indique un commit différent de celui épinglé.
 
-## 4. Examiner les inventaires
-
-Les listes Pacman et AUR sont des snapshots, pas des commandes aveugles à
-installer. Comparer leur contenu à la machine cible et lire
-[`packages.md`](packages.md) ainsi que
-[`external-tools.md`](../.assets/external-tools.md) avant toute installation.
-
-## 5. Définir les 29 packages Stow
-
-Les commandes suivantes sont destinées à Bash :
+## 4. Lancer l'installation
 
 ```bash
-packages=(
-  atuin bat bin btop cliphist eza fastfetch fzf gtk-3.0 gtklock
-  hyprwhspr kitty mako nvim portal qt5ct qt6ct
-  quickshell starship sway systemd themes tmux uwsm wallpapers wofi yazi
-  ytmusic-tui zsh
-)
-
-printf '%s\n' "${packages[@]}"
+./install.sh --simuler    # montre les conflits et les packages, sans rien changer
+./install.sh              # liens Stow, icônes, curseurs
+./install.sh --paquets    # la même chose, après les paquets Pacman et AUR
 ```
 
-`docs/` et `.assets/` ne doivent pas être ajoutés à ce tableau. Le package
-`portal` demande l'installation du backend décrite dans
+Tout dossier à la racine est un package Stow, sauf ceux que `install.sh` exclut.
+Un nouveau package est donc pris en compte sans autre changement.
+
+Le script :
+
+- installe avec `--paquets` les listes de `.assets/`, signale les paquets disparus
+  et compile QuickShell, `labfy-slurp` et `labfy-wlthumbs` ;
+- déplace dans `~/.dotfiles-remplaces/<date>/` chaque fichier qui gêne Stow ;
+- crée comme vrais dossiers ceux qui mélangent réglages et données privées
+  (`~/.config/mozilla`, `~/.config/easyeffects`...). Sans cela, Stow lierait le
+  dossier entier et les programmes écriraient leurs données dans le dépôt ;
+- pose les liens, puis les icônes et les curseurs.
+
+Certains programmes remplacent leur fichier au lieu de l'écrire, ce qui casse le
+lien (`mimeapps.list` par exemple). `stow --no` le montre comme un conflit : copier
+alors la version récente dans le dépôt, puis relancer `./install.sh`.
+
+## 5. Ce qui demande les droits root
+
+- `system/pam.d/labfy-lock` dans `/etc/pam.d/labfy-lock`, **avant le premier
+  verrouillage** : voir [la procédure PAM](../system/pam.d/README.md) ;
+- `/usr/local/sbin/batlimit-set` : voir `bin/root/README.md` ;
+- l'écran de connexion et le reste de `/etc` : dépôt `arch-system` ;
+- le thème du menu Limine, facultatif : `system/limine/installer.sh`.
+
+Le sélecteur de fichiers Yazi demande le backend décrit dans
 [`portal/README.md`](../portal/README.md).
-Les icônes ne sont plus un package Stow : installer les thèmes nécessaires via
-Pacman/AUR, selon [le contrat des icônes](icons.md), avant le premier login.
-Le package
-`quickshell` déploie `~/.config/quickshell/labfy-sway/` ; une Nerd Font
-(`ttf-jetbrains-mono-nerd` sur cette machine) fournit les icônes.
-SwayFX 0.6 est un paquet foreign/local à reconstruire depuis sa source
-vérifiée ; `scenefx` et `quickshell` sont présents dans la liste Pacman
-officielle de cette machine. Voir les inventaires `.assets/`.
-QuickShell fournit l'agent graphique Polkit requis pour authentifier les
-changements de fuseau effectués par `timedatectl`. Le service utilisateur
-`quickshell-labfy-sway.service` le lance une seule fois par session ;
-aucune règle `sudoers` propre au fuseau n'est nécessaire.
-Le backend batterie exige TLP et `/usr/local/sbin/batlimit-set`, déployé
-séparément avec les droits root selon `bin/root/README.md`.
-Avant le premier verrouillage par `labfy-lock`, installer la politique
-`system/pam.d/labfy-lock` dans `/etc/pam.d/labfy-lock` avec les droits root,
-selon [la procédure PAM](../system/pam.d/README.md). Le package Stow
-historique `swaylock` n'est pas requis.
 
-## 6. Effectuer le dry-run
-
-Depuis la racine du dépôt :
-
-```bash
-stow --no --verbose=2 --target="$HOME" "${packages[@]}"
-```
-
-Lire chaque conflit. Un fichier réel déjà présent à la cible peut masquer ou
-bloquer un lien Stow ; le sauvegarder et décider explicitement de sa source
-avant le déploiement. Ne pas utiliser d'option d'adoption sans audit préalable.
-
-## 7. Déployer
-
-Une fois le dry-run accepté :
-
-```bash
-stow --verbose=2 --target="$HOME" "${packages[@]}"
-```
-
-Cette commande crée ou met à jour des liens sous `$HOME`. Elle ne doit pas être
-exécutée depuis une autre racine ni avec `.` comme nom de package.
-
-## 8. Recharger systemd user
+## 6. Recharger systemd user
 
 Les liens d'activation versionnés dans le package `systemd` expriment les
 unités utilisateur attendues. Recharger et vérifier avant tout démarrage :
@@ -148,7 +117,7 @@ labfy-quickshell-updates.timer`. Le démarrage suivant est assuré par
 Certaines unités dépendent de projets externes. Ne les démarrer que lorsque
 leurs chemins et configurations locales existent ; voir [`systemd.md`](systemd.md).
 
-## 9. Valider
+## 7. Valider
 
 ```bash
 git status --short

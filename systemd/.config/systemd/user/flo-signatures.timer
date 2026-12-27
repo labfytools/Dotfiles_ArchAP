@@ -1,0 +1,9 @@
+[Unit]
+Description=Flo Méca – relève des ordres signés toutes les cinq minutes
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

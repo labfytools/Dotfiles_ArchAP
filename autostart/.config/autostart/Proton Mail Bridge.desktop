@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Proton Mail Bridge
+Exec="protonmail-bridge" "--no-window"
+X-GNOME-Autostart-enabled=false
+
+
+Hidden=true

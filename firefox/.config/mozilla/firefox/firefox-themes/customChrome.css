@@ -1,0 +1,73 @@
+
+/* Add your own custom styles here */
+
+/* Couleurs Catppuccin Mocha Lavender par-dessus WhiteSur. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gnome-content-page-background: #1e1e2e !important;
+    --gnome-browser-before-load-background: #1e1e2e !important;
+    --gnome-toolbar-background: #1e1e2e !important;
+    --gnome-headerbar-background: #1e1e2e !important;
+    --gnome-findbar-background: #1e1e2e !important;
+    --gnome-inactive-toolbar-background: #1e1e2e !important;
+    --gnome-inactive-headerbar-background: #1e1e2e !important;
+    --gnome-tabstoolbar-background: #181825 !important;
+    --sidebar-background: #181825 !important;
+    --gnome-inactive-sidebar-background: #181825 !important;
+    --gnome-menu-background: #181825 !important;
+    --gnome-popover-background: #181825 !important;
+    --gnome-tabbar-tab-background: #181825 !important;
+    --gnome-inactive-tabbar-tab-background: #181825 !important;
+    --gnome-content-box-background: #313244 !important;
+    --gnome-content-page-dialog-background: #313244 !important;
+    --gnome-urlbar-background: #313244 !important;
+    --gnome-inactive-urlbar-background: #313244 !important;
+    --gnome-button-background: #313244 !important;
+    --gnome-inactive-button-background: #313244 !important;
+    --gnome-button-disabled-background: #313244 !important;
+    --gnome-switch-background: #313244 !important;
+    --gnome-tabbar-tab-active-background: #313244 !important;
+    --gnome-tabbar-tab-hover-background: #313244 !important;
+    --gnome-tabbar-tab-active-hover-background: #313244 !important;
+    --gnome-inactive-tabbar-tab-active-background: #313244 !important;
+    --gnome-button-hover-background: #45475a !important;
+    --gnome-switch-hover-background: #45475a !important;
+    --gnome-hover-urlbar-border-color: #45475a !important;
+    --gnome-button-active-background: #585b70 !important;
+    --gnome-switch-active-background: #585b70 !important;
+    --gnome-toolbar-border-color: #11111b !important;
+    --gnome-headerbar-border-color: #11111b !important;
+    --gnome-sidebar-border-color: #11111b !important;
+    --gnome-tabbar-tab-border-color: #11111b !important;
+    --gnome-tabbar-tab-hover-border-color: #11111b !important;
+    --gnome-tabbar-tab-active-border-color: #11111b !important;
+    --gnome-urlbar-border-color: #11111b !important;
+    --gnome-content-page-color: #cdd6f4 !important;
+    --gnome-toolbar-color: #cdd6f4 !important;
+    --gnome-toolbar-icon-fill: #cdd6f4 !important;
+    --gnome-urlbar-color: #cdd6f4 !important;
+    --gnome-tabbar-tab-active-color: #cdd6f4 !important;
+    --gnome-tabbar-tab-hover-color: #cdd6f4 !important;
+    --gnome-switch-slider-background: #cdd6f4 !important;
+    --gnome-tabbar-tab-color: #a6adc8 !important;
+    --gnome-inactive-urlbar-color: #a6adc8 !important;
+    --gnome-inactive-toolbar-color: #6c7086 !important;
+    --gnome-inactive-tabbar-tab-color: #6c7086 !important;
+    --gnome-inactive-tabbar-tab-active-color: #6c7086 !important;
+    --gnome-focused-urlbar-border-color: #b4befe !important;
+    --gnome-focused-urlbar-highlight-color: #b4befe !important;
+    --gnome-tab-attention-icon-color: #b4befe !important;
+    --gnome-private-accent: #b4befe !important;
+    --gnome-switch-pressed-background: #b4befe !important;
+    --gnome-switch-pressed-hover-background: #b4befe !important;
+    --gnome-switch-pressed-active-background: #b4befe !important;
+    --gnome-button-suggested-action-background: #b4befe !important;
+    --gnome-button-suggested-action-hover-background: #b4befe !important;
+    --gnome-button-suggested-action-active-background: #b4befe !important;
+    --gnome-sidebar-background: #181825 !important;
+    --sidebar-background-color: #181825 !important;
+    --theme-primary-color: #b4befe !important;
+    --theme-primary-hover-color: #c3cbfe !important;
+    --theme-primary-active-color: #d0d6fe !important;
+  }
+}
