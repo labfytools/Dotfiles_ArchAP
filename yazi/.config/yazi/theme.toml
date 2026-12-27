@@ -73,3 +73,6 @@ prepend_conds = [
 	{ if = "dir & !(link | dummy | sticky)", text = "", fg = "#89b4fa" },
 	{ if = "exec & !(dir | link | dummy)", text = "", fg = "#a6e3a1" },
 ]
+
+[confirm]
+btn_labels = [ "  [O]ui  ", "  (N)on  " ]

@@ -33,6 +33,17 @@ local function entry()
 		return notify("Place-toi sur une vidéo .MTS, ou sélectionnes-en avec Espace.", "warn")
 	end
 	table.sort(files)
+	local question = #files == 1 and "Voulez-vous convertir la vidéo en MP4 ?"
+		or ("Voulez-vous convertir les " .. #files .. " vidéos en MP4 ?")
+	local yes = ya.confirm {
+		pos = { "center", w = 64, h = 7 },
+		title = "MTS vers MP4",
+		body = ui.Text {
+			ui.Line(question),
+			ui.Line(files[1]:match("([^/]+)$") .. (#files > 1 and " …" or "")):fg("#a6adc8"),
+		},
+	}
+	if not yes then return end
 	notify(#files == 1 and "Conversion en cours…" or ("Conversion de " .. #files .. " vidéos en cours…"))
 
 	local output, err = Command(script):arg(files):output()

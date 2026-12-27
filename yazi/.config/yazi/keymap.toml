@@ -15,3 +15,10 @@ prepend_keymap = [
 	{ on = "C", run = "plugin make-archive", desc = "Créer une archive avec la sélection" },
 	{ on = [ "g", "r" ], run = 'shell -- root=$(git rev-parse --show-toplevel) && ya emit cd "$root"', desc = "Aller à la racine du dépôt Git" },
 ]
+
+# « o » pour oui, en plus de « y » et Entrée ; « n » et Échap répondent non.
+[confirm]
+prepend_keymap = [
+	{ on = "o", run = "close --submit", desc = "Oui" },
+	{ on = "O", run = "close --submit", desc = "Oui" },
+]
