@@ -1,127 +1,125 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="ArchASP Dotfiles — Reproducible Arch Linux user environment" width="100%">
+  <img src="docs/assets/banner.png" alt="ArchASP Dotfiles" width="100%">
 </p>
 
 <h1 align="center">ArchASP Dotfiles</h1>
 
 <p align="center">
-  Environnement utilisateur Arch Linux reproductible, composé avec GNU Stow.
+  Mon poste Arch Linux : SwayFX, une barre QuickShell maison et Catppuccin Mocha Lavender,<br>
+  déployés avec GNU Stow.
 </p>
 
 <p align="center">
-  <img alt="Arch Linux" src="https://img.shields.io/badge/Arch_Linux-user_environment-1793d1?style=flat-square&logo=archlinux&logoColor=white">
-  <img alt="Wayland avec SwayFX" src="https://img.shields.io/badge/Wayland-SwayFX-89b4fa?style=flat-square">
-  <img alt="GNU Stow" src="https://img.shields.io/badge/deployment-GNU_Stow-cba6f7?style=flat-square">
-  <img alt="Stable 0.1.0" src="https://img.shields.io/badge/stable-0.1.0-a6e3a1?style=flat-square">
+  <img alt="Arch Linux" src="https://img.shields.io/badge/Arch_Linux-rolling-b4befe?style=flat-square&logo=archlinux&logoColor=white&labelColor=1e1e2e">
+  <img alt="SwayFX sur Wayland" src="https://img.shields.io/badge/Wayland-SwayFX-b4befe?style=flat-square&labelColor=1e1e2e">
+  <img alt="Barre QuickShell" src="https://img.shields.io/badge/barre-QuickShell-b4befe?style=flat-square&labelColor=1e1e2e">
+  <img alt="Thème Catppuccin Mocha" src="https://img.shields.io/badge/thème-Catppuccin_Mocha-b4befe?style=flat-square&labelColor=1e1e2e">
+  <img alt="Déploiement GNU Stow" src="https://img.shields.io/badge/déploiement-GNU_Stow-b4befe?style=flat-square&labelColor=1e1e2e">
 </p>
 
 <p align="center">
-  <a href="#-overview">Overview</a> ·
-  <a href="#-stack">Stack</a> ·
-  <a href="#-preview">Preview</a> ·
-  <a href="#-quick-start">Quick Start</a> ·
-  <a href="#-documentation">Documentation</a> ·
-  <a href="#-version">Version</a>
+  <a href="#aperçu">Aperçu</a> ·
+  <a href="#ce-que-ça-fait">Ce que ça fait</a> ·
+  <a href="#composants">Composants</a> ·
+  <a href="#raccourcis">Raccourcis</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#documentation">Documentation</a>
 </p>
 
-## ✦ Overview
+<p align="center">
+  <img src="docs/assets/screenshots/quickshell-desktop.png" alt="Bureau SwayFX avec la barre QuickShell en haut et trois terminaux Kitty en mosaïque" width="100%">
+</p>
 
-`Dotfiles_ArchAP` décrit la couche **utilisateur** d'ArchASP : session Wayland,
-shell, applications terminal, scripts personnels et unités systemd user. Chaque
-package reproduit son chemin sous `$HOME` et GNU Stow déploie les liens
-symboliques correspondants.
+## Aperçu
 
-L'administration système reste séparée dans
-[`arch-system`](https://git.labfytools.com/fy59/arch-system) : installation
-Arch, boot, stockage, réseau, paquets, `/etc` et helpers root. Les inventaires
-de ce dépôt documentent la machine réelle, mais ne constituent pas un
-installateur automatique.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/quickshell-workspaces.png" alt="Vue d'ensemble des dix workspaces, avec les miniatures des fenêtres"></td>
+    <td width="50%"><img src="docs/assets/screenshots/quickshell-applications.png" alt="Menu Applications avec recherche, catégories et favoris"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Vue d'ensemble</b> : miniatures, navigation au clavier, déplacement des fenêtres</sub></td>
+    <td align="center"><sub><b>Applications</b> : recherche, catégories et favoris</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screenshots/quickshell-control-center.png" alt="Réglages rapides : réseau, volume, luminosité, profil d'énergie"></td>
+    <td><img src="docs/assets/screenshots/quickshell-updates.png" alt="Update Center : état des paquets Arch et AUR, maintenance et annonces"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Réglages rapides</b> : réseau, son, luminosité, énergie, veille</sub></td>
+    <td align="center"><sub><b>Update Center</b> : paquets Arch et AUR, maintenance, annonces</sub></td>
+  </tr>
+</table>
 
-## ✦ Stack
+<sub>Captures du 27 décembre 2026, prises dans une session Sway isolée : le Wi-Fi, le
+Bluetooth et le son y sont donc affichés comme indisponibles.</sub>
 
-| Desktop | Shell |
-| --- | --- |
-| `greetd → tuigreet → UWSM → SwayFX` | `Zsh → Starship → Atuin` |
-| `QuickShell → barre et notifications` | `FZF → Zoxide → Eza → Bat → Yazi` |
-| Wofi · Swaylock · Cliphist · Kitty | plugins Zsh et Tmux épinglés par sous-modules |
+## Ce que ça fait
+
+- **Une barre complète, écrite en QML.** Workspaces, fenêtres ouvertes, calendrier,
+  notifications, presse-papiers, moniteur système, supports amovibles et impression.
+- **Les mises à jour depuis la barre.** L'Update Center liste les paquets Arch et AUR,
+  puis lance la mise à jour dans une fenêtre avec progression et petit terminal.
+- **Un verrouillage maison.** `labfy-lock` utilise le protocole de verrouillage Wayland
+  et PAM ; il se déclenche après cinq minutes et avant la mise en veille.
+- **Un thème cohérent.** Un seul réglage d'apparence pilote le fond d'écran, la variante
+  Catppuccin, la lumière nocturne et les applications synchronisées.
+- **Une journée prête au login.** Sway ouvre les programmes de travail sur leurs
+  workspaces et range un terminal et Claude dans le scratchpad.
+- **Yazi comme sélecteur de fichiers**, branché sur le portail XDG.
+
+## Composants
 
 ```mermaid
 flowchart LR
-    G[greetd] --> T[tuigreet] --> U[UWSM] --> S[SwayFX]
-    S --> B[QuickShell : barre et notifications]
-    S --> W[Wofi]
-    S --> L[Swaylock]
-    S --> C[Cliphist]
-    S --> K[Kitty]
+    G[greetd + tuigreet] --> U[UWSM] --> S[SwayFX]
+    S --> Q[QuickShell]
+    Q --> B[Barre, menus, notifications]
+    Q --> L[labfy-lock]
+    S --> K[Kitty + Zsh]
 ```
 
-Le thème est Catppuccin, avec Lavender comme couleur d'accent. Au login, Sway
-ouvre les programmes de travail sur leurs workspaces et range un terminal et
-Claude dans le scratchpad. Les mises à jour se lancent depuis l'Update Center de
-la barre, dans une fenêtre avec progression.
+| Rôle | Outils |
+| --- | --- |
+| Session | greetd, tuigreet, UWSM, SwayFX |
+| Interface | QuickShell, Wofi en secours |
+| Verrouillage et veille | labfy-lock, swayidle |
+| Terminal | Kitty, Zsh, Starship, Atuin, Tmux |
+| Fichiers et recherche | Yazi, FZF, Zoxide, Eza, Bat |
+| Édition | Neovim |
+| Presse-papiers | Cliphist |
+| Apparence | Catppuccin Mocha, accent Lavender, icônes Tela Circle |
 
-Les responsabilités et dépendances sont détaillées dans
-[`docs/desktop.md`](docs/desktop.md) et [`docs/shell.md`](docs/shell.md).
+Le détail est dans [Desktop](docs/desktop.md) et [Shell](docs/shell.md).
 
-## ✦ Preview
+## Raccourcis
 
-Captures d'octobre 2026, avant le passage à Catppuccin Lavender et la refonte de
-l'Update Center. On y voit QuickShell et SwayFX avec **Kitty** et un **Firefox de
-test sur ArchWiki**, sur le workspace 5. La vue d'ensemble a été prise dans
-une session de démonstration isolée, également sur le workspace 5, pour ne pas
-montrer les aperçus des autres workspaces personnels.
+`Mod` est la touche Super (Windows).
 
-<p align="center">
-  <img src="docs/assets/screenshots/quickshell-workspaces.png" alt="Vue d'ensemble QuickShell avec les workspaces 2 et 5 et deux fenêtres de démonstration sur le workspace 5" width="100%">
-</p>
+| Touches | Action |
+| --- | --- |
+| `Mod+Entrée` | Terminal |
+| `Mod+M` | Menu Applications |
+| `Mod+W` | Vue d'ensemble des workspaces |
+| `Mod+Alt+V` | Historique du presse-papiers |
+| `Mod+Alt+Entrée` | Terminal du scratchpad |
+| `Mod+Alt+O` | Verrouiller |
+| `Impr` | Capturer une zone (`Ctrl+Impr` pour l'annoter) |
 
-<p align="center"><sub>Vue d'ensemble : prévisualisation des fenêtres, navigation et déplacement entre workspaces.</sub></p>
+La liste complète est dans [`sway/.config/sway/bind`](sway/.config/sway/bind).
 
-<p align="center">
-  <img src="docs/assets/screenshots/quickshell-applications.png" alt="Menu Applications QuickShell avec favoris et catégories, devant Kitty et ArchWiki" width="100%">
-</p>
+## Installation
 
-<p align="center"><sub>Menu Applications : recherche, catégories et favoris.</sub></p>
+> [!WARNING]
+> Ces dotfiles décrivent **ma** machine : certains chemins, unités et services
+> n'ont de sens que chez moi. Pour t'en inspirer, prends un package à la fois et
+> lis-le avant de le déployer.
 
-<p align="center">
-  <img src="docs/assets/screenshots/quickshell-keep-awake.png" alt="Sous-page Maintenir éveillé du Control Center QuickShell avec les quatre durées disponibles" width="100%">
-</p>
-
-<p align="center"><sub>Control Center : Maintenir éveillé, avec une demande manuelle distincte de l'inhibition automatique des applications.</sub></p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/quickshell-appearance.png" alt="Sous-page Apparence du Control Center QuickShell" width="100%">
-</p>
-
-<p align="center"><sub>Apparence : fond d'écran, thème, lumière nocturne et localisation.</sub></p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/quickshell-window-menu.png" alt="Menu de fenêtre QuickShell pour le Firefox de démonstration ouvert sur ArchWiki" width="100%">
-</p>
-
-<p align="center"><sub>Menu de fenêtre : accès aux fenêtres ouvertes et aux actions de l'application.</sub></p>
-
-## ✦ Repository
-
-```text
-ArchASP
-├── arch-system       système/root · /etc · services système · installation
-└── Dotfiles_ArchAP   utilisateur · $HOME · Stow · systemd --user
-```
-
-Les 29 packages Stow couvrent le desktop, le shell, le développement, les
-services utilisateur et l'apparence. `.assets/` contient les inventaires de
-reconstruction ; `docs/` contient la documentation et n'est jamais un package
-Stow. Voir le [contrat d'architecture](docs/architecture.md).
-
-## ✦ Quick Start
-
-Le chemin heureux utilise Bash pour le tableau des packages :
+Il faut Git et GNU Stow. Le tableau de packages utilise Bash.
 
 ```bash
 git clone --recurse-submodules \
-  ssh://git@git.labfytools.com:2223/fy59/Dotfiles_ArchAP.git \
-  "$HOME/.dotfiles"
+  https://github.com/labfytools/Dotfiles_ArchAP.git "$HOME/.dotfiles"
 cd "$HOME/.dotfiles"
 
 packages=(atuin bat bin btop cliphist eza fastfetch fzf gtk-3.0 gtklock \
@@ -129,54 +127,56 @@ packages=(atuin bat bin btop cliphist eza fastfetch fzf gtk-3.0 gtklock \
   quickshell starship sway systemd themes tmux uwsm wallpapers wofi yazi \
   ytmusic-tui zsh)
 
+# 1. Simulation : lire les conflits avant d'aller plus loin
 stow --no --verbose=2 --target="$HOME" "${packages[@]}"
+
+# 2. Déploiement
 stow --verbose=2 --target="$HOME" "${packages[@]}"
 ```
 
-Les thèmes d’icônes et curseurs sont installés par paquets Arch (Tela Circle, Bibata),
-pas copiés dans les dotfiles. Le répertoire local `~/.icons` existant reste
-préservé pendant la migration : voir [le contrat des icônes](docs/icons.md).
+Les paquets, les conflits et les vérifications sont expliqués dans le
+[guide d'installation](docs/installation.md). Les icônes et les curseurs
+s'installent à part : voir [Icônes](docs/icons.md).
 
-Le dry-run doit être examiné avant le déploiement. Les prérequis, conflits,
-inventaires et validations sont décrits dans le
-[guide d'installation](docs/installation.md).
+## Organisation
 
-## ✦ Documentation
+Chaque dossier du tableau ci-dessus est un package Stow qui reproduit son
+emplacement sous `$HOME`. Les autres dossiers ont un rôle à part :
+
+| Dossier | Contenu |
+| --- | --- |
+| `docs/` | Documentation et captures |
+| `.assets/` | Inventaires des paquets et des services de la machine |
+| `system/` | Fichiers destinés à `/etc`, à installer à la main |
+| `tests/`, `tools/` | Tests ; `tools/check.sh --headless` ajoute ceux qui ouvrent un Sway invisible |
+
+Le reste du système (installation, boot, stockage, réseau, services root) vit dans
+[`arch-system`](https://git.labfytools.com/fy59/arch-system).
+
+## Documentation
 
 | Guide | Sujet |
 | --- | --- |
-| [Documentation](docs/README.md) | Index et responsabilités des documents |
-| [Architecture](docs/architecture.md) | Frontières ArchASP, Stow et données locales |
-| [Installation](docs/installation.md) | Clone neuf, sous-modules, Stow et validations |
-| [Desktop](docs/desktop.md) | Chaîne greetd/UWSM/Sway et composants Wayland |
-| [Sélecteur de fichiers](portal/README.md) | Portail FileChooser, Yazi, Kitty et raccourcis |
-| [Shell](docs/shell.md) | Zsh, outils interactifs, plugins et scripts |
-| [systemd](docs/systemd.md) | Services système et unités utilisateur |
-| [Packages](docs/packages.md) | Inventaires Pacman, AUR, services et outils externes |
-| [Recovery](docs/recovery.md) | Reconstruction complète après perte du disque |
-| [Security](docs/security.md) | Secrets exclus et règles de publication |
+| [Index](docs/README.md) | Toute la documentation |
+| [Architecture](docs/architecture.md) | Ce qui appartient au dépôt, et ce qui n'y va pas |
+| [Installation](docs/installation.md) | Clone neuf, sous-modules, Stow, vérifications |
+| [Desktop](docs/desktop.md) | Session, Sway et composants Wayland |
+| [QuickShell](quickshell/.config/quickshell/labfy-sway/README.md) | La barre et ses modules |
+| [Sélecteur de fichiers](portal/README.md) | Portail XDG, Yazi et Kitty |
+| [Shell](docs/shell.md) | Zsh, outils interactifs et scripts |
+| [systemd](docs/systemd.md) | Unités utilisateur |
+| [Paquets](docs/packages.md) | Inventaires Pacman et AUR |
+| [Reconstruction](docs/recovery.md) | Repartir après la perte du disque |
+| [Sécurité](docs/security.md) | Secrets exclus et règles de publication |
 
-## ✦ Mirrors
+## Dépôts et versions
 
-| Rôle | Dépôt |
-| --- | --- |
-| Upstream principal | [Forgejo](https://git.labfytools.com/fy59/Dotfiles_ArchAP) |
-| Miroir public | [GitHub](https://github.com/labfytools/Dotfiles_ArchAP) |
+Le développement se fait sur [Forgejo](https://git.labfytools.com/fy59/Dotfiles_ArchAP) ;
+[GitHub](https://github.com/labfytools/Dotfiles_ArchAP) en est le miroir public.
+La branche `main` est la version courante. `0.1.0` est un instantané figé de la
+première version documentée.
 
-Le fetch d'`origin` reste attaché à Forgejo. Ses deux URLs de push publient
-vers Forgejo et GitHub.
+## Licence
 
-## ✦ Version
-
-| Branche | Rôle |
-| --- | --- |
-| `0.1.0` | Snapshot stable de la première version nettoyée et documentée |
-| `main` | Développement courant |
-
-La branche stable est immobile : les développements suivants avancent sur
-`main` sans déplacer automatiquement `0.1.0`.
-
-## ✦ License
-
-Aucune licence n'est actuellement déclarée pour ce dépôt. En l'absence de
-licence, aucun droit de réutilisation n'est accordé implicitement.
+Aucune licence n'est déclarée pour l'instant : aucun droit de réutilisation n'est
+accordé implicitement. Les thèmes et plugins tiers gardent leur propre licence.

@@ -37,6 +37,5 @@ deuxième documentation normative ni un installateur.
 ## Portée de la version 0.1.0
 
 `0.1.0` est le snapshot stable de la première version nettoyée, documentée et
-publiée. `main` demeure la branche de développement. La documentation décrit
-l'état de ce snapshot ; toute évolution ultérieure doit être portée par
-`main` avant une éventuelle nouvelle branche stable.
+publiée. Il ne bouge plus. `main` est la branche de développement, et la
+documentation de chaque branche décrit l'état de cette branche.

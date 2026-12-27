@@ -7,7 +7,7 @@ flowchart LR
     G[greetd] --> T[tuigreet] --> U[UWSM] --> S[SwayFX 0.6]
     S --> Q[QuickShell : barre et notifications]
     S --> W[Wofi]
-    S --> L[Swaylock]
+    S --> L[labfy-lock]
     S --> C[Cliphist]
 ```
 

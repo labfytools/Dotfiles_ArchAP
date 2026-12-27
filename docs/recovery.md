@@ -75,7 +75,7 @@ il n’est pas nécessaire de restaurer un dossier `~/.icons` versionné.
 
 Cloner ou reconstruire les projets et outils listés dans
 [`external-tools.md`](../.assets/external-tools.md), notamment Trainlog,
-Lardon, Arch Sentinel et les outils 3D locaux. Recréer leurs builds et liens
+Arch Sentinel et les outils 3D locaux. Recréer leurs builds et liens
 utilisateur selon leurs propres instructions. Le dépôt de dotfiles ne contient
 pas leur code.
 

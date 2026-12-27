@@ -7,15 +7,19 @@ sans être des configurations personnelles.
 
 ## Thèmes utilisés sur ArchASP
 
-- GTK sélectionne `Tela-circle-blue` (à contrôler par
-  `gsettings get org.gnome.desktop.interface icon-theme`).
+- GTK sélectionne `Tela-circle-catppuccin-lavender` (à contrôler par
+  `gsettings get org.gnome.desktop.interface icon-theme`). C'est une copie de
+  Tela Circle bleu recolorée en Lavender, installée hors dépôt dans
+  `~/.local/share/icons`.
 - Le dock et le menu QuickShell utilisent `Tela-circle-purple-dark`
   (défini par `quickshell/.config/quickshell/labfy-sway/applications/shared.py`).
-- Ces thèmes sont présents sous `/usr/share/icons` et possédés par les
+- Les thèmes Tela d'origine sont présents sous `/usr/share/icons` et possédés par les
   paquets `tela-circle-icon-theme-blue` et
   `tela-circle-icon-theme-purple`. Le paquet
   `tela-circle-icon-theme-all` est également installé sur ArchASP.
-- Bibata est disponible grâce à `bibata-cursor-theme`.
+- Le curseur est `catppuccin-mocha-lavender-cursors`, réglé dans
+  `sway/.config/sway/style` et installé hors dépôt. Bibata
+  (`bibata-cursor-theme`) reste installé en secours.
 
 ## Réinstallation
 

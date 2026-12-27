@@ -84,7 +84,7 @@ les services Trainlog utilisent maintenant directement les exécutables du
 rollout vérifié dans leurs unités de base. La commande `trainlog` reste disponible.
 Le lien `labfy-investigation-web` et son unité désactivée ont été
 retirés au second audit : l'exécutable du service Web n'existe plus.
-Le projet GTK de Labfy Investigation est indépendant de ce service Web.
+Le projet Labfy Investigation est abandonné depuis décembre 2026.
 
 ## Entretien Zsh (novembre 2026)
 

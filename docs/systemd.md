@@ -23,8 +23,8 @@ mais il ne l'active pas. Les unités effectivement versionnées sous
 | batterie | `battery-low-notify.service/.timer` | contrôle et notification périodiques |
 | maintenance | `clean-makepkg.service` | nettoyage du cache temporaire utilisateur |
 | Arch Sentinel | `arch-sentinel-sample.service/.timer` | collecte périodique légère |
-| Trainlog | `trainlog-btd.service`, `trainlog-syncd.service`, `trainlog-web.service` | intégrations locales facultatives |
-| Lardon | `lardon-freecad.service` | session FreeCAD liée au projet externe |
+| Trainlog | `trainlog-btd.service`, `trainlog-syncd.service`, `trainlog-web.service` | intégrations locales facultatives, désactivées en décembre 2026 |
+| Lardon | `lardon-freecad.service`, `lardon3d-mobile.service` | reliquats : le projet Lardon 3D a été supprimé le 25 décembre 2026 |
 | autres | `hyprwhspr.service`, `protonmail-bridge.service` | intégrations déclenchées selon l'usage |
 
 Les unités Trainlog Bluetooth et synchronisation pointent désormais directement
@@ -38,7 +38,7 @@ sans redémarrer les processus en cours.
 
 L'unité Web historique `labfy-investigation-web.service` et son lien exécutable
 cassé ont été retirés : le service était désactivé et sa cible avait disparu.
-Cela ne concerne pas l'application GTK de Labfy Investigation.
+Le projet Labfy Investigation est abandonné depuis décembre 2026.
 
 Les liens versionnés dans `default.target.wants/`,
 `graphical-session.target.wants/`, `wayland-session@sway.desktop.target.wants/`
@@ -130,7 +130,7 @@ matérielle USB Ventoy V1 avait été effectuée avant le commit précédent.
 
 ## Dépendances externes
 
-Les unités Trainlog, Lardon et Arch Sentinel supposent que leurs projets ou
+Les unités Trainlog et Arch Sentinel supposent que leurs projets ou
 binaires existent aux chemins décrits dans
 [`external-tools.md`](../.assets/external-tools.md).
 Certaines unités Trainlog sont conditionnées par une configuration locale.

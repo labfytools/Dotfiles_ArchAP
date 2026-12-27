@@ -1,7 +1,7 @@
 # Configuration SwayFX
 
 Les couleurs et variables d'apparence viennent du
-[moteur commun](../../../../quickshell/.config/quickshell/labfy-sway/theme/README.md).
+[moteur commun](../../../quickshell/.config/quickshell/labfy-sway/theme/README.md).
 `theme-default.conf` assure le démarrage Mocha avant génération ;
 `generated/theme.conf` est l'état runtime créé atomiquement par
 `bin/.local/bin/generate-appearance.py` depuis la palette QuickShell.

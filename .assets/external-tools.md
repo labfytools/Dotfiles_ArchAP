@@ -24,7 +24,6 @@ unités du dépôt supposent leur présence à ces emplacements :
 - les exécutables Trainlog actifs sont installés dans
   `~/.local/share/trainlog/rollouts/` ; les unités utilisateur utilisent
   des drop-ins pour sélectionner les versions déployées ;
-- `~/Documents/Lardon` fournit la session FreeCAD et ses outils ;
 - `~/.local/opt/openmvs-2.4.0` fournit OpenMVS au pipeline `scan3d` ;
 - `~/.codex/packages/standalone/current` fournit le lien utilisateur `codex`.
 

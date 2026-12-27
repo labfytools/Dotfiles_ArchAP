@@ -6,8 +6,6 @@ Objectif : un setup léger, lisible, facile à maintenir et à hacker.
 ---
 ## Screenshot
 
-![FY59 nvim starter](assets/screen.jpg)
-
 ## 📂 Structure
 
 ```bash

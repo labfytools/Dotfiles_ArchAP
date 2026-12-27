@@ -73,7 +73,7 @@ packages. Il ne faut jamais exécuter `stow .`.
 
 ### Dans les projets externes
 
-Trainlog, Lardon, Arch Sentinel, OpenMVS et les autres projets locaux gardent
+Trainlog, Arch Sentinel, OpenMVS et les autres projets locaux gardent
 leur code, leurs builds et leurs données dans leurs propres dépôts. Les
 dotfiles peuvent référencer leurs commandes ou unités, sans en devenir la
 source. Les chemins attendus sont inventoriés dans
